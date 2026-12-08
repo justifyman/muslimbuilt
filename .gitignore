@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local data (embedded postgres + uploads)
 /.data/
+
+# Licensed font files (Res Minevia trial is personal-use only; do not commit)
+/public/fonts/ResMinevia*

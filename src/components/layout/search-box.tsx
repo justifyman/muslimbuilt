@@ -128,14 +128,14 @@ export function SearchBox({
               input.current?.blur();
             }
           }}
-          placeholder={compact ? "Search bayin" : "Search creators, work, studios, #tags…"}
+          placeholder={compact ? "Search makers, work, studios…" : "Search creators, work, studios, #tags…"}
           aria-label="Search bayin"
           aria-expanded={open && term.length >= 2}
           aria-controls={listId}
           role="combobox"
           className={cn(
             "w-full rounded-md border transition-colors outline-none placeholder:text-muted-foreground focus:border-foreground/40 focus:bg-background",
-            compact ? "h-9 border-border bg-background pr-9 pl-8 text-sm" : "h-11 border-transparent bg-muted pr-10 pl-11 text-[15px]",
+            compact ? "h-9 border-border bg-card pr-9 pl-8 font-body text-sm shadow-xs" : "h-11 border-transparent bg-muted pr-10 pl-11 text-[15px]",
           )}
         />
         {q ? (
@@ -163,7 +163,7 @@ export function SearchBox({
           role="listbox"
           className={cn(
             "absolute z-50 max-h-[70vh] overflow-y-auto rounded-md border bg-popover p-1.5 text-popover-foreground shadow-lg",
-            compact ? "top-11 right-0 w-[380px] max-w-[calc(100vw-2rem)]" : "inset-x-0 top-[52px]",
+            compact ? "inset-x-0 top-11 min-w-[340px]" : "inset-x-0 top-[52px]",
           )}
         >
           {term.startsWith("#") ? null : loading && !rows.length ? (

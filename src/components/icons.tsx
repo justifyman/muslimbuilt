@@ -33,6 +33,7 @@ import {
   faImages as faImagesRegular,
   faLightbulb as faLightbulbRegular,
   faMoon as faMoonRegular,
+  faPaperPlane as faPaperPlaneRegular,
   faPenToSquare as faPenToSquareRegular,
   faShareFromSquare as faShareRegular,
   faSquarePlus as faSquarePlusRegular,
@@ -43,24 +44,16 @@ import {
 import {
   faArrowDown,
   faArrowLeft,
-  faBook,
-  faGraduationCap,
-  faHammer,
-  faHandHoldingDollar,
-  faLandmark,
-  faMoneyBill,
-  faPenNib,
-  faRocket,
-  faSchool,
-  faWrench,
   faArrowRight,
   faArrowUp,
   faArrowUpRightFromSquare,
   faAt,
   faBars,
   faBell,
+  faBook,
   faBookmark,
   faBriefcase,
+  faBuilding,
   faBullhorn,
   faCaretUp,
   faCheck,
@@ -75,26 +68,40 @@ import {
   faCoins,
   faComment,
   faCommentDots,
+  faComments,
   faDesktop,
   faEllipsis,
   faFire,
+  faFolder,
   faFolderPlus,
   faGear,
   faGlobe,
+  faGraduationCap,
+  faHammer,
+  faHandHoldingDollar,
+  faHandshake,
   faHashtag,
   faHeart,
+  faHouse,
+  faImages,
+  faLandmark,
+  faLightbulb,
   faLink,
   faLocationDot,
   faLock,
   faMagnifyingGlass,
   faMinus,
+  faMoneyBill,
   faPalette,
   faPen,
+  faPenNib,
   faPlay,
   faPlus,
   faReply,
   faRightFromBracket,
+  faRocket,
   faRotateRight,
+  faSchool,
   faScroll,
   faShareNodes,
   faShield,
@@ -104,11 +111,13 @@ import {
   faTriangleExclamation,
   faTrophy,
   faUpload,
+  faUser,
   faUserGroup,
   faUserMinus,
   faUserPlus,
   faUserShield,
   faWandMagicSparkles,
+  faWrench,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import type { SVGProps } from "react";
@@ -195,6 +204,22 @@ export const Hash = fa(faHashtag);
 export const Heart = fa(faHeartRegular);
 export const HeartFilled = fa(faHeart);
 export const House = fa(faHouseRegular);
+export const HouseFilled = fa(faHouse);
+export const UserFilled = fa(faUser);
+export const Send = fa(faPaperPlaneRegular);
+export const FolderFilled = fa(faFolder);
+export const FolderOutline = fa(faFolderRegular);
+export const ImagesFilled = fa(faImages);
+export const ImagesOutline = fa(faImagesRegular);
+export const CommentsFilled = fa(faComments);
+export const CommentsOutline = fa(faCommentsRegular);
+export const BuildingFilled = fa(faBuilding);
+export const BuildingOutline = fa(faBuildingRegular);
+export const HandshakeFilled = fa(faHandshake);
+export const HandshakeOutline = fa(faHandshakeRegular);
+export const LightbulbFilled = fa(faLightbulb);
+export const LightbulbOutline = fa(faLightbulbRegular);
+export const SquarePlusOutline = fa(faSquarePlusRegular);
 export const ImagePlus = fa(faImageRegular);
 export const Images = fa(faImagesRegular);
 export const InfoIcon = fa(faCircleInfo);

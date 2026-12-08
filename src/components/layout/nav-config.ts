@@ -1,5 +1,21 @@
 import {
   Bell,
+  BuildingFilled,
+  BuildingOutline,
+  CommentsFilled,
+  CommentsOutline,
+  FolderFilled,
+  FolderOutline,
+  HandshakeFilled,
+  HandshakeOutline,
+  Heart,
+  HeartFilled,
+  HouseFilled,
+  ImagesFilled,
+  ImagesOutline,
+  LightbulbFilled,
+  LightbulbOutline,
+  UserFilled,
   Bookmark,
   Briefcase,
   Compass,
@@ -79,3 +95,83 @@ export function isActive(pathname: string, item: { href: string; match?: readonl
   if (item.href === "/") return pathname === "/";
   return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
+
+/** The left sidebar, in three quiet groups. Each item has an outline icon and a filled one for when it's active. */
+export type SideItem = NavItem & { activeIcon: Icon };
+export const SIDE_GROUPS: readonly (readonly SideItem[])[] = [
+  [
+    { href: "/", label: "Home", icon: House, activeIcon: HouseFilled },
+    { href: "/search", label: "Search", icon: Search, activeIcon: Search },
+  ],
+  [
+    { href: "/projects", label: "Projects", icon: FolderOutline, activeIcon: FolderFilled },
+    { href: "/gallery", label: "Gallery", icon: ImagesOutline, activeIcon: ImagesFilled },
+    { href: "/popular", label: "Forum", icon: CommentsOutline, activeIcon: CommentsFilled, match: ["/popular", "/communities", "/c/", "/post/", "/submit"] },
+    { href: "/directory", label: "Directory", icon: BuildingOutline, activeIcon: BuildingFilled },
+    { href: "/opportunities", label: "Opportunities", icon: LightbulbOutline, activeIcon: LightbulbFilled },
+    { href: "/collaborations", label: "Collaborations", icon: HandshakeOutline, activeIcon: HandshakeFilled },
+  ],
+  [
+    { href: "/notifications", label: "Activity", icon: Heart, activeIcon: HeartFilled, auth: true, key: "notifications" },
+    { href: "/login", label: "Profile", icon: UserRound, activeIcon: UserFilled, key: "profile" },
+  ],
+];
+
+/** What the centre column's header says on each page. */
+export function columnTitle(pathname: string, tab?: string | null): { title: string; back?: string } {
+  if (pathname === "/") return { title: tab === "following" ? "Following" : "For you" };
+  const seg = pathname.split("/").filter(Boolean);
+  const SECTION: Record<string, string> = {
+    projects: "Projects",
+    gallery: "Gallery",
+    popular: "Forum",
+    communities: "Communities",
+    directory: "Directory",
+    opportunities: "Opportunities",
+    collaborations: "Collaborations",
+    discover: "Discover",
+    search: "Search",
+    notifications: "Activity",
+    saved: "Saved",
+    settings: "Settings",
+    submit: "New post",
+    collections: "Collection",
+  };
+  const SINGULAR: Record<string, string> = {
+    projects: "Project",
+    gallery: "Work",
+    directory: "Listing",
+    opportunities: "Opportunity",
+    collaborations: "Request",
+  };
+  const [first, second] = seg;
+  if (first === "post") return { title: "Post", back: "/popular" };
+  if (first === "c") return { title: second ? `c/${second}` : "Communities", back: seg.length > 2 ? `/c/${second}` : "/communities" };
+  if (first === "u") return { title: "Profile", back: seg.length > 2 ? `/u/${second}` : undefined };
+  if (seg.length === 1) return { title: SECTION[first] ?? "bayin" };
+  if (second === "new" || second === "submit") return { title: `New ${(SINGULAR[first] ?? "post").toLowerCase()}`, back: `/${first}` };
+  if (first === "settings") return { title: "Settings", back: "/settings" };
+  if (first === "directory" && second === "mine") return { title: "Your listings", back: "/directory" };
+  return { title: SINGULAR[first] ?? SECTION[first] ?? "bayin", back: `/${first}` };
+}
+
+/** The sidebar's first group, like Threads' For you / Search / Activity / Profile / Insights. */
+export const PRIMARY_ITEMS: readonly SideItem[] = [
+  { href: "/", label: "For you", icon: House, activeIcon: HouseFilled },
+  { href: "/search", label: "Search", icon: Search, activeIcon: Search },
+  { href: "/notifications", label: "Activity", icon: Heart, activeIcon: HeartFilled, key: "notifications" },
+  { href: "/login", label: "Profile", icon: UserRound, activeIcon: UserFilled, key: "profile" },
+  { href: "/discover", label: "Discover", icon: Compass, activeIcon: Compass },
+];
+
+/** "Other feeds": Following (no icon, as Threads has it), Saved, then each section. */
+export const FEED_ITEMS: readonly (Omit<SideItem, "icon" | "activeIcon"> & { icon?: Icon; activeIcon?: Icon })[] = [
+  { href: "/?tab=following", label: "Following" },
+  { href: "/saved", label: "Saved", icon: Bookmark, activeIcon: Bookmark },
+  { href: "/projects", label: "Projects", icon: FolderOutline, activeIcon: FolderFilled },
+  { href: "/gallery", label: "Gallery", icon: ImagesOutline, activeIcon: ImagesFilled },
+  { href: "/popular", label: "Forum", icon: CommentsOutline, activeIcon: CommentsFilled, match: ["/popular", "/communities", "/c/", "/post/", "/submit"] },
+  { href: "/directory", label: "Directory", icon: BuildingOutline, activeIcon: BuildingFilled },
+  { href: "/opportunities", label: "Opportunities", icon: LightbulbOutline, activeIcon: LightbulbFilled },
+  { href: "/collaborations", label: "Collaborations", icon: HandshakeOutline, activeIcon: HandshakeFilled },
+];

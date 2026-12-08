@@ -1,4 +1,4 @@
-import { ArrowLeft, Building2, CalendarDays, Coins, ExternalLink, Globe2, MapPin, Pencil, Trash2 } from "@/components/icons";
+import { Building2, CalendarDays, Coins, ExternalLink, Globe2, MapPin, Pencil, Trash2 } from "@/components/icons";
 import { FeaturedBadge } from "@/components/directory/listing-card";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -29,7 +29,7 @@ export default function OpportunityPage({ params }: PageProps<"/opportunities/[s
   return (
     <Suspense
       fallback={
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="grid">
           <Skeleton className="h-[28rem] rounded-md" />
           <Skeleton className="h-64 rounded-md" />
         </div>
@@ -51,22 +51,19 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
   const similar = (await listOpportunities({ viewerId, type: o.type, limit: 4 })).opportunities.filter((x) => x.id !== o.id).slice(0, 3);
 
   return (
-    <div className="grid gap-6">
-      <Link href="/opportunities" className="flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-        <ArrowLeft className="size-4" /> Opportunities
-      </Link>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
-        <article className="min-w-0 overflow-hidden rounded-md border bg-card">
+    <div className="grid">
+      <div className="grid">
+        <article className="panel min-w-0 overflow-hidden">
           {o.cover ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={o.cover.url} alt="" className="aspect-[3/1] w-full object-cover" style={{ backgroundColor: o.cover.color }} />
+            <img src={o.cover.url} alt="" className="aspect-[3/1] w-full border-b object-cover" style={{ backgroundColor: o.cover.color }} />
           ) : null}
-          <div className="p-6 sm:p-8">
+          <div className="px-6 py-5">
             <div className="flex flex-wrap items-center gap-2">
               <OpportunityTypeBadge type={o.type} />
               {o.featured ? <FeaturedBadge /> : null}
             </div>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight">{o.title}</h1>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight">{o.title}</h1>
             <p className="mt-1 flex items-center gap-1.5 text-muted-foreground">
               <Building2 className="size-4" /> {o.organization}
             </p>
@@ -74,12 +71,12 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
             <TagList tags={o.tags} className="mt-4" />
             {o.description ? (
               <section className="mt-8 border-t pt-6">
-                <h2 className="mb-3 text-lg font-semibold tracking-tight">About</h2>
+                <h2 className="mb-3 text-[17px] font-semibold">About</h2>
                 <Markdown>{o.description}</Markdown>
               </section>
             ) : null}
             <section className="mt-8 border-t pt-6">
-              <h2 className="mb-3 text-lg font-semibold tracking-tight">Eligibility</h2>
+              <h2 className="mb-3 text-[17px] font-semibold">Eligibility</h2>
               {o.eligibility ? <Markdown>{o.eligibility}</Markdown> : <p className="text-sm text-muted-foreground">No specific requirements listed — check the application page for details.</p>}
             </section>
             <div className="mt-8 flex flex-wrap items-center gap-1 border-t pt-4">
@@ -110,10 +107,10 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
           </div>
         </article>
 
-        <aside className="grid h-fit min-w-0 gap-4 lg:sticky lg:top-20">
-          <div className="grid gap-4 rounded-md border bg-card p-5">
+        <aside className="grid h-fit min-w-0">
+          <div className="panel grid gap-4 px-6 py-5">
             <div>
-              <p className="text-[15px] font-bold">Deadline</p>
+              <p className="eyebrow text-muted-foreground">Deadline</p>
               {o.deadline ? (
                 <>
                   <p className="mt-1 flex items-center gap-1.5 text-lg font-semibold">
@@ -159,7 +156,7 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
             </p>
           </div>
           {o.poster ? (
-            <Link href={`/u/${o.poster.username}`} className="flex items-center gap-3 rounded-md border bg-card p-4 text-sm hover:bg-muted/50">
+            <Link href={`/u/${o.poster.username}`} className="flex items-center gap-3 panel px-6 py-4 text-sm transition-colors hover:bg-muted/50">
               <UserAvatar user={o.poster} className="size-9" />
               <span className="min-w-0">
                 <span className="block text-[13px] text-muted-foreground">Shared by</span>
@@ -168,8 +165,8 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
             </Link>
           ) : null}
           {similar.length ? (
-            <div className="grid gap-2">
-              <p className="px-1 text-[15px] font-bold">Similar opportunities</p>
+            <div className="-mx-6 grid divide-y">
+              <p className="eyebrow text-muted-foreground">Similar opportunities</p>
               {similar.map((s) => (
                 <OpportunityCard key={s.id} opp={s} />
               ))}

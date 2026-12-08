@@ -1,4 +1,4 @@
-import { ArrowLeft, Briefcase, ExternalLink, FolderKanban, Mail, MapPin, Pencil, Trash2, Users } from "@/components/icons";
+import { Briefcase, ExternalLink, FolderKanban, Mail, MapPin, Pencil, Trash2, Users } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,7 +31,7 @@ export default function CollabPage({ params }: PageProps<"/collaborations/[id]">
   return (
     <Suspense
       fallback={
-        <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+        <div className="grid">
           <Skeleton className="h-96 rounded-md" />
           <Skeleton className="h-64 rounded-md" />
         </div>
@@ -56,13 +56,10 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
   ]);
 
   return (
-    <div className="grid gap-6">
-      <Link href="/collaborations" className="flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-        <ArrowLeft className="size-4" /> Collaborations
-      </Link>
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_330px]">
-        <div className="grid min-w-0 content-start gap-6">
-          <article className="rounded-md border bg-card p-6 sm:p-8">
+    <div className="grid">
+      <div className="grid">
+        <div className="grid min-w-0 content-start">
+          <article className="panel min-w-0 px-6 py-5">
             <div className="flex flex-wrap items-center gap-2 text-[13px]">
               <span className="rounded-md bg-accent px-2.5 py-0.5 font-medium text-accent-foreground">{COLLAB_TYPE_LABELS[c.collabType]}</span>
               <CompensationBadge value={c.compensation} />
@@ -71,7 +68,7 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
                 Posted <TimeAgo date={c.createdAt} />
               </span>
             </div>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight">{c.title}</h1>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight">{c.title}</h1>
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
               <span className="flex items-center gap-1.5">
                 <MapPin className="size-4" /> {LOCATION_TYPE_LABELS[c.locationType]}
@@ -87,7 +84,7 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
               ) : null}
             </div>
             <div className="mt-5">
-              <p className="mb-2 text-[15px] font-bold">Looking for</p>
+              <p className="eyebrow mb-2 text-muted-foreground">Looking for</p>
               <div className="flex flex-wrap gap-1.5">
                 {c.roles.map((r) => (
                   <Link key={r} href={`/collaborations?q=${encodeURIComponent(r)}`} className="rounded-md border px-2.5 py-1 text-sm hover:bg-muted">
@@ -128,8 +125,8 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
           </article>
 
           {isOwner ? (
-            <section id="interested" className="scroll-mt-20 rounded-md border bg-card p-6 sm:p-8">
-              <h2 className="text-lg font-semibold tracking-tight">
+            <section id="interested" className="panel scroll-mt-20 px-6 py-5">
+              <h2 className="text-[17px] font-semibold">
                 Interested <span className="text-muted-foreground">({interests.length})</span>
               </h2>
               <p className="text-sm text-muted-foreground">Only you can see this list. Reach out via their profile links.</p>
@@ -171,10 +168,10 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
           ) : null}
         </div>
 
-        <aside className="grid h-fit min-w-0 gap-4 lg:sticky lg:top-20">
+        <aside className="grid h-fit min-w-0">
           {!isOwner ? (
-            <div className="grid gap-3 rounded-md border bg-card p-4">
-              <p className="text-[15px] font-bold">Get in touch</p>
+            <div className="panel grid gap-3 px-6 py-5">
+              <p className="eyebrow text-muted-foreground">Get in touch</p>
               {c.contactMethod === "in_app" ? (
                 <InterestButton collabId={c.id} title={c.title} interested={c.interested} signedIn={!!viewerId} closed={closed} />
               ) : closed ? (
@@ -208,8 +205,8 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
               )}
             </div>
           ) : null}
-          <div className="rounded-md border bg-card p-4">
-            <p className="mb-3 text-[15px] font-bold">Posted by</p>
+          <div className="panel px-6 py-5">
+            <p className="eyebrow mb-3 text-muted-foreground">Posted by</p>
             <Link href={`/u/${c.author.username}`} className="flex items-center gap-3">
               <UserAvatar user={c.author} className="size-11" />
               <span className="min-w-0">

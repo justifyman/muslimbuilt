@@ -1,12 +1,14 @@
-import { Globe2, Plus, Search, Sparkles } from "@/components/icons";
+import { Plus, Sparkles } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
 import { EmptyState } from "@/components/shared/empty-state";
+import { ChipDivider, FilterBar } from "@/components/shared/filter-bar";
+import { PageHeader } from "@/components/shared/page-header";
+import { SearchField } from "@/components/shared/search-field";
 import { chip, TabsNav } from "@/components/shared/tabs-nav";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { OPPORTUNITY_TYPES, type OpportunityType } from "@/db/schema";
 import { getViewer } from "@/lib/auth";
@@ -50,20 +52,19 @@ function href(s: State, patch: Partial<Record<"type" | "q" | "remote" | "expired
 
 export default function OpportunitiesPage({ searchParams }: PageProps<"/opportunities">) {
   return (
-    <div className="grid grid-cols-1 gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Opportunities</h1>
-          <p className="mt-1.5 max-w-xl text-sm text-muted-foreground">
-            Competitions, grants, scholarships, jobs, residencies and more — sorted by what closes soonest.
-          </p>
-        </div>
-        <Button asChild className="h-10 rounded-md px-4">
-          <Link href="/opportunities/new">
-            <Plus /> Post an opportunity
-          </Link>
-        </Button>
-      </div>
+    <div className="grid grid-cols-1">
+      <PageHeader
+        className="mb-0"
+        title="Opportunities"
+        description="Competitions, grants, scholarships, jobs, residencies and more — sorted by what closes soonest."
+        actions={
+          <Button asChild>
+            <Link href="/opportunities/new">
+              <Plus /> Post an opportunity
+            </Link>
+          </Button>
+        }
+      />
       <Suspense
         fallback={
           <div className="grid gap-3">
@@ -94,73 +95,46 @@ async function Body({ searchParams }: { searchParams: SP }) {
   const filtering = !!(s.type || s.q || s.remote);
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <nav className="-mx-1 flex min-w-0 gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" aria-label="Types">
-        <Link
-          href={href(s, { type: undefined, page: undefined })}
-          className={chip(!s.type)}
-        >
+    <div className="grid grid-cols-1">
+      <FilterBar
+        label="Types"
+        search={<SearchField action="/opportunities" placeholder="Search opportunities" defaultValue={s.q} hidden={{ type: s.type }} />}
+        sort={
+          <TabsNav
+            size="sm"
+            active={s.sort}
+            tabs={[
+              { value: "deadline", label: "Closing soon", href: href(s, { sort: undefined, page: undefined }) },
+              { value: "new", label: "Newest", href: href(s, { sort: "new", page: undefined }) },
+            ]}
+          />
+        }
+      >
+        <Link href={href(s, { type: undefined, page: undefined })} className={chip(!s.type)}>
           All
         </Link>
-        {OPPORTUNITY_TYPES.map((t) => {
-          const meta = OPPORTUNITY_TYPE_META[t];
-          return (
-            <Link
-              key={t}
-              href={href(s, { type: t, page: undefined })}
-              className={chip(s.type === t)}
-            >
-              <meta.icon className="size-3.5" /> {meta.label}
-            </Link>
-          );
-        })}
-      </nav>
-      <div className="flex flex-wrap items-center gap-3">
-        <form action="/opportunities" className="relative w-full sm:w-72">
-          {s.type ? <input type="hidden" name="type" value={s.type} /> : null}
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            key={s.q}
-            name="q"
-            defaultValue={s.q}
-            placeholder="Search by title or organisation"
-            aria-label="Search opportunities"
-            className="h-10 pl-10"
-          />
-        </form>
-        <Link
-          href={href(s, { remote: s.remote ? undefined : "1", page: undefined })}
-          aria-pressed={s.remote}
-          className={chip(s.remote)}
-        >
-          <Globe2 className="size-3.5" /> Remote-friendly
+        {OPPORTUNITY_TYPES.map((t) => (
+          <Link key={t} href={href(s, { type: t, page: undefined })} className={chip(s.type === t)}>
+            {OPPORTUNITY_TYPE_META[t].label}
+          </Link>
+        ))}
+        <ChipDivider />
+        <Link href={href(s, { remote: s.remote ? undefined : "1", page: undefined })} aria-pressed={s.remote} className={chip(s.remote)}>
+          Remote
         </Link>
-        <Link
-          href={href(s, { expired: s.expired ? undefined : "1", page: undefined })}
-          aria-pressed={s.expired}
-          className={chip(s.expired)}
-        >
+        <Link href={href(s, { expired: s.expired ? undefined : "1", page: undefined })} aria-pressed={s.expired} className={chip(s.expired)}>
           Show closed
         </Link>
-        <span className="flex-1" />
-        <TabsNav
-          size="sm"
-          active={s.sort}
-          tabs={[
-            { value: "deadline", label: "Closing soon", href: href(s, { sort: undefined, page: undefined }) },
-            { value: "new", label: "Newest", href: href(s, { sort: "new", page: undefined }) },
-          ]}
-        />
-      </div>
+      </FilterBar>
       {opportunities.length ? (
         <>
-          <div className="grid gap-3 lg:grid-cols-2">
+          <div className="-mx-6 grid divide-y">
             {opportunities.map((o) => (
               <OpportunityCard key={o.id} opp={o} />
             ))}
           </div>
           {nextOffset !== null ? (
-            <div className="flex justify-center">
+            <div className="flex justify-center py-6">
               <Button asChild variant="outline">
                 <Link href={href(s, { page: String(s.page + 1) })} scroll={false}>
                   Show more

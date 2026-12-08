@@ -16,7 +16,7 @@ async function toggle(kind: "listing" | "project" | "post", id: string, upvoted:
   return kind === "project" ? toggleProjectUpvote(id) : toggleListingUpvote(id);
 }
 
-/** The Product Hunt-style upvote box: a caret over the count, filled once you've voted. */
+/** The upvote pill: a caret and the count, outlined, red once you've voted. */
 export function UpvoteButton({
   id,
   kind = "listing",
@@ -54,13 +54,13 @@ export function UpvoteButton({
         });
       }}
       className={cn(
-        "relative z-10 flex shrink-0 flex-col items-center justify-center rounded-md border bg-background font-semibold tabular-nums transition-colors hover:border-foreground",
-        size === "lg" ? "h-16 w-16 text-base" : size === "sm" ? "h-11 w-10 text-xs" : "h-14 w-12 text-[13px]",
-        state.upvoted && "border-foreground bg-foreground text-background",
+        "relative z-10 inline-flex shrink-0 items-center justify-center gap-1 rounded-[10px] border font-semibold tabular-nums transition-colors",
+        size === "lg" ? "h-10 px-4 text-[15px]" : size === "sm" ? "h-7 px-2.5 text-[13px]" : "h-8 px-3 text-[14px]",
+        state.upvoted ? "border-transparent bg-upvote/10 text-upvote hover:bg-upvote/15" : "border-input bg-card text-foreground hover:bg-muted",
         className,
       )}
     >
-      <CaretUp className={cn(size === "lg" ? "size-5" : "size-4", "-my-0.5")} />
+      <CaretUp className={size === "lg" ? "size-3.5" : "size-3"} />
       {formatCount(state.count)}
     </button>
   );

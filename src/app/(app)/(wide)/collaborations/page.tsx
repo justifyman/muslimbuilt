@@ -1,13 +1,14 @@
-import { HandHeart, Plus, Search } from "@/components/icons";
+import { HandHeart, Plus } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CollabCard } from "@/components/collabs/collab-card";
 import { EmptyState } from "@/components/shared/empty-state";
+import { FilterBar, ResultsNote } from "@/components/shared/filter-bar";
+import { SearchField } from "@/components/shared/search-field";
 import { PageHeader } from "@/components/shared/page-header";
 import { chip } from "@/components/shared/tabs-nav";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { COLLAB_TYPES, COMPENSATIONS, LOCATION_TYPES } from "@/db/schema";
 import { getViewer } from "@/lib/auth";
@@ -46,13 +47,12 @@ function href(s: State, patch: Partial<Record<"type" | "comp" | "where" | "q" | 
 
 export default function CollaborationsPage({ searchParams }: PageProps<"/collaborations">) {
   return (
-    <div className="grid grid-cols-1 gap-6">
+    <div className="grid grid-cols-1">
       <PageHeader
-        className="mb-0"
         title="Collaborations"
         description="Co-founders, freelancers, creative partners and mentors. Post what you need, or offer what you can do."
         actions={
-          <Button asChild size="lg">
+          <Button asChild>
             <Link href="/collaborations/new">
               <Plus /> Post a request
             </Link>
@@ -76,22 +76,13 @@ export default function CollaborationsPage({ searchParams }: PageProps<"/collabo
 
 function FilterGroup<T extends string>({ label, options, labels, active, make }: { label: string; options: readonly T[]; labels: Record<T, string>; active?: T; make: (v?: T) => string }) {
   return (
-    <div>
-      <p className="mb-2 text-[15px] font-bold">{label}</p>
-      <div className="flex flex-wrap gap-2">
-        <Link href={make(undefined)} className={chip(!active)}>
-          Any
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span className="text-muted-foreground">{label}</span>
+      {[undefined, ...options].map((o) => (
+        <Link key={o ?? "any"} href={make(o)} className={cn("transition-colors", active === o ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground")}>
+          {o ? labels[o] : "Any"}
         </Link>
-        {options.map((o) => (
-          <Link
-            key={o}
-            href={make(o)}
-            className={chip(active === o)}
-          >
-            {labels[o]}
-          </Link>
-        ))}
-      </div>
+      ))}
     </div>
   );
 }
@@ -111,61 +102,55 @@ async function Body({ searchParams }: { searchParams: SP }) {
   const filtering = !!(s.type || s.comp || s.where || s.q);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_280px]">
-      <aside className="grid h-fit gap-6 rounded-md border p-4 lg:sticky lg:top-20 lg:order-last">
-        <form action="/collaborations" className="relative">
-          {s.type ? <input type="hidden" name="type" value={s.type} /> : null}
-          {s.comp ? <input type="hidden" name="comp" value={s.comp} /> : null}
-          {s.where ? <input type="hidden" name="where" value={s.where} /> : null}
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input key={s.q} name="q" defaultValue={s.q} placeholder="Search roles, titles…" aria-label="Search collaborations" className="h-11 pl-10" />
-        </form>
-        <FilterGroup label="Type" options={COLLAB_TYPES} labels={COLLAB_TYPE_LABELS} active={s.type} make={(v) => href(s, { type: v, page: undefined })} />
-        <FilterGroup label="Compensation" options={COMPENSATIONS} labels={COMPENSATION_LABELS} active={s.comp} make={(v) => href(s, { comp: v, page: undefined })} />
-        <FilterGroup label="Location" options={LOCATION_TYPES} labels={LOCATION_TYPE_LABELS} active={s.where} make={(v) => href(s, { where: v, page: undefined })} />
-        <Link href={href(s, { closed: s.closed ? undefined : "1", page: undefined })} className="flex items-center gap-2.5 text-[15px] hover:underline" role="checkbox" aria-checked={s.closed}>
-          <span className={cn("grid size-5 place-items-center rounded-md border text-[13px]", s.closed && "border-primary bg-primary text-primary-foreground")}>{s.closed ? "✓" : null}</span>
-          Include closed requests
+    <div>
+      <FilterBar label="Type" search={<SearchField action="/collaborations" placeholder="Search roles, titles…" defaultValue={s.q} hidden={{ type: s.type, comp: s.comp, where: s.where }} />}>
+        <Link href={href(s, { type: undefined, page: undefined })} className={chip(!s.type)}>
+          All
         </Link>
-      </aside>
+        {COLLAB_TYPES.map((t) => (
+          <Link key={t} href={href(s, { type: t, page: undefined })} className={chip(s.type === t)}>
+            {COLLAB_TYPE_LABELS[t]}
+          </Link>
+        ))}
+      </FilterBar>
+      <div className="-mx-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-6 py-2.5 text-[14px]">
+        <FilterGroup label="Pay" options={COMPENSATIONS} labels={COMPENSATION_LABELS} active={s.comp} make={(v) => href(s, { comp: v, page: undefined })} />
+        <FilterGroup label="Where" options={LOCATION_TYPES} labels={LOCATION_TYPE_LABELS} active={s.where} make={(v) => href(s, { where: v, page: undefined })} />
+        <Link href={href(s, { closed: s.closed ? undefined : "1", page: undefined })} className={cn("transition-colors", s.closed ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground")} role="checkbox" aria-checked={s.closed}>
+          {s.closed ? "✓ " : ""}Include closed
+        </Link>
+      </div>
+      {s.q ? <ResultsNote clearHref={href(s, { q: undefined })}>Results for “{s.q}”</ResultsNote> : null}
       <section className="min-w-0">
-        {s.q ? (
-          <p className="mb-3 text-[15px] text-muted-foreground">
-            Results for “{s.q}” ·{" "}
-            <Link href={href(s, { q: undefined })} className="text-primary hover:underline">
-              clear
-            </Link>
-          </p>
-        ) : null}
-        {collabs.length ? (
-          <>
-            <div className="grid gap-3">
-              {collabs.map((c) => (
-                <CollabCard key={c.id} collab={c} />
-              ))}
-            </div>
-            {nextOffset !== null ? (
-              <div className="mt-6 flex justify-center">
-                <Button asChild variant="outline">
-                  <Link href={href(s, { page: String(s.page + 1) })} scroll={false}>
-                    Show more
-                  </Link>
-                </Button>
+          {collabs.length ? (
+            <>
+              <div className="-mx-6 grid divide-y">
+                {collabs.map((c) => (
+                  <CollabCard key={c.id} collab={c} />
+                ))}
               </div>
-            ) : null}
-          </>
-        ) : (
-          <EmptyState
-            icon={HandHeart}
-            title={filtering ? "No requests match" : "No open requests yet"}
-            description={filtering ? "Try widening your filters." : "Looking for a partner, a freelancer or a mentor? Post the first request."}
-            action={
-              <Button asChild>
-                <Link href={filtering ? "/collaborations" : "/collaborations/new"}>{filtering ? "Clear filters" : "Post a request"}</Link>
-              </Button>
-            }
-          />
-        )}
+              {nextOffset !== null ? (
+                <div className="flex justify-center py-6">
+                  <Button asChild variant="outline">
+                    <Link href={href(s, { page: String(s.page + 1) })} scroll={false}>
+                      Show more
+                    </Link>
+                  </Button>
+                </div>
+              ) : null}
+            </>
+          ) : (
+            <EmptyState
+              icon={HandHeart}
+              title={filtering ? "No requests match" : "No open requests yet"}
+              description={filtering ? "Try widening your filters." : "Looking for a partner, a freelancer or a mentor? Post the first request."}
+              action={
+                <Button asChild>
+                  <Link href={filtering ? "/collaborations" : "/collaborations/new"}>{filtering ? "Clear filters" : "Post a request"}</Link>
+                </Button>
+              }
+            />
+          )}
       </section>
     </div>
   );

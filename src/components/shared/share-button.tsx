@@ -1,6 +1,6 @@
 "use client";
 
-import { Share2 } from "@/components/icons";
+import { Send } from "@/components/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -41,7 +41,7 @@ export function ShareButton({
   }
   return (
     <Button type="button" variant={variant} size={size} onClick={share} className={cn("text-muted-foreground", className)}>
-      <Share2 />
+      <Send />
       {showLabel ? <span>Share</span> : <span className="sr-only">Share</span>}
     </Button>
   );

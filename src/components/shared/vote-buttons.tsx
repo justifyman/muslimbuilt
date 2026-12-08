@@ -37,54 +37,42 @@ export function VoteButtons({
     });
   }
 
-  const icon = size === "sm" ? "size-3.5" : "size-4";
-  const horizontal = orientation === "horizontal";
+  const icon = size === "sm" ? "size-3.5" : "size-[16px]";
   const up = state.myVote === 1;
   const down = state.myVote === -1;
+  const h = size === "sm" ? "h-8" : "h-9";
+  if (orientation === "vertical") {
+    return (
+      <div className="inline-flex flex-col items-center gap-1" aria-busy={pending}>
+        <button type="button" onClick={() => vote(1)} aria-label="Upvote" aria-pressed={up} className={cn("grid size-9 place-items-center rounded-full hover:bg-accent", up ? "text-upvote" : "text-charcoal")}>
+          <ArrowBigUp className={icon} />
+        </button>
+        <span className={cn("text-[14px] tabular-nums", up ? "text-upvote" : "text-charcoal")}>{formatCount(state.score)}</span>
+        <button type="button" onClick={() => vote(-1)} aria-label="Downvote" aria-pressed={down} className={cn("grid size-9 place-items-center rounded-full hover:bg-accent", down ? "text-foreground" : "text-charcoal")}>
+          <ArrowBigDown className={icon} />
+        </button>
+      </div>
+    );
+  }
+  // Like Threads' heart: the icon and its count share one button; downvote sits quietly after.
   return (
-    <div
-      className={cn(
-        "inline-flex items-center rounded-md",
-        horizontal ? cn("gap-0.5 bg-secondary", size === "sm" ? "h-8" : "h-9") : "flex-col gap-1",
-        horizontal && up && "bg-upvote text-primary-foreground",
-        horizontal && down && "bg-downvote text-white",
-      )}
-      aria-busy={pending}
-    >
+    <div className="inline-flex items-center" aria-busy={pending}>
       <button
         type="button"
         onClick={() => vote(1)}
         aria-label="Upvote"
         aria-pressed={up}
-        className={cn(
-          "grid h-full place-items-center rounded-md px-2.5 transition-colors",
-          horizontal ? "hover:bg-foreground/10" : "size-9 text-muted-foreground hover:bg-muted hover:text-upvote",
-          horizontal && !up && !down && "text-foreground hover:text-upvote",
-          !horizontal && up && "text-upvote",
-        )}
+        className={cn("flex items-center gap-1 rounded-full px-3 text-[14px] tabular-nums transition-colors hover:bg-accent", h, up ? "text-upvote" : "text-charcoal hover:text-foreground")}
       >
         <ArrowBigUp className={icon} />
-      </button>
-      <span
-        className={cn(
-          "min-w-5 text-center text-sm font-bold tabular-nums",
-          !horizontal && up && "text-upvote",
-          !horizontal && down && "text-downvote",
-        )}
-      >
         {formatCount(state.score)}
-      </span>
+      </button>
       <button
         type="button"
         onClick={() => vote(-1)}
         aria-label="Downvote"
         aria-pressed={down}
-        className={cn(
-          "grid h-full place-items-center rounded-md px-2.5 transition-colors",
-          horizontal ? "hover:bg-foreground/10" : "size-9 text-muted-foreground hover:bg-muted hover:text-downvote",
-          horizontal && !up && !down && "text-foreground hover:text-downvote",
-          !horizontal && down && "text-downvote",
-        )}
+        className={cn("-ml-1.5 grid place-items-center rounded-full transition-colors hover:bg-accent", h, size === "sm" ? "w-8" : "w-9", down ? "text-foreground" : "text-charcoal hover:text-foreground")}
       >
         <ArrowBigDown className={icon} />
       </button>

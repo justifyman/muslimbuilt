@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, MapPin, Pencil, Trash2 } from "@/components/icons";
+import { ExternalLink, MapPin, Pencil, Trash2 } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,7 +40,7 @@ export default function ListingPage({ params }: PageProps<"/directory/[slug]">) 
   return (
     <Suspense
       fallback={
-        <div className="grid gap-6">
+        <div className="grid">
           <Skeleton className="h-64 rounded-md" />
           <Skeleton className="h-40 rounded-md" />
         </div>
@@ -69,24 +69,21 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
   const others = similar.listings.filter((x) => x.id !== l.id).slice(0, 3);
 
   return (
-    <div className="grid gap-8">
-      <Link href="/directory" className="flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-        <ArrowLeft className="size-4" /> Directory
-      </Link>
+    <div className="grid">
 
-      <section className="overflow-hidden rounded-md border bg-card">
-        <div className="relative aspect-[3/1] max-h-72 w-full overflow-hidden bg-muted sm:aspect-[4/1]" style={{ backgroundColor: l.cover?.color }}>
+      <section className="panel overflow-hidden">
+        <div className="relative aspect-[3/1] max-h-72 w-full overflow-hidden border-b bg-muted sm:aspect-[4/1]" style={{ backgroundColor: l.cover?.color }}>
           {l.cover ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={l.cover.url} alt="" className="size-full object-cover" />
           ) : null}
         </div>
-        <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto]">
+        <div className="grid px-6 py-5">
           <div className="flex gap-5">
             <ListingLogo listing={l} className="relative z-10 -mt-16 size-24 rounded-md border-4 border-background text-3xl sm:-mt-20 sm:size-28" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">{l.name}</h1>
+                <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{l.name}</h1>
                 {l.featured ? <FeaturedBadge /> : null}
               </div>
               <p className="mt-1 text-muted-foreground sm:text-lg">{l.tagline}</p>
@@ -142,19 +139,19 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
         </div>
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_300px]">
-        <div className="grid min-w-0 gap-8">
-          <section>
-            <h2 className="mb-3 text-lg font-semibold tracking-tight">About</h2>
+      <div className="grid">
+        <div className="grid min-w-0">
+          <section className="panel px-6 py-5">
+            <h2 className="mb-3 text-[17px] font-semibold">About</h2>
             {l.description ? <Markdown>{l.description}</Markdown> : <p className="text-sm text-muted-foreground">No description yet.</p>}
             <TagList tags={l.tags} className="mt-4" />
             <SocialLinks website={l.website} links={l.links} className="mt-4" />
           </section>
 
           {work.items.length ? (
-            <section>
+            <section className="panel px-6 py-5">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-lg font-semibold tracking-tight">Work in the gallery</h2>
+                <h2 className="text-[17px] font-semibold">Work in the gallery</h2>
                 <Link href={`/u/${l.owner.username}?tab=gallery`} className="text-sm text-muted-foreground hover:text-foreground">
                   See all →
                 </Link>
@@ -164,9 +161,9 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
           ) : null}
 
           {projects.projects.length ? (
-            <section>
-              <h2 className="mb-3 text-lg font-semibold tracking-tight">Projects</h2>
-              <div className="grid gap-4 sm:grid-cols-2">
+            <section className="panel px-6 py-5">
+              <h2 className="mb-3 text-[17px] font-semibold">Projects</h2>
+              <div className="-mx-6 grid divide-y">
                 {projects.projects.map((p) => (
                   <ProjectCard key={p.id} project={p} />
                 ))}
@@ -175,10 +172,10 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
           ) : null}
         </div>
 
-        <aside className="grid h-fit min-w-0 gap-4">
+        <aside className="grid h-fit min-w-0">
           {owner ? (
-            <div className="rounded-md border bg-card p-4">
-              <p className="mb-3 text-[15px] font-bold">Listed by</p>
+            <div className="panel px-6 py-5">
+              <p className="eyebrow mb-3 text-muted-foreground">Listed by</p>
               <Link href={`/u/${owner.username}`} className="flex items-center gap-3">
                 <UserAvatar user={owner} className="size-11" />
                 <span className="min-w-0">
@@ -190,8 +187,8 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
             </div>
           ) : null}
           {others.length ? (
-            <div className="rounded-md border bg-card p-2">
-              <p className="px-3 pt-2 text-[15px] font-bold">More {meta.plural.toLowerCase()}</p>
+            <div className="panel px-6 py-5">
+              <p className="eyebrow mb-2 text-muted-foreground">More {meta.plural.toLowerCase()}</p>
               {others.map((o) => (
                 <ListingMini key={o.id} listing={o} />
               ))}

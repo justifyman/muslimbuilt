@@ -108,7 +108,7 @@ export function OnboardingFlow({
         {step === 0 ? (
           <div className="grid gap-5">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">Assalamu alaykum, {initial.displayName.split(" ")[0]}.</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Assalamu alaykum, {initial.displayName.split(" ")[0]}.</h1>
               <p className="text-muted-foreground">Let&apos;s set up your profile so people know who you are.</p>
             </div>
             <div className="flex flex-col gap-5 sm:flex-row">
@@ -131,7 +131,7 @@ export function OnboardingFlow({
         ) : step === 1 ? (
           <div className="grid gap-6">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">What are you into?</h1>
+              <h1 className="text-2xl font-bold tracking-tight">What are you into?</h1>
               <p className="text-muted-foreground">We&apos;ll use this to suggest communities, people and work.</p>
             </div>
             <Field label="Interests" hint={`${interests.length}/12 selected`}>
@@ -144,7 +144,7 @@ export function OnboardingFlow({
         ) : step === 2 ? (
           <div className="grid gap-5">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">Join a few communities</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Join a few communities</h1>
               <p className="text-muted-foreground">Their posts will show up in your home feed. You can leave any time.</p>
             </div>
             <div className="grid gap-2 sm:grid-cols-2">
@@ -175,7 +175,7 @@ export function OnboardingFlow({
         ) : (
           <div className="grid gap-5">
             <div>
-              <h1 className="text-3xl font-bold tracking-tight">Follow some creators</h1>
+              <h1 className="text-2xl font-bold tracking-tight">Follow some creators</h1>
               <p className="text-muted-foreground">See their posts and new work as it&apos;s shared.</p>
             </div>
             {rankedCreators.length ? (

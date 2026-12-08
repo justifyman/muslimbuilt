@@ -1,9 +1,11 @@
 import { Flame } from "@/components/icons";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { Feed, FeedSkeleton } from "@/components/feed/feed";
 import { PageHeader } from "@/components/shared/page-header";
-import { TabsNav } from "@/components/shared/tabs-nav";
+import { FilterBar } from "@/components/shared/filter-bar";
+import { chip, TabsNav } from "@/components/shared/tabs-nav";
 import { POST_TYPES, type PostType } from "@/db/schema";
 import { getViewer } from "@/lib/auth";
 import { POST_TYPE_META } from "@/lib/constants";
@@ -51,17 +53,19 @@ async function PopularFeed({ searchParams }: { searchParams: PageProps<"/popular
     return `/popular?${p.toString()}`;
   };
   return (
-    <div className="grid gap-4">
-      <div className="grid gap-2">
+    <div className="grid">
+      <div className="grid">
         <TabsNav active={range} tabs={RANGES.map((r) => ({ value: r.value, label: r.label, href: qs({ t: r.value }) }))} />
-        <TabsNav
-          size="sm"
-          active={type ?? "all"}
-          tabs={[
-            { value: "all", label: "All types", href: qs({ type: undefined }) },
-            ...POST_TYPES.map((t) => ({ value: t, label: POST_TYPE_META[t].label, href: qs({ type: t }) })),
-          ]}
-        />
+        <FilterBar label="Post types">
+          <Link href={qs({ type: undefined })} scroll={false} className={chip(!type)}>
+            All
+          </Link>
+          {POST_TYPES.map((t) => (
+            <Link key={t} href={qs({ type: t })} scroll={false} className={chip(type === t)}>
+              {POST_TYPE_META[t].label}
+            </Link>
+          ))}
+        </FilterBar>
       </div>
       <Feed
         key={`${range}-${type}`}

@@ -45,7 +45,7 @@ async function CollectionView({ params }: { params: PageProps<"/collections/[id]
           <p className="flex items-center gap-1.5 text-[15px] font-bold">
             <FolderHeart className="size-3.5" /> Collection {c.isPrivate ? <><Lock className="ml-1 size-3" /> Private</> : null}
           </p>
-          <h1 className="mt-1 text-3xl font-bold tracking-tight">{c.name}</h1>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight">{c.name}</h1>
           {c.description ? <p className="mt-1 max-w-2xl text-muted-foreground">{c.description}</p> : null}
           <Link href={`/u/${c.owner.username}`} className="mt-3 flex w-fit items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
             <UserAvatar user={c.owner} className="size-6 text-[9px]" />

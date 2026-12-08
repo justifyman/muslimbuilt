@@ -1,4 +1,4 @@
-import { ArrowLeft, ExternalLink, HandHeart, ImagePlus, Megaphone, Pencil, Trash2 } from "@/components/icons";
+import { ExternalLink, HandHeart, ImagePlus, Megaphone, Pencil, Trash2 } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,7 +37,7 @@ export default function ProjectPage({ params, searchParams }: PageProps<"/projec
   return (
     <Suspense
       fallback={
-        <div className="grid gap-6">
+        <div className="grid">
           <Skeleton className="h-80 rounded-md" />
           <Skeleton className="h-60 rounded-md" />
         </div>
@@ -66,19 +66,16 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
   const team = [{ ...p.owner, role: "Owner" }, ...p.contributors];
 
   return (
-    <div className="grid gap-8">
-      <Link href="/projects" className="flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-        <ArrowLeft className="size-4" /> Projects
-      </Link>
+    <div className="grid">
 
-      <section className="overflow-hidden rounded-md border bg-card">
-        <div className="relative aspect-[3/1] max-h-80 w-full overflow-hidden bg-muted" style={{ backgroundColor: p.cover?.color }}>
+      <section className="panel overflow-hidden">
+        <div className="relative aspect-[3/1] max-h-80 w-full overflow-hidden border-b bg-muted" style={{ backgroundColor: p.cover?.color }}>
           {p.cover ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.cover.url} alt="" className="size-full object-cover" />
           ) : null}
         </div>
-        <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div className="grid px-6 py-5 lg:items-end">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
               <ProjectStatusBadge status={p.status} />
@@ -87,7 +84,7 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
               </Link>
               <span>· Updated {formatDate(p.updatedAt)}</span>
             </div>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight">{p.title}</h1>
+            <h1 className="mt-2 text-2xl font-bold tracking-tight">{p.title}</h1>
             <p className="mt-2 max-w-2xl text-muted-foreground sm:text-lg">{p.summary}</p>
             <div className="mt-4 flex items-center gap-3">
               <div className="flex -space-x-2">
@@ -154,17 +151,17 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
         ) : null}
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="grid min-w-0 content-start gap-10">
-          <section>
-            <h2 className="mb-3 text-lg font-semibold tracking-tight">About</h2>
+      <div className="grid">
+        <div className="grid min-w-0 content-start">
+          <section className="panel px-6 py-5">
+            <h2 className="mb-3 text-[17px] font-semibold">About</h2>
             {p.description ? <Markdown>{p.description}</Markdown> : <p className="text-sm text-muted-foreground">No description yet.</p>}
             <TagList tags={p.tags} className="mt-4" />
           </section>
 
           {p.images.length ? (
-            <section>
-              <h2 className="mb-3 text-lg font-semibold tracking-tight">Gallery</h2>
+            <section className="panel px-6 py-5">
+              <h2 className="mb-3 text-[17px] font-semibold">Gallery</h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {p.images.map((img, i) => (
                   <a
@@ -189,15 +186,15 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
           ) : null}
 
           {work.items.length ? (
-            <section>
-              <h2 className="mb-3 text-lg font-semibold tracking-tight">Work in the gallery</h2>
+            <section className="panel px-6 py-5">
+              <h2 className="mb-3 text-[17px] font-semibold">Work in the gallery</h2>
               <GalleryStrip items={work.items} />
             </section>
           ) : null}
 
-          <section>
+          <section className="panel px-6 py-5">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-lg font-semibold tracking-tight">Updates & discussion</h2>
+              <h2 className="text-[17px] font-semibold">Updates & discussion</h2>
               {isTeam ? (
                 <Link href={`/submit?type=project&project=${p.slug}`} className="text-sm text-primary hover:underline">
                   Post an update
@@ -217,7 +214,7 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
             )}
           </section>
 
-          <section className="rounded-md border bg-card p-5 sm:p-7">
+          <section className="panel px-6 py-5">
             <CommentsSection
               targetType="project"
               targetId={p.id}
@@ -230,9 +227,9 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
           </section>
         </div>
 
-        <aside className="grid h-fit min-w-0 gap-4 lg:sticky lg:top-20">
-          <div className="rounded-md border bg-card p-4">
-            <p className="mb-3 text-[15px] font-bold">Team</p>
+        <aside className="grid h-fit min-w-0">
+          <div className="panel px-6 py-5">
+            <p className="eyebrow mb-3 text-muted-foreground">Team</p>
             <ul className="grid gap-3">
               {team.map((m) => (
                 <li key={m.id}>
@@ -248,8 +245,8 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
             </ul>
           </div>
           {p.links.length ? (
-            <div className="rounded-md border bg-card p-2">
-              <p className="px-2 pt-2 pb-1 text-[15px] font-bold">Links</p>
+            <div className="panel px-6 py-5">
+              <p className="eyebrow mb-2 text-muted-foreground">Links</p>
               {p.links.map((l) => (
                 <a
                   key={l.url}
@@ -266,8 +263,8 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
             </div>
           ) : null}
           {collabs.collabs.length ? (
-            <div className="grid gap-2">
-              <p className="px-1 text-[15px] font-bold">Looking for collaborators</p>
+            <div className="-mx-6 grid divide-y">
+              <p className="eyebrow text-muted-foreground">Looking for collaborators</p>
               {collabs.collabs.map((c) => (
                 <CollabCard key={c.id} collab={c} compact />
               ))}

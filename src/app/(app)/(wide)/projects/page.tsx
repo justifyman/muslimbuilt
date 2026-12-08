@@ -1,12 +1,14 @@
-import { FolderKanban, Plus, Search } from "@/components/icons";
+import { FolderKanban, Plus } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ProjectCard, ProjectCardSkeleton } from "@/components/projects/project-card";
 import { EmptyState } from "@/components/shared/empty-state";
+import { ChipDivider, FilterBar, ResultsNote } from "@/components/shared/filter-bar";
+import { PageHeader } from "@/components/shared/page-header";
+import { SearchField } from "@/components/shared/search-field";
 import { chip, TabsNav } from "@/components/shared/tabs-nav";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { PROJECT_STATUSES, type ProjectStatus } from "@/db/schema";
 import { getViewer } from "@/lib/auth";
 import { PROJECT_CATEGORIES, PROJECT_STATUS_META } from "@/lib/constants";
@@ -47,21 +49,22 @@ function href(s: ReturnType<typeof parse>, patch: Record<string, string | undefi
 
 export default function ProjectsPage({ searchParams }: PageProps<"/projects">) {
   return (
-    <div className="grid grid-cols-1 gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Projects</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">Ideas, works in progress and finished pieces — and the teams making them.</p>
-        </div>
-        <Button asChild className="h-10 rounded-md px-4">
-          <Link href="/projects/new">
-            <Plus /> Start a project
-          </Link>
-        </Button>
-      </div>
+    <div className="grid grid-cols-1">
+      <PageHeader
+        className="mb-0"
+        title="Projects"
+        description="Ideas, works in progress and finished pieces — and the teams making them."
+        actions={
+          <Button asChild>
+            <Link href="/projects/new">
+              <Plus /> Start a project
+            </Link>
+          </Button>
+        }
+      />
       <Suspense
         fallback={
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-6 grid divide-y">
             {Array.from({ length: 6 }).map((_, i) => (
               <ProjectCardSkeleton key={i} />
             ))}
@@ -89,69 +92,52 @@ async function ProjectsBody({ searchParams }: { searchParams: SP }) {
   const filtering = !!(s.status || s.category || s.q || s.tag);
 
   return (
-    <div className="grid grid-cols-1 gap-5">
-      <div className="flex flex-wrap items-center gap-3">
-        <TabsNav
-          active={s.status ?? "all"}
-          tabs={[
-            { value: "all", label: "All", href: href(s, { status: undefined }) },
-            ...PROJECT_STATUSES.map((st) => ({ value: st, label: PROJECT_STATUS_META[st].label, icon: PROJECT_STATUS_META[st].icon, href: href(s, { status: st }) })),
-          ]}
-        />
-        <span className="flex-1" />
-        <form action="/projects" className="relative w-full sm:w-64">
-          {s.status ? <input type="hidden" name="status" value={s.status} /> : null}
-          {s.category ? <input type="hidden" name="category" value={s.category} /> : null}
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            key={s.q}
-            name="q"
-            defaultValue={s.q}
-            placeholder="Search projects"
-            aria-label="Search projects"
-            className="h-10 pl-10"
+    <div className="grid grid-cols-1">
+      <FilterBar
+        label="Categories"
+        search={<SearchField action="/projects" placeholder="Search projects" defaultValue={s.q} hidden={{ status: s.status, category: s.category }} />}
+        sort={
+          <TabsNav
+            size="sm"
+            active={s.sort}
+            tabs={[
+              { value: "updated", label: "Recent", href: href(s, { sort: undefined }) },
+              { value: "new", label: "Newest", href: href(s, { sort: "new" }) },
+              { value: "popular", label: "Popular", href: href(s, { sort: "popular" }) },
+            ]}
           />
-        </form>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <nav className="-mx-1 flex min-w-0 max-w-full gap-2 overflow-x-auto px-1 pb-1 scrollbar-none" aria-label="Categories">
-          {[undefined, ...PROJECT_CATEGORIES].map((c) => (
-            <Link
-              key={c ?? "all"}
-              href={href(s, { category: c })}
-              className={chip(s.category === c)}
-            >
-              {c ?? "Every category"}
+        }
+      >
+        <Link href={href(s, { status: undefined })} className={chip(!s.status)}>
+          All
+        </Link>
+        {PROJECT_STATUSES.map((st) => {
+          const meta = PROJECT_STATUS_META[st];
+          return (
+            <Link key={st} href={href(s, { status: st })} className={chip(s.status === st)}>
+              <meta.icon className="size-3.5" /> {meta.label}
             </Link>
-          ))}
-        </nav>
-        <TabsNav
-          size="sm"
-          active={s.sort}
-          tabs={[
-            { value: "updated", label: "Recently updated", href: href(s, { sort: undefined }) },
-            { value: "new", label: "Newest", href: href(s, { sort: "new" }) },
-            { value: "popular", label: "Popular", href: href(s, { sort: "popular" }) },
-          ]}
-        />
-      </div>
-      {s.q || s.tag ? (
-        <p className="-mt-2 text-sm text-muted-foreground">
-          {s.q ? <>Results for “{s.q}”</> : <>Tagged #{s.tag}</>} ·{" "}
-          <Link href={href(s, { q: undefined, tag: undefined })} className="text-primary hover:underline">
-            clear
+          );
+        })}
+        <ChipDivider />
+        {PROJECT_CATEGORIES.map((c) => (
+          <Link key={c} href={href(s, { category: s.category === c ? undefined : c })} aria-pressed={s.category === c} className={chip(s.category === c)}>
+            {c}
           </Link>
-        </p>
+        ))}
+      </FilterBar>
+      {s.q || s.tag ? (
+        <ResultsNote clearHref={href(s, { q: undefined, tag: undefined })}>{s.q ? <>Results for “{s.q}”</> : <>Tagged #{s.tag}</>}</ResultsNote>
       ) : null}
       {projects.length ? (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-6 grid divide-y">
             {projects.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
           </div>
           {nextOffset !== null ? (
-            <div className="flex justify-center">
+            <div className="flex justify-center py-6">
               <Button asChild variant="outline">
                 <Link href={href(s, { page: String(s.page + 1) })} scroll={false}>
                   Show more projects

@@ -41,6 +41,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The sidebar's "New post" button lives in the bottom-left corner; keep the dev badge clear of it.
+  devIndicators: { position: "bottom-right" },
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,

@@ -34,7 +34,7 @@ type SP = PageProps<"/search">["searchParams"];
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (
-    <div className="grid grid-cols-1 gap-6">
+    <div className="grid grid-cols-1">
       <Suspense fallback={<MasonrySkeleton count={8} />}>
         <Results searchParams={searchParams} />
       </Suspense>
@@ -129,7 +129,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
       ) : (
         <div className="grid grid-cols-1 gap-10">
           <Section title="People" href={more("people")} show={show("people")}>
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2">
               {r.people.map((u) => (
                 <div key={u.id} className="flex items-center gap-3 rounded-md border bg-card p-3">
                   <Link href={`/u/${u.username}`} className="flex min-w-0 flex-1 items-center gap-3">
@@ -155,35 +155,35 @@ async function Results({ searchParams }: { searchParams: SP }) {
             </div>
           </Section>
           <Section title="Directory" href={more("directory")} show={show("directory")}>
-            <div className="grid max-w-4xl gap-1">
+            <div className="-mx-6 grid divide-y">
               {r.directory.map((l) => (
                 <ListingRow key={l.id} listing={l} />
               ))}
             </div>
           </Section>
           <Section title="Projects" href={more("projects")} show={show("projects")}>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="-mx-6 grid divide-y">
               {r.projects.map((p) => (
                 <ProjectCard key={p.id} project={p} />
               ))}
             </div>
           </Section>
           <Section title="Communities" href={more("communities")} show={show("communities")}>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2">
               {r.communities.map((c) => (
                 <CommunityCard key={c.id} community={c} />
               ))}
             </div>
           </Section>
           <Section title="Opportunities" href={more("opportunities")} show={show("opportunities")}>
-            <div className="grid gap-3 lg:grid-cols-2">
+            <div className="-mx-6 grid divide-y">
               {r.opportunities.map((o) => (
                 <OpportunityCard key={o.id} opp={o} />
               ))}
             </div>
           </Section>
           <Section title="Collaborations" href={more("collaborations")} show={show("collaborations")}>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="-mx-6 grid divide-y">
               {r.collabs.map((c) => (
                 <CollabCard key={c.id} collab={c} />
               ))}

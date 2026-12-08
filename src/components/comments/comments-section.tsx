@@ -26,7 +26,7 @@ export async function CommentsSection({
   return (
     <section id="comments" className="scroll-mt-20">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-xl font-bold tracking-tight">
+        <h2 className="text-[17px] font-semibold tracking-tight">
           {total} {total === 1 ? "comment" : "comments"}
         </h2>
         <TabsNav

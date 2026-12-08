@@ -41,9 +41,9 @@ export function Feed({
   }
 
   return (
-    <div className="-mx-3 grid">
+    <div className="-mx-6 divide-y">
       {items.map((p) => (
-        <div key={p.id} className="border-b">
+        <div key={p.id}>
           <PostCard post={p} viewerId={viewerId} showCommunity={showCommunity} canModerate={canModerate} />
         </div>
       ))}
@@ -67,20 +67,20 @@ export function Feed({
 
 export function FeedSkeleton({ count = 3 }: { count?: number }) {
   return (
-    <div className="-mx-3 grid">
+    <div className="-mx-6 divide-y">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="border-b px-3 py-4">
-          <div className="flex items-center gap-2">
-            <div className="size-5 animate-pulse rounded-md bg-muted" />
-            <div className="h-3 w-40 animate-pulse rounded-md bg-muted" />
-          </div>
-          <div className="mt-3 h-5 w-3/4 animate-pulse rounded-md bg-muted" />
-          <div className="mt-2 h-3.5 w-full animate-pulse rounded-md bg-muted" />
-          <div className="mt-1.5 h-3.5 w-2/3 animate-pulse rounded-md bg-muted" />
-          {i === 0 ? <div className="mt-3 h-56 animate-pulse rounded-md bg-muted" /> : null}
-          <div className="mt-4 flex gap-2">
-            <div className="h-7 w-24 animate-pulse rounded-md bg-muted" />
-            <div className="h-7 w-20 animate-pulse rounded-md bg-muted" />
+        <div key={i} className="flex gap-3 px-6 py-4">
+          <div className="size-9 shrink-0 animate-pulse rounded-full bg-muted" />
+          <div className="min-w-0 flex-1">
+            <div className="h-3.5 w-32 animate-pulse rounded-full bg-muted" />
+            <div className="mt-2.5 h-3.5 w-full animate-pulse rounded-full bg-muted" />
+            <div className="mt-2 h-3.5 w-2/3 animate-pulse rounded-full bg-muted" />
+            {i === 0 ? <div className="mt-3 h-56 w-4/5 animate-pulse rounded-lg bg-muted" /> : null}
+            <div className="mt-3.5 flex gap-6">
+              <div className="h-3.5 w-10 animate-pulse rounded-full bg-muted" />
+              <div className="h-3.5 w-10 animate-pulse rounded-full bg-muted" />
+              <div className="h-3.5 w-10 animate-pulse rounded-full bg-muted" />
+            </div>
           </div>
         </div>
       ))}

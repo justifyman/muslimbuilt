@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import type { ListingCategory } from "@/db/schema";
 import { loadListings } from "@/lib/actions/listings";
 import type { ListingCardData } from "@/lib/queries/listings";
-import { ListingRow } from "./listing-card";
+import { ListingCard } from "./listing-card";
 
 export function ListingList({
   initial,
@@ -25,17 +25,17 @@ export function ListingList({
   }, [key]);
   const { items, pending, error, loadMore, sentinel } = useInfinite(initial, nextOffset, load);
   return (
-    <div className="grid gap-1">
-      {items.map((l, i) => (
-        <ListingRow key={l.id} listing={l} rank={query.sort === "popular" && !query.q ? i + 1 : undefined} />
+    <div className="-mx-6 divide-y">
+      {items.map((l) => (
+        <ListingCard key={l.id} listing={l} />
       ))}
-      <div ref={sentinel} />
+      <div ref={sentinel} className="col-span-full" />
       {pending ? (
-        <div className="flex justify-center py-4 text-muted-foreground">
+        <div className="flex justify-center py-4 text-muted-foreground col-span-full">
           <Loader2 className="size-5 animate-spin" />
         </div>
       ) : error ? (
-        <Button variant="outline" size="sm" className="mx-auto" onClick={loadMore}>
+        <Button variant="outline" size="sm" className="mx-auto col-span-full" onClick={loadMore}>
           <RotateCw /> Retry
         </Button>
       ) : null}

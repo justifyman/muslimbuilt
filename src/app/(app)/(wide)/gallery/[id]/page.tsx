@@ -1,4 +1,4 @@
-import { ArrowLeft, Bookmark, FolderKanban, Heart, Pencil, Trash2 } from "@/components/icons";
+import { Bookmark, FolderKanban, Heart, Pencil, Trash2 } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,7 +40,7 @@ export default function GalleryItemPage({ params, searchParams }: PageProps<"/ga
   return (
     <Suspense
       fallback={
-        <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
+        <div className="grid">
           <Skeleton className="h-[70vh] rounded-md" />
           <Skeleton className="h-96 rounded-md" />
         </div>
@@ -88,10 +88,7 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
   return (
     <div className="grid gap-12">
       <div>
-        <Link href="/gallery" className="mb-4 flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-          <ArrowLeft className="size-4" /> Gallery
-        </Link>
-        <article className="grid overflow-hidden rounded-md border bg-card lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <article className="grid overflow-hidden rounded-md border bg-card">
           <div className="bg-muted/40 p-2 sm:p-3">
             <div className={cn("grid gap-3", media.length === 1 && "lg:sticky lg:top-20")}>
               {media.map((m, i) => (
@@ -142,7 +139,7 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
               >
                 {GALLERY_CATEGORY_LABELS[item.category]}
               </Link>
-              <h1 className="mt-1 text-3xl font-bold tracking-tight">{item.title}</h1>
+              <h1 className="mt-1 text-2xl font-bold tracking-tight">{item.title}</h1>
               {item.description ? <Markdown className="mt-3">{item.description}</Markdown> : null}
               <TagList tags={item.tags} className="mt-4" />
               {item.project ? (

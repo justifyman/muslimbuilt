@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CollabCard } from "@/components/collabs/collab-card";
 import { CommunityCard } from "@/components/communities/community-card";
-import { ListingFeatureCard } from "@/components/directory/listing-card";
+import { ListingRow } from "@/components/directory/listing-card";
 import { Masonry, MasonrySkeleton } from "@/components/gallery/masonry";
 import { OpportunityCard } from "@/components/opportunities/opportunity-card";
 import { CreatorCard } from "@/components/profile/creator-card";
@@ -43,7 +43,7 @@ export default function DiscoverPage() {
 function DiscoverSkeleton() {
   return (
     <div className="grid gap-12">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         {Array.from({ length: 4 }).map((_, i) => (
           <Skeleton key={i} className="h-72 rounded-md" />
         ))}
@@ -57,7 +57,7 @@ function Head({ title, sub, href }: { title: string; sub?: string; href?: string
   return (
     <div className="mb-4 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-xl font-bold tracking-tight">{title}</h2>
+        <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
         {sub ? <p className="mt-0.5 text-[15px] text-muted-foreground">{sub}</p> : null}
       </div>
       {href ? (
@@ -88,9 +88,9 @@ async function DiscoverBody() {
       {featured.listings.length ? (
         <section>
           <Head title="Featured in the directory" sub="Studios, creators and products curated by the bayin team." href="/directory" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="-mx-6 grid divide-y">
             {featured.listings.map((l) => (
-              <ListingFeatureCard key={l.id} listing={l} />
+              <ListingRow key={l.id} listing={l} />
             ))}
           </div>
         </section>
@@ -106,7 +106,7 @@ async function DiscoverBody() {
       {creators.length ? (
         <section>
           <Head title={me?.interests.length ? "Creators you might like" : "Creators to follow"} sub={me?.interests.length ? "Based on your interests." : undefined} />
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4">
             {creators.map((c) => (
               <CreatorCard key={c.id} creator={c} signedIn={!!viewerId} />
             ))}
@@ -114,11 +114,11 @@ async function DiscoverBody() {
         </section>
       ) : null}
 
-      <div className="grid gap-12 lg:grid-cols-2">
+      <div className="grid gap-12">
         {closing.length ? (
           <section className="min-w-0">
             <Head title="Closing soon" sub="Grants, competitions and roles with upcoming deadlines." href="/opportunities" />
-            <div className="grid gap-3">
+            <div className="-mx-6 grid divide-y">
               {closing.map((o) => (
                 <OpportunityCard key={o.id} opp={o} />
               ))}
@@ -128,7 +128,7 @@ async function DiscoverBody() {
         {collabs.collabs.length ? (
           <section className="min-w-0">
             <Head title="Looking for collaborators" href="/collaborations" />
-            <div className="grid gap-3">
+            <div className="-mx-6 grid divide-y">
               {collabs.collabs.map((c) => (
                 <CollabCard key={c.id} collab={c} compact />
               ))}
@@ -140,7 +140,7 @@ async function DiscoverBody() {
       {projects.projects.length ? (
         <section>
           <Head title="Popular projects" href="/projects?sort=popular" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-6 grid divide-y">
             {projects.projects.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
@@ -151,7 +151,7 @@ async function DiscoverBody() {
       {communities.length ? (
         <section>
           <Head title="Active communities" href="/communities" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             {communities.map((c) => (
               <CommunityCard key={c.id} community={c} />
             ))}

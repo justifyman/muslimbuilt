@@ -66,7 +66,7 @@ export function ListingForm({ initial, listingId }: { initial: ListingFormValues
   return (
     <form onSubmit={submit} className="grid gap-5">
       <FormSection title="What are you listing?" description="Pick the category that fits best — it decides where people find you.">
-        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" role="radiogroup" aria-label="Category">
+        <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Category">
           {LISTING_CATEGORIES.map((c) => {
             const meta = LISTING_CATEGORY_META[c];
             const on = v.category === c;

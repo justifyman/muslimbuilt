@@ -1,4 +1,4 @@
-import { CalendarDays, Clock, Flame, ScrollText, ShieldCheck, Trophy } from "@/components/icons";
+import { CalendarDays, ScrollText, ShieldCheck } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -122,9 +122,9 @@ async function CommunityView({
             size="sm"
             active={sort}
             tabs={[
-              { value: "hot", label: "Hot", href: base, icon: Flame },
-              { value: "new", label: "New", href: `${base}?sort=new`, icon: Clock },
-              { value: "top", label: "Top", href: `${base}?sort=top`, icon: Trophy },
+              { value: "hot", label: "Hot", href: base },
+              { value: "new", label: "New", href: `${base}?sort=new` },
+              { value: "top", label: "Top", href: `${base}?sort=top` },
             ]}
           />
           <Suspense fallback={<FeedSkeleton count={2} />}>

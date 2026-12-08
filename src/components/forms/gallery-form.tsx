@@ -70,7 +70,7 @@ export function GalleryForm({
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-6 rounded-md border bg-card p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-8">
+    <form onSubmit={submit} className="grid gap-6 rounded-md border bg-card p-5 sm:p-7 lg:gap-8">
       <div className="grid content-start gap-4">
         <Field label="Your work" error={errors.media} hint={`JPG, PNG, WebP or GIF up to ${toMB(MAX_IMAGE_BYTES)} MB, or MP4, WebM or MOV video up to ${toMB(MAX_VIDEO_BYTES)} MB.`}>
           <ImageUpload

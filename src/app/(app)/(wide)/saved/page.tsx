@@ -110,7 +110,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     }
     case "collections":
       return collections.length ? (
-        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-5 sm:grid-cols-3">
           {collections.map((c) => (
             <CollectionTile key={c.id} c={c} />
           ))}
@@ -142,7 +142,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "directory": {
       const listings = await getSavedListings(userId);
       return listings.length ? (
-        <div className="grid max-w-4xl gap-1">
+        <div className="-mx-6 grid divide-y">
           {listings.map((l) => (
             <ListingRow key={l.id} listing={l} />
           ))}
@@ -154,7 +154,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "projects": {
       const projects = await getSavedProjects(userId);
       return projects.length ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="-mx-6 grid divide-y">
           {projects.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
@@ -166,7 +166,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "opportunities": {
       const opps = await getSavedOpportunities(userId);
       return opps.length ? (
-        <div className="grid gap-3 lg:grid-cols-2">
+        <div className="-mx-6 grid divide-y">
           {opps.map((o) => (
             <OpportunityCard key={o.id} opp={o} />
           ))}
@@ -178,7 +178,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "collaborations": {
       const collabs = await getSavedCollabs(userId);
       return collabs.length ? (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="-mx-6 grid divide-y">
           {collabs.map((c) => (
             <CollabCard key={c.id} collab={c} />
           ))}

@@ -140,14 +140,14 @@ async function Overview({ profile: p, viewerId }: { profile: Profile; viewerId: 
       {projects.projects.length ? (
         <section>
           <SectionHead title="Projects" href={`${base}?tab=projects`} more="All projects" />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-6 grid divide-y">
             {projects.projects.map((pr) => (
               <ProjectCard key={pr.id} project={pr} />
             ))}
           </div>
         </section>
       ) : null}
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="grid gap-10">
         {posts.posts.length ? (
           <section className="min-w-0">
             <SectionHead title="Recent posts" href={`${base}?tab=posts`} more="All posts" />
@@ -197,7 +197,7 @@ async function ProjectsTab({ profile: p, viewerId }: { profile: Profile; viewerI
     );
   }
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="-mx-6 grid divide-y">
       {projects.map((pr) => (
         <ProjectCard key={pr.id} project={pr} />
       ))}
@@ -262,7 +262,7 @@ async function ListingsTab({ profile: p, viewerId }: { profile: Profile; viewerI
     );
   }
   return (
-    <div className="grid max-w-4xl gap-1">
+    <div className="-mx-6 grid divide-y">
       {listings.map((l) => (
         <ListingRow key={l.id} listing={l} />
       ))}

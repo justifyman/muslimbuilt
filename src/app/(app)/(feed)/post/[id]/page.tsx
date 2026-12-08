@@ -1,4 +1,4 @@
-import { ArrowLeft, FolderKanban, MessageSquare } from "@/components/icons";
+import { FolderKanban, MessageSquare } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -73,10 +73,7 @@ async function PostView({
   const sort = (["top", "new", "old"].includes(sp.sort as string) ? sp.sort : "top") as CommentSort;
 
   return (
-    <div className="grid gap-4">
-      <Link href={`/c/${post.community.slug}`} className="flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-        <ArrowLeft className="size-4" /> c/{post.community.slug}
-      </Link>
+    <div className="grid gap-4 pt-5">
 
       <article className="px-1 sm:px-2">
         <header className="flex items-center gap-3">
@@ -137,14 +134,14 @@ async function PostView({
 
         <footer className="mt-5 flex flex-wrap items-center gap-2">
           <VoteButtons id={post.id} kind="post" score={post.score} myVote={post.myVote} />
-          <Button asChild variant="secondary" size="sm" className={ACTION}>
+          <Button asChild variant="ghost" size="sm" className={ACTION}>
             <a href="#comments">
               <MessageSquare /> {formatCount(post.commentCount)}
               <span className="sr-only">{post.commentCount === 1 ? "comment" : "comments"}</span>
             </a>
           </Button>
-          <SaveButton type="post" id={post.id} saved={post.saved} variant="secondary" className={ACTION} />
-          <ShareButton path={`/post/${post.id}`} title={post.title} variant="secondary" className={ACTION} />
+          <SaveButton type="post" id={post.id} saved={post.saved} variant="ghost" className={ACTION} />
+          <ShareButton path={`/post/${post.id}`} title={post.title} variant="ghost" className={ACTION} />
         </footer>
       </article>
 

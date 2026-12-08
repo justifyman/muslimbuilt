@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-/** The one filter-chip style used across the app. */
+/** The one filter-pill style used across the app: outlined, filled black when picked. */
 export function chip(on: boolean) {
   return cn(
-    "flex h-8 shrink-0 items-center gap-1.5 rounded-md border px-3 text-[13px] font-medium whitespace-nowrap transition-colors",
-    on ? "border-foreground bg-foreground text-background" : "bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground",
+    "flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[14px] whitespace-nowrap transition-colors",
+    on ? "border-foreground bg-foreground font-medium text-background" : "border-input bg-card text-foreground hover:bg-accent",
   );
 }
 
@@ -25,9 +25,9 @@ export function TabsNav({
   fill?: boolean;
 }) {
   if (size === "sm") {
-    // Filter chips.
+    // Sort order: plain words, the chosen one darker.
     return (
-      <nav className={cn("flex gap-2 overflow-x-auto scrollbar-none", className)} aria-label="Tabs">
+      <nav className={cn("flex shrink-0 items-center gap-3.5", className)} aria-label="Sort">
         {tabs.map((t) => {
           const on = t.value === active;
           const Icon = t.icon;
@@ -37,7 +37,7 @@ export function TabsNav({
               href={t.href}
               scroll={false}
               aria-current={on ? "page" : undefined}
-              className={chip(on)}
+              className={cn("flex items-center gap-1.5 text-[14px] whitespace-nowrap transition-colors", on ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground")}
             >
               {Icon ? <Icon className="size-3.5" /> : null}
               {t.label}
@@ -74,9 +74,9 @@ export function TabsNav({
       </nav>
     );
   }
-  // Underlined tabs: the active one is darker, with a thin bar under it.
+  // Full-width tabs, the active one in black with a hairline under it.
   return (
-    <nav className={cn("flex overflow-x-auto border-b scrollbar-none", className)} aria-label="Tabs">
+    <nav className={cn("-mx-6 flex border-b", className)} aria-label="Tabs">
       {tabs.map((t) => {
         const on = t.value === active;
         return (
@@ -86,8 +86,8 @@ export function TabsNav({
             scroll={false}
             aria-current={on ? "page" : undefined}
             className={cn(
-              "relative flex h-11 shrink-0 items-center px-3 text-[15px] whitespace-nowrap transition-colors first:pl-0 hover:text-foreground",
-              on ? "font-semibold text-foreground after:absolute after:right-3 after:bottom-[-1px] after:left-3 after:h-0.5 after:bg-foreground first:after:left-0" : "text-muted-foreground",
+              "relative flex h-12 min-w-0 flex-1 items-center justify-center px-2 text-[15px] whitespace-nowrap transition-colors",
+              on ? "font-semibold text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-foreground" : "text-muted-foreground hover:text-foreground",
             )}
           >
             {t.label}

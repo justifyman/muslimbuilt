@@ -34,6 +34,8 @@ export type PostCardData = {
   project: { slug: string; title: string } | null;
   myVote: number;
   saved: boolean;
+  /** Whether the viewer already follows the author (false when logged out). */
+  authorFollowed: boolean;
 };
 
 const HOT = sql`(sign(${posts.score}) * log(greatest(abs(${posts.score}), 1)) + ${posts.commentCount} * 0.05 + extract(epoch from ${posts.createdAt}) / 45000)`;
@@ -65,6 +67,9 @@ function postColumns(viewerId: string | null) {
       ? sql<number>`coalesce((select ${postVotes.value} from ${postVotes} where ${postVotes.postId} = ${ref(posts.id)} and ${postVotes.userId} = ${viewerId}), 0)::int`
       : sql<number>`0`,
     saved: savedByViewer("post", posts.id, viewerId),
+    authorFollowed: viewerId
+      ? sql<boolean>`exists(select 1 from ${follows} where ${follows.followerId} = ${viewerId} and ${follows.followingId} = ${ref(posts.authorId)})`
+      : sql<boolean>`false`,
   };
 }
 
@@ -85,6 +90,7 @@ function toCard(row: RawRow, truncate?: number): PostCardData {
     ...rest,
     body: truncate && rest.body.length > truncate ? `${rest.body.slice(0, truncate)}…` : rest.body,
     myVote: Number(row.myVote),
+    authorFollowed: Boolean(row.authorFollowed),
     project: projectSlug && projectTitle ? { slug: projectSlug, title: projectTitle } : null,
   };
 }

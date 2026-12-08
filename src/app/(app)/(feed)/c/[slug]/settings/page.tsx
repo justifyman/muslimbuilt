@@ -1,6 +1,4 @@
-import { ArrowLeft } from "@/components/icons";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ModeratorManager } from "@/components/communities/moderator-manager";
@@ -32,10 +30,7 @@ async function Settings({ params }: { params: PageProps<"/c/[slug]/settings">["p
   }
   return (
     <>
-      <Link href={`/c/${c.slug}`} className="mb-3 flex w-fit items-center gap-2 text-[15px] font-semibold hover:underline">
-        <ArrowLeft className="size-4" /> c/{c.slug}
-      </Link>
-      <PageHeader title="Mod tools" description={`Manage ${c.name}'s details, rules and moderators.`} />
+      <PageHeader parent={{ label: `c/${c.slug}`, href: `/c/${c.slug}` }} title="Mod tools" description={`Manage ${c.name}'s details, rules and moderators.`} />
       <div className="grid gap-4">
         <CommunityForm
           communityId={c.id}
