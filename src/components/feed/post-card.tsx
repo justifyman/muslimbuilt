@@ -1,33 +1,31 @@
 "use client";
 
-import { ChevronRight, FolderKanban, MessageSquare, MoreHorizontal, Pencil, Trash2 } from "@/components/icons";
+import { MessageCircle, MoreVertical, Package, Pencil, Trash2 } from "@/components/icons";
 import Link from "next/link";
+import { AuthorCard } from "@/components/shared/author-card";
 import { ConfirmAction } from "@/components/shared/confirm-action";
-import { FollowBadge } from "@/components/shared/follow-badge";
+import { FollowButton } from "@/components/shared/follow-button";
 import { SaveButton } from "@/components/shared/save-button";
 import { ShareButton } from "@/components/shared/share-button";
 import { TimeAgo } from "@/components/shared/time-ago";
 import { UserAvatar } from "@/components/shared/user-avatar";
 import { VoteButtons } from "@/components/shared/vote-buttons";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { deletePost } from "@/lib/actions/posts";
+import { POST_CHANNEL } from "@/lib/constants";
 import type { PostCardData } from "@/lib/queries/posts";
-import { excerpt, formatCount } from "@/lib/utils";
+import { cn, excerpt, formatCount } from "@/lib/utils";
 import { LinkPreview, PostImages } from "./post-media";
+import { ACTION, FLAIR } from "./post-styles";
 
 export function PostMenu({ post, canEdit, canDelete }: { post: Pick<PostCardData, "id" | "title">; canEdit: boolean; canDelete: boolean }) {
   if (!canEdit && !canDelete) return null;
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-sm" className="relative z-10 rounded-full text-muted-foreground hover:bg-accent hover:text-foreground" aria-label="Post options">
-          <MoreHorizontal />
+        <Button variant="ghost" size="icon-sm" className="relative z-10 -mt-1 -mr-2 size-8 rounded-lg text-muted-foreground hover:bg-secondary hover:text-foreground" aria-label="Post options">
+          <MoreVertical className="size-[18px]" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -56,20 +54,12 @@ export function PostMenu({ post, canEdit, canDelete }: { post: Pick<PostCardData
   );
 }
 
-/** Post actions: bare icons with their count, a soft circle behind them on hover. */
-export const ACTION = "h-9 gap-1 rounded-full px-3 text-[14px] font-normal text-charcoal hover:bg-accent hover:text-foreground [&_svg:not([class*='size-'])]:size-[18px]";
-
-/** Threads' topic glyph: a small cluster of dots before a topic's name. */
-function TopicGlyph() {
-  return (
-    <svg viewBox="0 0 12 12" className="size-[11px] shrink-0" fill="currentColor" aria-hidden>
-      <circle cx="3.6" cy="3.4" r="2.3" />
-      <circle cx="8.7" cy="6" r="2.3" />
-      <circle cx="3.6" cy="8.6" r="2.3" />
-    </svg>
-  );
-}
-
+/**
+ * A forum post, laid out like a post in Peerlist's Scroll: the author's avatar beside their name (with a
+ * small Follow), "@handle • #channel • c/community • 3h" under it, the title and a few lines of
+ * text, its pictures or link, then the actions: the upvote, comments, save, and share at the end.
+ * Resting on the avatar or name opens the author's hover card. The whole post opens it.
+ */
 export function PostCard({
   post,
   viewerId,
@@ -83,86 +73,103 @@ export function PostCard({
 }) {
   const href = `/post/${post.id}`;
   const isAuthor = !!viewerId && viewerId === post.author.id;
-  const preview = excerpt(post.body, 320);
+  const preview = excerpt(post.body, 360);
+  const profile = `/u/${post.author.username}`;
 
   return (
-    <article className="group/card relative flex gap-3 px-6 pt-4 pb-2">
-      <div className="relative z-10 shrink-0 self-start">
-        <Link href={`/u/${post.author.username}`} aria-label={post.author.displayName}>
-          <UserAvatar user={post.author} className="size-9" />
-        </Link>
-        {!isAuthor && !post.authorFollowed ? <FollowBadge userId={post.author.id} name={post.author.displayName} loggedIn={!!viewerId} /> : null}
-      </div>
-      <div className="min-w-0 flex-1">
-        <header className="-mt-1 flex h-5 items-center gap-1.5 text-[15px] leading-5">
-          <span className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap">
-            <Link href={`/u/${post.author.username}`} className="relative z-10 truncate font-semibold hover:underline">
-              {post.author.username}
-            </Link>
-            {showCommunity ? (
-              <>
-                <ChevronRight className="size-2.5 shrink-0 text-muted-foreground" aria-hidden />
-                <Link href={`/c/${post.community.slug}`} className="relative z-10 flex min-w-0 items-center gap-1 font-semibold text-link hover:underline">
-                  <TopicGlyph />
-                  <span className="truncate">{post.community.name}</span>
-                </Link>
-              </>
-            ) : null}
-            <TimeAgo date={post.createdAt} className="shrink-0 text-muted-foreground" />
-          </span>
-          <span className="relative z-10 ml-auto -mr-2 flex shrink-0 items-center">
-            <PostMenu post={post} canEdit={isAuthor} canDelete={isAuthor || canModerate} />
-          </span>
-        </header>
-
-        {/* The title link stretches over the whole post (after:inset-0), so a click anywhere that
-            isn't another control opens it. */}
-        <h2 className="mt-0.5 text-[15px] leading-[21px] font-semibold text-pretty">
-          <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:bg-muted/40">
-            {post.title}
+    <article className="group/card relative px-4 py-4 transition-colors hover:bg-hover">
+      <div className="flex gap-3">
+        <AuthorCard user={post.author} following={post.authorFollowed} viewerId={viewerId}>
+          <Link href={profile} className="relative z-10 shrink-0 self-start rounded-full">
+            <UserAvatar user={post.author} className="size-10" />
           </Link>
-        </h2>
-        {preview ? <p className="line-clamp-4 text-[15px] leading-[21px] whitespace-pre-line">{preview}</p> : null}
+        </AuthorCard>
 
-        {post.images.length ? (
-          <div className="relative z-10 mt-2.5">
-            <Link href={href} tabIndex={-1} aria-hidden>
-              <PostImages images={post.images} />
+        <div className="min-w-0 flex-1">
+          <header className="flex items-start gap-2">
+            <div className="min-w-0 flex-1">
+              <div className="flex min-w-0 items-center gap-2">
+                <AuthorCard user={post.author} following={post.authorFollowed} viewerId={viewerId}>
+                  <Link href={profile} className="relative z-10 truncate text-[14px] leading-5 font-semibold text-foreground hover:underline">
+                    {post.author.displayName}
+                  </Link>
+                </AuthorCard>
+                {viewerId && !isAuthor && !post.authorFollowed ? (
+                  <span className="relative z-10 shrink-0">
+                    <FollowButton userId={post.author.id} following={false} tone="chip" />
+                  </span>
+                ) : null}
+              </div>
+              <p className="flex min-w-0 items-center gap-1 text-[12px] leading-4 text-muted-foreground">
+                <span className="truncate">@{post.author.username}</span>
+                <span aria-hidden>•</span>
+                <Link href={`/popular?type=${post.type}`} className="relative z-10 shrink-0 hover:text-foreground">
+                  #{POST_CHANNEL[post.type]}
+                </Link>
+                {showCommunity ? (
+                  <span className="flex min-w-0 items-center gap-1 max-sm:hidden">
+                    <span aria-hidden>•</span>
+                    <Link href={`/c/${post.community.slug}`} className="relative z-10 truncate hover:text-foreground">
+                      c/{post.community.slug}
+                    </Link>
+                  </span>
+                ) : null}
+                <span aria-hidden>•</span>
+                <TimeAgo date={post.createdAt} className="shrink-0" />
+              </p>
+            </div>
+            <PostMenu post={post} canEdit={isAuthor} canDelete={isAuthor || canModerate} />
+          </header>
+
+          {/* The title link stretches over the whole post (after:inset-0), so a click anywhere that
+              isn't another control opens it. */}
+          <h2 className="mt-3 text-[15px] leading-[22px] font-semibold text-pretty text-foreground">
+            <Link href={href} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none">
+              {post.title}
             </Link>
-          </div>
-        ) : post.linkUrl ? (
-          <div className="relative z-10 mt-2.5">
-            <LinkPreview url={post.linkUrl} />
-          </div>
-        ) : null}
+          </h2>
+          {preview ? <p className="mt-1 line-clamp-4 text-[14px] leading-[22px] whitespace-pre-line text-content">{preview}</p> : null}
 
-        {post.project || post.tags.length ? (
-          <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-muted-foreground">
-            {post.project ? (
-              <Link href={`/projects/${post.project.slug}`} className="relative z-10 inline-flex items-center gap-1.5 text-foreground hover:underline">
-                <FolderKanban className="size-3.5" /> {post.project.title}
+          {post.images.length ? (
+            <div className="relative z-10 mt-3">
+              <Link href={href} tabIndex={-1} aria-hidden>
+                <PostImages images={post.images} />
               </Link>
-            ) : null}
-            {post.tags.slice(0, 4).map((t) => (
-              <Link key={t} href={`/search?q=${encodeURIComponent(`#${t}`)}`} className="relative z-10 hover:text-foreground hover:underline">
-                #{t}
-              </Link>
-            ))}
-          </p>
-        ) : null}
+            </div>
+          ) : post.linkUrl ? (
+            <div className="relative z-10 mt-3">
+              <LinkPreview url={post.linkUrl} />
+            </div>
+          ) : null}
 
-        <footer className="relative z-10 mt-1 -ml-3 flex items-center">
-          <VoteButtons id={post.id} kind="post" score={post.score} myVote={post.myVote} />
-          <Button asChild variant="ghost" size="sm" className={ACTION}>
-            <Link href={`${href}#comments`}>
-              <MessageSquare />
-              {post.commentCount ? formatCount(post.commentCount) : null}
-              <span className="sr-only">{post.commentCount === 1 ? "comment" : "comments"}</span>
-            </Link>
-          </Button>
-          <ShareButton path={href} title={post.title} variant="ghost" showLabel={false} className={ACTION} />
-          <SaveButton type="post" id={post.id} saved={post.saved} variant="ghost" showLabel={false} className={ACTION} />
-        </footer>
+          {post.project || post.tags.length ? (
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              {post.project ? (
+                <Link href={`/projects/${post.project.slug}`} className={cn(FLAIR, "relative z-10 hover:text-foreground")}>
+                  <Package className="size-3.5" /> {post.project.title}
+                </Link>
+              ) : null}
+              {post.tags.slice(0, 3).map((t) => (
+                <Link key={t} href={`/search?q=${encodeURIComponent(`#${t}`)}`} className="relative z-10 text-[13px] text-muted-foreground transition-colors hover:text-brand">
+                  #{t}
+                </Link>
+              ))}
+            </div>
+          ) : null}
+
+          <footer className="relative z-10 mt-2 flex items-center gap-4">
+            <VoteButtons id={post.id} kind="post" score={post.score} myVote={post.myVote} />
+            <Button asChild variant="ghost" size="sm" className={ACTION}>
+              <Link href={`${href}#comments`}>
+                <MessageCircle />
+                <span className="font-mono text-[12px]">{formatCount(post.commentCount)}</span>
+                <span className="sr-only">{post.commentCount === 1 ? "comment" : "comments"}</span>
+              </Link>
+            </Button>
+            <SaveButton type="post" id={post.id} saved={post.saved} variant="ghost" showLabel={false} className={ACTION} />
+            <ShareButton path={href} title={post.title} variant="ghost" showLabel={false} className={cn(ACTION, "ml-auto mr-[-8px]")} />
+          </footer>
+        </div>
       </div>
     </article>
   );

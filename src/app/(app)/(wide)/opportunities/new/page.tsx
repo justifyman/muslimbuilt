@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Post an opportunity" };
 export default function NewOpportunityPage() {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader
+      <PageHeader className="mb-6"
         eyebrow="Opportunities"
         title="Post an opportunity"
         description="Share a competition, grant, scholarship, job, residency or programme. Link to the official application page."

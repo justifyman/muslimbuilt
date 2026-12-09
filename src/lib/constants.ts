@@ -36,6 +36,16 @@ type Meta = { label: string; icon: LucideIcon; className: string; description?: 
 /** Every type/category/status badge shares one neutral style; colour is reserved for actions. */
 const BADGE = "bg-muted text-foreground";
 
+/** Each post type as a Peerlist channel tag, shown as "#show", "#ask" beside the author. */
+export const POST_CHANNEL: Record<PostType, string> = {
+  discussion: "discuss",
+  showcase: "show",
+  idea: "idea",
+  project: "launch",
+  question: "ask",
+  resource: "resource",
+};
+
 export const POST_TYPE_META: Record<PostType, Meta> = {
   discussion: {
     label: "Discussion",
@@ -199,7 +209,7 @@ export const LOCATION_TYPE_LABELS = {
 } as const;
 
 export const CONTACT_METHOD_LABELS = {
-  in_app: "Through bayin (express interest)",
+  in_app: "Through muslimbuilt (express interest)",
   email: "Email",
   link: "Application link",
 } as const;

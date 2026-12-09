@@ -42,12 +42,12 @@ export function TagInput({
     <div className="grid gap-2">
       <div
         className={cn(
-          "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-2 py-1.5 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30",
+          "flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border border-input bg-transparent px-2 py-1.5 text-sm transition-colors focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
           invalid && "border-destructive",
         )}
       >
         {value.map((t) => (
-          <span key={t} className="inline-flex items-center gap-1 rounded-md bg-accent px-2 py-0.5 text-[13px] font-medium text-accent-foreground">
+          <span key={t} className="inline-flex items-center gap-1 rounded-md bg-accent px-2 py-0.5 text-[12px] font-medium text-accent-foreground">
             {prefix}
             {t}
             <button type="button" onClick={() => onChange(value.filter((x) => x !== t))} aria-label={`Remove ${t}`}>
@@ -85,7 +85,7 @@ export function TagInput({
               key={s}
               type="button"
               onClick={() => add(s)}
-              className="rounded-md border px-2 py-0.5 text-[13px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+              className="rounded-md border px-2 py-0.5 text-[12px] text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
             >
               + {s}
             </button>

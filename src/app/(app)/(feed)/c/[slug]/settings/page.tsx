@@ -30,7 +30,7 @@ async function Settings({ params }: { params: PageProps<"/c/[slug]/settings">["p
   }
   return (
     <>
-      <PageHeader parent={{ label: `c/${c.slug}`, href: `/c/${c.slug}` }} title="Mod tools" description={`Manage ${c.name}'s details, rules and moderators.`} />
+      <PageHeader className="mb-6" parent={{ label: `c/${c.slug}`, href: `/c/${c.slug}` }} title="Mod tools" description={`Manage ${c.name}'s details, rules and moderators.`} />
       <div className="grid gap-4">
         <CommunityForm
           communityId={c.id}

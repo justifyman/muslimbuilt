@@ -69,10 +69,10 @@ function isOwnMediaUrl(url: string) {
 }
 
 export const mediaSchema = z.object({
-  url: z.string().refine(isOwnMediaUrl, "Upload images through bayin"),
+  url: z.string().refine(isOwnMediaUrl, "Upload images through muslimbuilt"),
   thumbUrl: z
     .string()
-    .refine(isOwnMediaUrl, "Upload images through bayin")
+    .refine(isOwnMediaUrl, "Upload images through muslimbuilt")
     .optional(),
   width: z.number().int().positive().max(20000),
   height: z.number().int().positive().max(20000),
@@ -87,7 +87,7 @@ export const ownMediaUrl = z
   .string()
   .optional()
   .nullable()
-  .refine((v) => !v || isOwnMediaUrl(v), "Upload images through bayin")
+  .refine((v) => !v || isOwnMediaUrl(v), "Upload images through muslimbuilt")
   .transform((v) => v || null);
 
 export const socialLinksSchema = z
@@ -111,13 +111,13 @@ export const socialLinksSchema = z
 export const USERNAME_RE = /^[a-z0-9_]{3,24}$/;
 
 const RESERVED_USERNAMES = new Set([
-  "admin", "administrator", "api", "bayin", "help", "login", "logout", "mod", "moderator", "root", "security",
+  "admin", "administrator", "api", "muslimbuilt", "help", "login", "logout", "mod", "moderator", "root", "security",
   "signup", "settings", "staff", "support", "system", "onboarding", "search", "saved", "notifications",
   "gallery", "directory", "projects", "collaborations", "opportunities", "communities", "discover", "popular", "submit",
 ]);
 
 export function isReservedUsername(username: string) {
-  return RESERVED_USERNAMES.has(username) || /^(bayin|admin)_/.test(username);
+  return RESERVED_USERNAMES.has(username) || /^(muslimbuilt|admin)_/.test(username);
 }
 
 /**
@@ -127,8 +127,8 @@ export function isReservedUsername(username: string) {
 export function safeRedirectPath(next: unknown): string {
   if (typeof next !== "string" || !next.startsWith("/") || next.startsWith("//") || /[\\\s]/.test(next)) return "/";
   try {
-    const url = new URL(next, "http://bayin.invalid");
-    return url.origin === "http://bayin.invalid" ? url.pathname + url.search + url.hash : "/";
+    const url = new URL(next, "http://muslimbuilt.invalid");
+    return url.origin === "http://muslimbuilt.invalid" ? url.pathname + url.search + url.hash : "/";
   } catch {
     return "/";
   }

@@ -26,11 +26,11 @@ export function Field({
       </Label>
       {children}
       {error ? (
-        <p className="text-[13px] font-medium text-destructive" role="alert">
+        <p className="text-[12px] font-medium text-destructive" role="alert">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-[13px] text-muted-foreground">{hint}</p>
+        <p className="text-[12px] text-muted-foreground">{hint}</p>
       ) : null}
     </div>
   );

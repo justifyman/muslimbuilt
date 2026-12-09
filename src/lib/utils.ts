@@ -11,25 +11,16 @@ export function slugify(input: string): string {
     .slice(0, 60);
 }
 
-const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
-  ["year", 365 * 24 * 3600],
-  ["month", 30 * 24 * 3600],
-  ["week", 7 * 24 * 3600],
-  ["day", 24 * 3600],
-  ["hour", 3600],
-  ["minute", 60],
-];
 
-/** Compact relative time: "3h", "2d", "just now". */
+/** X's timestamps: "12s", "5m" and "3h" for the last day, then the date ("Dec 6", or "Dec 6, 2025" in another year). */
 export function timeAgo(date: Date | string, now = Date.now()): string {
   const d = typeof date === "string" ? new Date(date) : date;
-  const seconds = Math.round((now - d.getTime()) / 1000);
-  if (seconds < 45) return "just now";
-  const short: Record<string, string> = { year: "y", month: "mo", week: "w", day: "d", hour: "h", minute: "m" };
-  for (const [unit, secs] of UNITS) {
-    if (seconds >= secs) return `${Math.floor(seconds / secs)}${short[unit]} ago`;
-  }
-  return "just now";
+  const seconds = Math.max(1, Math.round((now - d.getTime()) / 1000));
+  if (seconds < 60) return `${seconds}s`;
+  if (seconds < 3600) return `${Math.floor(seconds / 60)}m`;
+  if (seconds < 86_400) return `${Math.floor(seconds / 3600)}h`;
+  const sameYear = d.getFullYear() === new Date(now).getFullYear();
+  return new Intl.DateTimeFormat("en", sameYear ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" }).format(d);
 }
 
 export function formatDate(date: Date | string, opts: Intl.DateTimeFormatOptions = { dateStyle: "medium" }) {

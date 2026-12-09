@@ -90,7 +90,7 @@ export async function deleteOpportunity(id: string): Promise<ActionResult> {
 
 export async function setOpportunityFeatured(id: string, featured: boolean): Promise<ActionResult> {
   const viewer = await requireViewer();
-  if (viewer.role !== "admin") return fail("Only bayin curators can feature opportunities.");
+  if (viewer.role !== "admin") return fail("Only muslimbuilt curators can feature opportunities.");
   await db.update(opportunities).set({ featured }).where(eq(opportunities.id, id));
   refresh();
   return { ok: true };

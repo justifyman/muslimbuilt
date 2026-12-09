@@ -41,9 +41,10 @@ export function Feed({
   }
 
   return (
-    <div className="-mx-6 divide-y">
-      {items.map((p) => (
-        <div key={p.id}>
+    <div className="-mx-4 divide-y border-b">
+      {items.map((p, i) => (
+        // Posts that arrive as you scroll ease in; the first page is already there.
+        <div key={p.id} className={i >= initial.length ? "animate-rise-in" : undefined}>
           <PostCard post={p} viewerId={viewerId} showCommunity={showCommunity} canModerate={canModerate} />
         </div>
       ))}
@@ -59,7 +60,7 @@ export function Feed({
           </Button>
         </div>
       ) : !hasMore && items.length > 4 ? (
-        <p className="py-8 text-center text-[15px] text-muted-foreground">You&apos;re all caught up.</p>
+        <p className="py-8 text-center text-[14px] text-muted-foreground">You&apos;re all caught up.</p>
       ) : null}
     </div>
   );
@@ -67,19 +68,20 @@ export function Feed({
 
 export function FeedSkeleton({ count = 3 }: { count?: number }) {
   return (
-    <div className="-mx-6 divide-y">
+    <div className="-mx-4 divide-y" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="flex gap-3 px-6 py-4">
-          <div className="size-9 shrink-0 animate-pulse rounded-full bg-muted" />
+        <div key={i} className="flex gap-3 px-4 py-4">
+          <div className="size-10 shrink-0 animate-pulse rounded-full bg-secondary" />
           <div className="min-w-0 flex-1">
-            <div className="h-3.5 w-32 animate-pulse rounded-full bg-muted" />
-            <div className="mt-2.5 h-3.5 w-full animate-pulse rounded-full bg-muted" />
-            <div className="mt-2 h-3.5 w-2/3 animate-pulse rounded-full bg-muted" />
-            {i === 0 ? <div className="mt-3 h-56 w-4/5 animate-pulse rounded-lg bg-muted" /> : null}
-            <div className="mt-3.5 flex gap-6">
-              <div className="h-3.5 w-10 animate-pulse rounded-full bg-muted" />
-              <div className="h-3.5 w-10 animate-pulse rounded-full bg-muted" />
-              <div className="h-3.5 w-10 animate-pulse rounded-full bg-muted" />
+            <div className="h-3.5 w-36 animate-pulse rounded bg-secondary" />
+            <div className="mt-2 h-3 w-48 animate-pulse rounded bg-muted" />
+            <div className="mt-4 h-4 w-4/5 animate-pulse rounded bg-secondary" />
+            <div className="mt-2.5 h-3.5 w-full animate-pulse rounded bg-muted" />
+            {i === 0 ? <div className="mt-3 h-56 w-full animate-pulse rounded-xl bg-muted" /> : null}
+            <div className="mt-4 flex gap-6">
+              <div className="h-4 w-10 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-10 animate-pulse rounded bg-muted" />
+              <div className="h-4 w-6 animate-pulse rounded bg-muted" />
             </div>
           </div>
         </div>

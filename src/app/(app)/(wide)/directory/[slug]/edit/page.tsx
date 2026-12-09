@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Edit listing" };
 export default function EditListingPage({ params }: PageProps<"/directory/[slug]/edit">) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader eyebrow="Directory" title="Edit listing" />
+      <PageHeader className="mb-6" eyebrow="Directory" title="Edit listing" />
       <Suspense fallback={<FormSkeleton />}>
         <EditForm params={params} />
       </Suspense>
@@ -28,7 +28,7 @@ async function EditForm({ params }: { params: PageProps<"/directory/[slug]/edit"
   const l = await getListing(slug, viewer.id);
   if (!l) notFound();
   if (l.ownerId !== viewer.id && viewer.role !== "admin") {
-    return <EmptyState icon={ShieldAlert} title="You can't edit this listing" description="Only the person who submitted it (or a bayin curator) can make changes." />;
+    return <EmptyState icon={ShieldAlert} title="You can't edit this listing" description="Only the person who submitted it (or a muslimbuilt curator) can make changes." />;
   }
   return (
     <ListingForm

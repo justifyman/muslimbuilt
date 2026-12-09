@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Edit work" };
 export default function EditGalleryItemPage({ params }: PageProps<"/gallery/[id]/edit">) {
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <PageHeader eyebrow="Gallery" title="Edit work" />
+      <PageHeader className="mb-6" eyebrow="Gallery" title="Edit work" />
       <Suspense fallback={<FormSkeleton />}>
         <Form params={params} />
       </Suspense>

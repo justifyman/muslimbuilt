@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Create a community" };
 export default function NewCommunityPage({ searchParams }: PageProps<"/communities/new">) {
   return (
     <>
-      <PageHeader title="Create a community" description="Start a space for your craft. You'll be its first moderator." />
+      <PageHeader className="mb-6" title="Create a community" description="Start a space for your craft. You'll be its first moderator." />
       <Suspense fallback={<FormSkeleton />}>
         <NewCommunity searchParams={searchParams} />
       </Suspense>

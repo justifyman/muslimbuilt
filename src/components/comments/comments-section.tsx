@@ -13,6 +13,7 @@ export async function CommentsSection({
   canModerate,
   sort = "top",
   basePath,
+  data,
 }: {
   targetType: CommentTarget;
   targetId: string;
@@ -21,12 +22,14 @@ export async function CommentsSection({
   canModerate: boolean;
   sort?: CommentSort;
   basePath: string;
+  /** Comments the page already loaded alongside the item; fetched here otherwise. */
+  data?: Awaited<ReturnType<typeof getCommentTree>>;
 }) {
-  const { tree, total } = await getCommentTree(targetType, targetId, viewerId, sort);
+  const { tree, total } = data ?? (await getCommentTree(targetType, targetId, viewerId, sort));
   return (
     <section id="comments" className="scroll-mt-20">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-[17px] font-semibold tracking-tight">
+        <h2 className="text-[16px] font-semibold tracking-tight">
           {total} {total === 1 ? "comment" : "comments"}
         </h2>
         <TabsNav

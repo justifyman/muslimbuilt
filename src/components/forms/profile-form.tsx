@@ -66,7 +66,7 @@ export function ProfileForm({ initial }: { initial: ProfileFormValues }) {
 
   return (
     <form onSubmit={submit} className="grid gap-5">
-      <FormSection title="Profile" description="How you appear across bayin.">
+      <FormSection title="Profile" description="How you appear across muslimbuilt.">
         <Field label="Cover image" optional hint="A wide image across the top of your profile.">
           <ImageUpload kind="cover" shape="wide" value={v.cover} onChange={(m) => set("cover", m)} label="Upload a cover" />
         </Field>
@@ -74,7 +74,7 @@ export function ProfileForm({ initial }: { initial: ProfileFormValues }) {
           <Field label="Photo" optional>
             <ImageUpload kind="avatar" shape="circle" value={v.avatar} onChange={(m) => set("avatar", m)} label="Upload a photo" />
           </Field>
-          <div className="grid flex-1 gap-5 sm:grid-cols-2">
+          <div className="grid flex-1 items-start gap-5 sm:grid-cols-2">
             <Field label="Name" htmlFor="displayName" error={errors.displayName}>
               <Input id="displayName" value={v.displayName} onChange={(e) => set("displayName", e.target.value)} maxLength={60} aria-invalid={!!errors.displayName} />
             </Field>
@@ -163,7 +163,7 @@ export function PasswordForm({ hasPassword }: { hasPassword: boolean }) {
     >
       <FormSection
         title="Password"
-        description={hasPw ? undefined : "You signed up with Google or Discord. Set a password to also log in with your email or username."}
+        description={hasPw ? undefined : "Your account has no password yet. Set one to log in with your email or username."}
       >
         <div className={hasPw ? "grid gap-5 sm:grid-cols-3" : "grid gap-5 sm:grid-cols-2"}>
           {hasPw ? (

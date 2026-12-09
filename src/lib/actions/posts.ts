@@ -116,8 +116,9 @@ export async function deletePost(id: string): Promise<ActionResult> {
 
 export async function votePost(id: string, value: number): Promise<ActionResult<{ score: number; myVote: number }>> {
   const viewer = await getViewer();
-  if (!viewer) return fail("Log in to vote.");
-  const v = value > 0 ? 1 : value < 0 ? -1 : 0;
+  if (!viewer) return fail("Log in to like.");
+  // Likes only: anything but a like clears your vote (there are no downvotes any more).
+  const v = value > 0 ? 1 : 0;
   const [exists] = await db.select({ id: posts.id }).from(posts).where(eq(posts.id, id));
   if (!exists) return fail("That post no longer exists.");
 

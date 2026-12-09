@@ -1,7 +1,7 @@
 import "server-only";
 import { and, desc, eq, ilike, inArray, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { listings, listingUpvotes, users, type ListingCategory, type Media, type SocialLinks } from "@/db/schema";
+import { follows, listings, listingUpvotes, users, type ListingCategory, type Media, type SocialLinks } from "@/db/schema";
 import { likePattern, ref, savedByViewer, type UserRef, userRefColumns } from "./shared";
 
 export type ListingCardData = {
@@ -54,6 +54,8 @@ export async function listListings(opts: {
   q?: string;
   tag?: string;
   ownerId?: string;
+  /** Only listings owned by people this user follows. */
+  followedBy?: string;
   featured?: boolean;
   ids?: string[];
   sort?: ListingSort;
@@ -64,6 +66,7 @@ export async function listListings(opts: {
   const where: SQL[] = [];
   if (opts.category) where.push(eq(listings.category, opts.category));
   if (opts.ownerId) where.push(eq(listings.ownerId, opts.ownerId));
+  if (opts.followedBy) where.push(sql`${listings.ownerId} in (select ${follows.followingId} from ${follows} where ${follows.followerId} = ${opts.followedBy})`);
   if (opts.featured) where.push(eq(listings.featured, true));
   if (opts.ids) where.push(opts.ids.length ? inArray(listings.id, opts.ids) : sql`false`);
   if (opts.tag) where.push(sql`${opts.tag} = any(${listings.tags})`);

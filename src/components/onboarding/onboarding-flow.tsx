@@ -79,7 +79,7 @@ export function OnboardingFlow({
         toast.error(res.error);
         return;
       }
-      toast.success("Welcome to bayin!");
+      toast.success("Welcome to muslimbuilt!");
       router.push(res.url ?? "/");
     });
   }
@@ -91,7 +91,7 @@ export function OnboardingFlow({
           <li key={s} className="flex flex-1 items-center gap-2">
             <span
               className={cn(
-                "grid size-7 shrink-0 place-items-center rounded-md border text-[13px] font-semibold",
+                "grid size-7 shrink-0 place-items-center rounded-md border text-[12px] font-semibold",
                 i < step ? "border-primary bg-primary text-primary-foreground" : i === step ? "border-primary text-primary" : "text-muted-foreground",
               )}
               aria-current={i === step ? "step" : undefined}
@@ -161,7 +161,7 @@ export function OnboardingFlow({
                     <CommunityIcon community={c} className="size-10" />
                     <span className="min-w-0 flex-1">
                       <span className="block font-medium">{c.name}</span>
-                      <span className="line-clamp-2 block text-[13px] text-muted-foreground">{c.description}</span>
+                      <span className="line-clamp-2 block text-[12px] text-muted-foreground">{c.description}</span>
                       <span className="mt-1 block text-xs text-muted-foreground">{formatCount(c.memberCount)} members</span>
                     </span>
                     <span className={cn("grid size-6 shrink-0 place-items-center rounded-md border", on && "border-primary bg-primary text-primary-foreground")}>
@@ -193,9 +193,9 @@ export function OnboardingFlow({
                       <UserAvatar user={u} className="size-11" />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{u.displayName}</span>
-                        <span className="block truncate text-[13px] text-muted-foreground">{u.headline || `@${u.username}`}</span>
+                        <span className="block truncate text-[12px] text-muted-foreground">{u.headline || `@${u.username}`}</span>
                       </span>
-                      <span className={cn("rounded-md border px-3 py-1 text-[13px] font-medium", on ? "border-primary bg-primary text-primary-foreground" : "")}>{on ? "Following" : "Follow"}</span>
+                      <span className={cn("rounded-md border px-3 py-1 text-[12px] font-medium", on ? "border-primary bg-primary text-primary-foreground" : "")}>{on ? "Following" : "Follow"}</span>
                     </button>
                   );
                 })}

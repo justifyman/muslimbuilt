@@ -61,6 +61,10 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // The directory is the home page now; old links keep working, filters included (query strings pass through).
+  async redirects() {
+    return [{ source: "/directory", destination: "/", permanent: true }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

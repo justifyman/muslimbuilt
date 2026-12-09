@@ -1,5 +1,5 @@
 import "server-only";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 /**
@@ -76,6 +76,30 @@ export async function createSignedUpload(key: string): Promise<{ uploadUrl: stri
     uploadUrl: `${sb.url}/storage/v1${url.startsWith("/") ? url : `/${url}`}`,
     publicUrl: `${sb.url}/storage/v1/object/public/${sb.bucket}/${encodeKey(key)}`,
   };
+}
+
+/** The key of an object putObject stored, from the URL it returned; null for any other URL. */
+export function objectKeyFromUrl(url: string): string | null {
+  const sb = supabaseConfig();
+  const prefix = sb ? `${sb.url}/storage/v1/object/public/${sb.bucket}/` : "/api/files/";
+  if (!url.startsWith(prefix)) return null;
+  return url.slice(prefix.length).split("/").map(decodeURIComponent).join("/");
+}
+
+/** Deletes stored objects by key. Keys that don't exist are ignored. */
+export async function deleteObjects(keys: string[]): Promise<void> {
+  if (!keys.length) return;
+  const sb = supabaseConfig();
+  if (sb) {
+    const res = await fetch(`${sb.url}/storage/v1/object/${sb.bucket}`, {
+      method: "DELETE",
+      headers: { ...authHeaders(sb.key), "Content-Type": "application/json" },
+      body: JSON.stringify({ prefixes: keys }),
+    });
+    if (!res.ok) throw new Error(`Supabase Storage delete failed (${res.status}): ${await res.text()}`);
+    return;
+  }
+  await Promise.all(keys.map((key) => rm(safeLocalPath(key), { force: true })));
 }
 
 export function safeLocalPath(key: string): string {

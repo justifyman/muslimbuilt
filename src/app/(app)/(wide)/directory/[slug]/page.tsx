@@ -78,7 +78,7 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
             <img src={l.cover.url} alt="" className="size-full object-cover" />
           ) : null}
         </div>
-        <div className="grid px-6 py-5">
+        <div className="grid px-4 py-5">
           <div className="flex gap-5">
             <ListingLogo listing={l} className="relative z-10 -mt-16 size-24 rounded-md border-4 border-background text-3xl sm:-mt-20 sm:size-28" />
             <div className="min-w-0">
@@ -88,7 +88,7 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
               </div>
               <p className="mt-1 text-muted-foreground sm:text-lg">{l.tagline}</p>
               <div className="mt-3 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-                <Link href={`/directory?category=${l.category}`} className={cn("inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[13px] font-medium", meta.className)}>
+                <Link href={`/?category=${l.category}`} className={cn("inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[12px] font-medium", meta.className)}>
                   <meta.icon className="size-3.5" /> {meta.label}
                 </Link>
                 {l.location ? (
@@ -102,7 +102,7 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
           </div>
           <div className="flex flex-wrap items-start gap-2 lg:justify-end">
             {l.website ? (
-              <Button asChild size="lg" className="h-16 rounded-md px-6">
+              <Button asChild size="lg" className="h-16 rounded-md px-4">
                 <a href={l.website} target="_blank" rel="noopener noreferrer nofollow">
                   Visit <ExternalLink />
                 </a>
@@ -141,17 +141,17 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
 
       <div className="grid">
         <div className="grid min-w-0">
-          <section className="panel px-6 py-5">
-            <h2 className="mb-3 text-[17px] font-semibold">About</h2>
+          <section className="panel px-4 py-5">
+            <h2 className="mb-3 text-[16px] font-semibold">About</h2>
             {l.description ? <Markdown>{l.description}</Markdown> : <p className="text-sm text-muted-foreground">No description yet.</p>}
             <TagList tags={l.tags} className="mt-4" />
             <SocialLinks website={l.website} links={l.links} className="mt-4" />
           </section>
 
           {work.items.length ? (
-            <section className="panel px-6 py-5">
+            <section className="panel px-4 py-5">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-[17px] font-semibold">Work in the gallery</h2>
+                <h2 className="text-[16px] font-semibold">Work in the gallery</h2>
                 <Link href={`/u/${l.owner.username}?tab=gallery`} className="text-sm text-muted-foreground hover:text-foreground">
                   See all →
                 </Link>
@@ -161,9 +161,9 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
           ) : null}
 
           {projects.projects.length ? (
-            <section className="panel px-6 py-5">
-              <h2 className="mb-3 text-[17px] font-semibold">Projects</h2>
-              <div className="-mx-6 grid divide-y">
+            <section className="panel px-4 py-5">
+              <h2 className="mb-3 text-[16px] font-semibold">Projects</h2>
+              <div className="-mx-4 grid divide-y">
                 {projects.projects.map((p) => (
                   <ProjectCard key={p.id} project={p} />
                 ))}
@@ -174,20 +174,20 @@ async function ListingView({ params }: { params: PageProps<"/directory/[slug]">[
 
         <aside className="grid h-fit min-w-0">
           {owner ? (
-            <div className="panel px-6 py-5">
+            <div className="panel px-4 py-5">
               <p className="eyebrow mb-3 text-muted-foreground">Listed by</p>
               <Link href={`/u/${owner.username}`} className="flex items-center gap-3">
                 <UserAvatar user={owner} className="size-11" />
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{owner.displayName}</span>
-                  <span className="block truncate text-[13px] text-muted-foreground">{owner.headline || `@${owner.username}`}</span>
+                  <span className="block truncate text-[12px] text-muted-foreground">{owner.headline || `@${owner.username}`}</span>
                 </span>
               </Link>
               {viewerId && viewerId !== owner.id ? <FollowButton userId={owner.id} following={owner.isFollowing} className="mt-3 w-full" /> : null}
             </div>
           ) : null}
           {others.length ? (
-            <div className="panel px-6 py-5">
+            <div className="panel px-4 py-5">
               <p className="eyebrow mb-2 text-muted-foreground">More {meta.plural.toLowerCase()}</p>
               {others.map((o) => (
                 <ListingMini key={o.id} listing={o} />

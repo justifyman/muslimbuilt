@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Share work" };
 export default function NewGalleryItemPage({ searchParams }: PageProps<"/gallery/new">) {
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <PageHeader eyebrow="Gallery" title="Share your work" description="Artwork, photography, calligraphy, design, motion — show the community what you've made." />
+      <PageHeader className="mb-6" eyebrow="Gallery" title="Share your work" description="Artwork, photography, calligraphy, design, motion — show the community what you've made." />
       <Suspense fallback={<FormSkeleton />}>
         <Form searchParams={searchParams} />
       </Suspense>

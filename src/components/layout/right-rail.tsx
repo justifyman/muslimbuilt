@@ -1,169 +1,144 @@
-import { BuildingOutline, CommentsOutline, FolderOutline, ImagesOutline, Search } from "@/components/icons";
+import { ArrowRight, MessageCircle, Upvote } from "@/components/icons";
 import Link from "next/link";
+import { CommunityIcon } from "@/components/communities/community-icon";
 import { FollowButton } from "@/components/shared/follow-button";
 import { UserAvatar } from "@/components/shared/user-avatar";
+import { getViewer } from "@/lib/auth";
+import { getFeed } from "@/lib/queries/posts";
+import { getTrendingTags } from "@/lib/queries/trending";
 import { suggestCreators } from "@/lib/queries/users";
-import { getTrending, getTrendingTags, type TrendingItem } from "@/lib/queries/trending";
 import { formatCount } from "@/lib/utils";
-import { getNavState } from "./nav-state";
 
-const KIND: Record<TrendingItem["kind"], string> = { project: "Project", gallery: "Gallery", post: "Post", listing: "Directory" };
+const FORUM_TYPES = ["discussion", "question", "idea", "resource"] as const;
 
-function KindIcon({ kind }: { kind: TrendingItem["kind"] }) {
-  const I = { project: FolderOutline, gallery: ImagesOutline, post: CommentsOutline, listing: BuildingOutline }[kind];
-  return <I className="size-4 text-charcoal" />;
-}
-
-/** Threads' "filter" glyph: three lines, each shorter than the last. */
-function FilterGlyph() {
+/** A sidebar card as Peerlist draws one: a hairline box, its title with an outlined "See all" beside it, then rows. */
+function Card({ title, more, children }: { title: string; more?: { href: string; label?: string }; children: React.ReactNode }) {
   return (
-    <svg viewBox="0 0 18 14" className="h-3.5 w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-      <path d="M1 1.5h16M3.5 7h11M6 12.5h6" />
-    </svg>
+    <section className="overflow-hidden rounded-xl border bg-background">
+      <div className="flex h-12 items-center justify-between gap-3 border-b px-4">
+        <h2 className="text-[14px] font-semibold text-foreground">{title}</h2>
+        {more ? (
+          <Link href={more.href} className="inline-flex h-7 items-center gap-1 rounded-md border px-2 text-[12px] font-medium text-foreground shadow-xs transition-colors hover:bg-hover">
+            {more.label ?? "See all"} <ArrowRight className="size-3.5" />
+          </Link>
+        ) : null}
+      </div>
+      <div className="p-1.5">{children}</div>
+    </section>
   );
 }
 
-function SearchPill() {
+function NewHere() {
   return (
-    <form action="/search" role="search" className="relative">
-      <Search className="pointer-events-none absolute top-1/2 left-[14px] size-4 -translate-y-1/2 text-muted-foreground" />
-      <input
-        name="q"
-        placeholder="Search"
-        aria-label="Search bayin"
-        className="h-10 w-full rounded-full bg-muted pr-12 pl-[38px] text-[16px] text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring"
-      />
-      <span className="pointer-events-none absolute top-1/2 right-[18px] -translate-y-1/2 text-muted-foreground">
-        <FilterGlyph />
-      </span>
-    </form>
-  );
-}
-
-function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="px-3 text-[17px] leading-6 font-bold tracking-[-0.01em]">{children}</h2>;
-}
-
-function LoginCard() {
-  return (
-    <section className="card-surface mx-1 px-6 pt-7 pb-5 text-center">
-      <h2 className="text-[19px] leading-tight font-bold tracking-[-0.01em]">Log in or sign up for bayin</h2>
-      <p className="mt-2 text-[15px] leading-snug text-muted-foreground">See what Muslim makers are sharing, and join the conversation.</p>
-      <Link href="/signup" className="mt-5 flex h-[60px] items-center justify-center rounded-2xl bg-inset text-[15px] font-semibold transition-opacity hover:opacity-80">
-        Create an account
-      </Link>
-      <Link href="/login" className="mt-3.5 inline-block text-[15px] text-muted-foreground transition-colors hover:text-foreground">
-        Log in instead
-      </Link>
+    <section className="rounded-xl border bg-[radial-gradient(120%_100%_at_100%_0%,var(--gold-soft),transparent_60%)] p-4">
+      <h2 className="text-[20px] leading-7 font-semibold tracking-[-0.025em] text-foreground">Show what you build.</h2>
+      <p className="mt-1.5 text-[13px] leading-5 text-muted-foreground">Join the makers on muslimbuilt to post, upvote, save work and follow the people you rate.</p>
+      <div className="mt-4 flex gap-2">
+        <Link href="/signup" className="inline-flex h-9 flex-1 items-center justify-center rounded-lg bg-foreground px-3 text-[13px] font-semibold text-background transition-[opacity,transform] hover:opacity-90 active:scale-[0.97]">
+          Sign up
+        </Link>
+        <Link href="/login" className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border bg-background px-3 text-[13px] font-semibold text-foreground transition-colors hover:bg-hover">
+          Log in
+        </Link>
+      </div>
     </section>
   );
 }
 
 /**
- * The right-hand column, as Threads lays it out: a search pill, then plain lists straight on the
- * page — the four most upvoted things, people to follow, and tags worth a look.
+ * The right-hand column, filled the way Peerlist fills its own: hairline cards for the busiest
+ * forum threads, trending tags and makers to follow, then the small print.
  */
 export async function RightRail() {
-  const { viewer } = await getNavState();
-  const [trending, people, tags] = await Promise.all([getTrending(4), suggestCreators(viewer?.id ?? null, { limit: 4 }), getTrendingTags(8)]);
+  // Only the viewer is needed here, not the unread count, so this starts as soon as we know who it is.
+  const viewer = await getViewer();
+  const viewerId = viewer?.id ?? null;
+  const [threads, people, tags] = await Promise.all([
+    getFeed({ feed: "popular", viewerId, types: FORUM_TYPES, limit: 4 }),
+    suggestCreators(viewerId, { limit: 3 }),
+    getTrendingTags(6),
+  ]);
 
   return (
-    <div className="grid gap-[18px]">
-      <SearchPill />
-      {!viewer ? <LoginCard /> : null}
+    <div className="grid gap-4">
+      {!viewer ? <NewHere /> : null}
 
-      <section>
-        <Heading>Trending</Heading>
-        <ol className="mt-[22px] grid gap-6 px-3">
-          {trending.map((t) => (
-            <li key={`${t.kind}-${t.id}`}>
-              <Link href={t.href} className="group flex gap-3">
-                <span
-                  className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-[10px] border bg-muted"
-                  style={t.color ? { backgroundColor: t.color } : undefined}
-                  aria-hidden
-                >
-                  {t.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={t.image} alt="" loading="lazy" className="size-full object-cover" />
-                  ) : (
-                    <KindIcon kind={t.kind} />
-                  )}
-                </span>
-                <span className="min-w-0 flex-1 text-[15px] leading-[21px]">
-                  <span className="block truncate font-semibold group-hover:underline">{t.title}</span>
-                  <span className="block truncate text-muted-foreground">
-                    {KIND[t.kind]} · {t.byline}
+      {threads.posts.length ? (
+        <Card title="Trending in the forums" more={{ href: "/popular" }}>
+          <ol className="grid">
+            {threads.posts.map((p) => (
+              <li key={p.id}>
+                <Link href={`/post/${p.id}`} className="group flex gap-3 rounded-lg px-2.5 py-2.5 transition-colors hover:bg-hover">
+                  <CommunityIcon community={p.community} className="mt-0.5 size-7 text-[10px]" />
+                  <span className="min-w-0 flex-1">
+                    <span className="line-clamp-2 text-[13px] leading-[18px] font-medium text-foreground">{p.title}</span>
+                    <span className="mt-1 flex items-center gap-3 text-[11px] leading-4 text-muted-foreground">
+                      <span className="truncate">c/{p.community.slug}</span>
+                      <span className="flex items-center gap-1 font-mono">
+                        <Upvote className="size-3" /> {formatCount(Math.max(0, p.score))}
+                      </span>
+                      <span className="flex items-center gap-1 font-mono">
+                        <MessageCircle className="size-3" /> {formatCount(p.commentCount)}
+                      </span>
+                    </span>
                   </span>
-                  <span className="mt-1.5 block text-muted-foreground tabular-nums">{formatCount(t.votes)} upvotes</span>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Card>
+      ) : null}
 
       {people.length ? (
-        <section>
-          <Heading>Follow suggestions</Heading>
-          <ul className="mt-[22px] grid gap-8 px-3">
+        <Card title="Makers to follow" more={{ href: "/discover" }}>
+          <ul className="grid">
             {people.map((p) => (
-              <li key={p.id} className="flex gap-3">
-                <Link href={`/u/${p.username}`} className="shrink-0" aria-label={p.displayName}>
-                  <UserAvatar user={p} className="size-9" />
+              <li key={p.id} className="relative flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-hover">
+                <UserAvatar user={p} className="size-9" />
+                <Link href={`/u/${p.username}`} className="min-w-0 flex-1 leading-4 after:absolute after:inset-0">
+                  <span className="block truncate text-[13px] font-semibold text-foreground">{p.displayName}</span>
+                  <span className="block truncate text-[12px] text-muted-foreground">@{p.username}</span>
                 </Link>
-                <div className="min-w-0 flex-1 text-[15px] leading-[21px]">
-                  <div className="flex items-start gap-2">
-                    <Link href={`/u/${p.username}`} className="min-w-0 flex-1">
-                      <span className="block truncate font-semibold hover:underline">{p.username}</span>
-                      <span className="block truncate text-muted-foreground">{p.displayName}</span>
-                    </Link>
-                    <FollowButton
-                      userId={p.id}
-                      following={false}
-                      className="h-8 min-w-0 shrink-0 rounded-[10px] border border-input bg-transparent px-4 text-[15px] font-semibold text-foreground shadow-none hover:bg-accent [&_svg]:hidden"
-                    />
-                  </div>
-                  {p.headline ? <p className="mt-2 line-clamp-3">{p.headline}</p> : null}
-                  <p className="mt-2.5 text-muted-foreground tabular-nums">
-                    {formatCount(p.followers)} {p.followers === 1 ? "follower" : "followers"}
-                  </p>
-                </div>
+                <FollowButton userId={p.id} following={false} tone="dark" className="relative z-10 h-7 min-w-0 rounded-md px-2.5 text-[12px] [&_svg]:size-3" />
               </li>
             ))}
           </ul>
-        </section>
+        </Card>
       ) : null}
 
       {tags.length ? (
-        <section>
-          <Heading>Hashtags worth checking out</Heading>
-          <div className="mt-4 flex flex-wrap gap-2 px-3">
+        <Card title="Trending tags" more={{ href: "/search", label: "Explore" }}>
+          <div className="flex flex-wrap gap-1.5 p-2">
             {tags.map((t) => (
               <Link
                 key={t.tag}
                 href={`/search?q=${encodeURIComponent(`#${t.tag}`)}`}
-                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-muted px-3 text-[15px] transition-opacity hover:opacity-75"
+                className="inline-flex h-7 items-center gap-1.5 rounded-full border px-2.5 text-[12px] text-muted-foreground transition-colors hover:border-foreground/30 hover:text-foreground"
               >
                 #{t.tag}
-                <span className="text-[13px] text-muted-foreground tabular-nums">{t.count}</span>
+                <span className="font-mono text-[11px] text-faint">{formatCount(t.count)}</span>
               </Link>
             ))}
           </div>
-        </section>
+        </Card>
       ) : null}
 
-      <footer className="flex flex-wrap gap-x-3 gap-y-1 px-3 text-[12px] text-muted-foreground">
-        <span>© {new Date().getFullYear()} bayin</span>
-        <Link href="/communities" className="hover:underline">
-          Communities
-        </Link>
-        <Link href="/directory" className="hover:underline">
-          Directory
-        </Link>
-        <Link href="/opportunities" className="hover:underline">
-          Opportunities
-        </Link>
+      <footer className="flex flex-wrap gap-x-3 gap-y-1.5 px-1 text-[12px] leading-4 text-muted-foreground">
+        {[
+          ["/", "Directory"],
+          ["/gallery", "Gallery"],
+          ["/popular", "Forums"],
+          ["/communities", "Communities"],
+          ["/opportunities", "Opportunities"],
+          ["/collaborations", "Collaborations"],
+          ["/privacy", "Privacy"],
+          ["/terms", "Terms"],
+        ].map(([href, label]) => (
+          <Link key={href} href={href} className="hover:text-foreground">
+            {label}
+          </Link>
+        ))}
+        <span>© muslimbuilt</span>
       </footer>
     </div>
   );
@@ -171,9 +146,19 @@ export async function RightRail() {
 
 export function RightRailSkeleton() {
   return (
-    <div className="grid gap-[22px]">
-      <div className="h-10 animate-pulse rounded-full bg-muted" />
-      <div className="mx-3 h-80 animate-pulse rounded-2xl bg-muted/60" />
+    <div className="grid gap-4" aria-hidden>
+      {[0, 1].map((i) => (
+        <div key={i} className="rounded-xl border">
+          <div className="h-12 border-b px-4 pt-4">
+            <div className="h-3.5 w-36 animate-pulse rounded bg-secondary" />
+          </div>
+          <div className="grid gap-3 p-4">
+            {[0, 1, 2].map((j) => (
+              <div key={j} className="h-9 animate-pulse rounded-lg bg-muted" />
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

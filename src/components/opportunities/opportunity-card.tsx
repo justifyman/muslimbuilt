@@ -41,7 +41,7 @@ export function Deadline({ deadline, daysLeft, className }: { deadline: Date | n
 /** An opportunity, laid out like a post from the organisation offering it. */
 export function OpportunityCard({ opp: o }: { opp: OpportunityCardData }) {
   return (
-    <article className="group relative flex gap-3 px-6 py-4">
+    <article className="group relative flex gap-3 px-4 py-4">
       <LetterTile name={o.organization} />
       <div className="min-w-0 flex-1">
         <RowHeader
@@ -54,14 +54,14 @@ export function OpportunityCard({ opp: o }: { opp: OpportunityCardData }) {
           where={OPPORTUNITY_TYPE_META[o.type].label}
           action={<SaveButton type="opportunity" id={o.id} saved={o.saved} size="icon-sm" showLabel={false} className="rounded-full text-foreground/80" />}
         />
-        <h3 className="mt-0.5 text-[15px] leading-[21px] font-semibold">
+        <h3 className="mt-0.5 text-[14px] leading-[21px] font-semibold">
           <Link href={`/opportunities/${o.slug}`} className="after:absolute after:inset-0">
             {o.title}
           </Link>
         </h3>
-        <p className="line-clamp-3 text-[15px] leading-[21px]">{o.summary}</p>
+        <p className="line-clamp-3 text-[14px] leading-[21px]">{o.summary}</p>
         <RowMeta>
-          <Deadline deadline={o.deadline} daysLeft={o.daysLeft} className="text-[13px]" />
+          <Deadline deadline={o.deadline} daysLeft={o.daysLeft} className="text-[12px]" />
           {o.isRemote ? <span>Remote</span> : null}
           {o.location ? (
             <span className="flex items-center gap-1.5">

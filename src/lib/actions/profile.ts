@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/db";
 import { users } from "@/db/schema";
-import { destroyOtherSessions, hashPassword, requireViewer, verifyPassword } from "@/lib/auth";
+import { destroyOtherSessions, forgetCachedViewer, hashPassword, requireViewer, verifyPassword } from "@/lib/auth";
 import { rateLimit } from "@/lib/rate-limit";
 import {
   fail,
@@ -55,6 +55,7 @@ export async function updateProfile(input: z.input<typeof profileSchema>): Promi
       updatedAt: new Date(),
     })
     .where(eq(users.id, viewer.id));
+  forgetCachedViewer({ userId: viewer.id });
   revalidatePath("/", "layout");
   return { ok: true, url: `/u/${d.username}` };
 }
@@ -72,7 +73,7 @@ export async function changePassword(input: z.input<typeof passwordSchema>): Pro
   if (!limited.ok) return fail(limited.message);
   const [u] = await db.select({ hash: users.passwordHash }).from(users).where(eq(users.id, viewer.id));
   if (!u) return fail("Your account could not be found.");
-  // Accounts made with Google or Discord have no password yet: being signed in is
+  // An account without a password yet: being signed in is
   // enough to add one. Everyone else proves they know the current one.
   if (u.hash) {
     if (!v.data.current) return fail("Enter your current password.", { current: "Enter your current password" });

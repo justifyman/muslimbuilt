@@ -133,7 +133,7 @@ export function CommunityForm({ initial, communityId }: { initial: CommunityForm
           {v.rules.map((r, i) => (
             <div key={i} className="grid gap-2 rounded-md border p-3">
               <div className="flex items-center gap-2">
-                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-[13px] font-semibold">{i + 1}</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-[12px] font-semibold">{i + 1}</span>
                 <Input
                   value={r.title}
                   maxLength={100}

@@ -40,7 +40,7 @@ export function SocialLinksInput({
                 className="pl-9"
               />
             </span>
-            {err ? <span className="text-[13px] text-destructive">{err}</span> : null}
+            {err ? <span className="text-[12px] text-destructive">{err}</span> : null}
           </label>
         );
       })}

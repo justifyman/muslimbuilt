@@ -43,7 +43,7 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
   return (
     <div className="grid gap-3">
       <div className="flex items-center justify-between">
-        <p className="text-[15px] text-muted-foreground">{unread ? `${unread} unread` : "You're all caught up"}</p>
+        <p className="text-[14px] text-muted-foreground">{unread ? `${unread} unread` : "You're all caught up"}</p>
         <Button
           variant="ghost"
           size="sm"
@@ -83,11 +83,11 @@ export function NotificationList({ items }: { items: NotificationItem[] }) {
                   </span>
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[15px]">
+                  <span className="block text-[14px]">
                     <span className="font-bold">{n.actor?.displayName ?? "Someone"}</span> {NOTIFICATION_VERBS[n.type]}
                     {n.subject && n.type !== "follow" ? <span className="font-medium"> {n.subject}</span> : null}
                   </span>
-                  {n.excerpt ? <span className="mt-0.5 line-clamp-2 block text-[15px] text-muted-foreground">“{n.excerpt}”</span> : null}
+                  {n.excerpt ? <span className="mt-0.5 line-clamp-2 block text-[14px] text-muted-foreground">“{n.excerpt}”</span> : null}
                   <span className="mt-1 block text-sm text-muted-foreground">
                     <TimeAgo date={n.createdAt} />
                   </span>

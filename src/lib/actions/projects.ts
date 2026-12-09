@@ -154,7 +154,7 @@ export async function deleteProject(id: string): Promise<ActionResult> {
 
 export async function toggleProjectUpvote(id: string): Promise<ActionResult<{ upvoted: boolean; count: number }>> {
   const viewer = await getViewer();
-  if (!viewer) return fail("Log in to upvote.");
+  if (!viewer) return fail("Log in to like.");
   const [p] = await db.select({ id: projects.id }).from(projects).where(eq(projects.id, id));
   if (!p) return fail("That project no longer exists.");
   const removed = await db

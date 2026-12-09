@@ -62,7 +62,7 @@ export function CollectionManager({
             <label className="flex items-center justify-between gap-4 rounded-md border p-3">
               <span>
                 <span className="block text-sm font-medium">Private</span>
-                <span className="block text-[13px] text-muted-foreground">Only you can see a private collection.</span>
+                <span className="block text-[12px] text-muted-foreground">Only you can see a private collection.</span>
               </span>
               <Switch checked={v.isPrivate} onCheckedChange={(isPrivate) => setV({ ...v, isPrivate })} />
             </label>

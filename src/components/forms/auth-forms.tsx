@@ -1,84 +1,20 @@
 "use client";
 
-import { ArrowRight, DiscordIcon, GoogleIcon, Loader2 } from "@/components/icons";
+import { ArrowRight, Loader2 } from "@/components/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { login, signup } from "@/lib/actions/auth";
-import { cn, slugify } from "@/lib/utils";
+import { slugify } from "@/lib/utils";
 import { Field } from "./field";
-
-/** What the sign-in pages know about each provider; see providerStatuses() in lib/oauth. */
-export type AuthProvider = { id: "google" | "discord"; label: string; configured: boolean; missing: string[] };
-
-const PROVIDER_ICON = { google: GoogleIcon, discord: DiscordIcon } as const;
 
 function Alert({ children }: { children: React.ReactNode }) {
   return (
     <p className="rounded-md bg-destructive/10 px-3.5 py-2.5 text-sm text-destructive" role="alert">
       {children}
     </p>
-  );
-}
-
-/**
- * "Continue with Google / Discord". In production a provider without credentials
- * is left out entirely; in development it shows disabled, naming the missing variables.
- */
-export function OAuthButtons({
-  providers,
-  next,
-  from,
-  showUnconfigured,
-}: {
-  providers: AuthProvider[];
-  next?: string;
-  from: "login" | "signup";
-  showUnconfigured: boolean;
-}) {
-  const visible = providers.filter((p) => p.configured || showUnconfigured);
-  if (!visible.length) return null;
-  const missing = visible.flatMap((p) => p.missing);
-  return (
-    <div className="grid gap-3">
-      {visible.map((p) => {
-        const Icon = PROVIDER_ICON[p.id];
-        const params = new URLSearchParams({ from, ...(next && next !== "/" ? { next } : {}) });
-        const content = (
-          <>
-            <Icon className={cn("size-5", p.id === "discord" && "text-[#5865F2]")} />
-            Continue with {p.label}
-          </>
-        );
-        return p.configured ? (
-          <Button key={p.id} asChild variant="outline" size="lg" className="h-12 w-full gap-3 text-[15px] font-semibold">
-            {/* A plain link: the route redirects to the provider, which a client-side navigation can't follow. */}
-            <a href={`/api/auth/${p.id}?${params}`}>{content}</a>
-          </Button>
-        ) : (
-          <Button key={p.id} type="button" variant="outline" size="lg" disabled className="h-12 w-full gap-3 text-[15px] font-semibold">
-            {content}
-          </Button>
-        );
-      })}
-      {missing.length ? (
-        <p className="text-center text-[13px] text-muted-foreground">
-          Not configured yet (shown in development only): set <span className="font-mono text-xs">{missing.join(", ")}</span>.
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-export function OrDivider() {
-  return (
-    <div className="flex items-center gap-3 text-sm text-muted-foreground" role="separator">
-      <span className="h-px flex-1 bg-border" />
-      or
-      <span className="h-px flex-1 bg-border" />
-    </div>
   );
 }
 
@@ -107,13 +43,13 @@ export function LoginForm({ next }: { next?: string }) {
       }}
     >
       <Field label="Email or username" htmlFor="identifier" error={fieldErrors.identifier}>
-        <Input id="identifier" name="identifier" autoComplete="username" placeholder="you@example.com" required className="h-11 text-[15px]" />
+        <Input id="identifier" name="identifier" autoComplete="username" placeholder="you@example.com" required className="h-11 text-[14px]" />
       </Field>
       <Field label="Password" htmlFor="password" error={fieldErrors.password}>
-        <Input id="password" name="password" type="password" autoComplete="current-password" placeholder="Enter your password" required className="h-11 text-[15px]" />
+        <Input id="password" name="password" type="password" autoComplete="current-password" placeholder="Enter your password" required className="h-11 text-[14px]" />
       </Field>
       {error && !Object.keys(fieldErrors).length ? <Alert>{error}</Alert> : null}
-      <Button type="submit" size="lg" className="mt-1 h-12 w-full text-[15px] font-bold" disabled={pending}>
+      <Button type="submit" size="lg" variant="dark" className="mt-1 h-11 w-full text-[14px] font-semibold" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" /> : null} Log in {pending ? null : <ArrowRight />}
       </Button>
     </form>
@@ -159,15 +95,15 @@ export function SignupForm({ next }: { next?: string }) {
           autoComplete="name"
           placeholder="Your name"
           required
-          className="h-11 text-[15px]"
+          className="h-11 text-[14px]"
           onChange={(e) => {
             if (!touchedUsername) setUsername(slugify(e.target.value).replace(/-/g, "_").slice(0, 24));
           }}
         />
       </Field>
-      <Field label="Username" htmlFor="username" error={fieldErrors.username} hint="Your profile will live at bayin/u/username">
+      <Field label="Username" htmlFor="username" error={fieldErrors.username} hint="Your profile will live at muslimbuilt/u/username">
         <div className="relative">
-          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[15px] text-muted-foreground">@</span>
+          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[14px] text-muted-foreground">@</span>
           <Input
             id="username"
             name="username"
@@ -180,50 +116,45 @@ export function SignupForm({ next }: { next?: string }) {
             required
             minLength={3}
             maxLength={24}
-            className="h-11 pl-7 text-[15px]"
+            className="h-11 pl-7 text-[14px]"
           />
         </div>
       </Field>
       <Field label="Email" htmlFor="email" error={fieldErrors.email}>
-        <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required className="h-11 text-[15px]" />
+        <Input id="email" name="email" type="email" autoComplete="email" placeholder="you@example.com" required className="h-11 text-[14px]" />
       </Field>
       <Field label="Password" htmlFor="password" error={fieldErrors.password} hint="At least 8 characters">
-        <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} className="h-11 text-[15px]" />
+        <Input id="password" name="password" type="password" autoComplete="new-password" required minLength={8} className="h-11 text-[14px]" />
       </Field>
       {error && !Object.keys(fieldErrors).length ? <Alert>{error}</Alert> : null}
-      <Button type="submit" size="lg" className="mt-1 h-12 w-full text-[15px] font-bold" disabled={pending}>
+      <Button type="submit" size="lg" variant="dark" className="mt-1 h-11 w-full text-[14px] font-semibold" disabled={pending}>
         {pending ? <Loader2 className="animate-spin" /> : null} Create account {pending ? null : <ArrowRight />}
       </Button>
+      <p className="text-center text-[12px] leading-4 text-muted-foreground">
+        By creating an account, you agree to the{" "}
+        <Link href="/terms" className="font-medium text-foreground hover:underline">
+          Terms of Service
+        </Link>{" "}
+        and{" "}
+        <Link href="/privacy" className="font-medium text-foreground hover:underline">
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </form>
   );
 }
 
-/** Login and signup share one card: providers, then "or", then the email form. */
-export function AuthPanel({
-  mode,
-  providers,
-  showUnconfigured,
-  next,
-  error,
-}: {
-  mode: "login" | "signup";
-  providers: AuthProvider[];
-  showUnconfigured: boolean;
-  next?: string;
-  error?: string | null;
-}) {
-  const hasButtons = providers.some((p) => p.configured || showUnconfigured);
+/** Login and signup share one card: the email form, then a link to the other one. */
+export function AuthPanel({ mode, next }: { mode: "login" | "signup"; next?: string }) {
   const q = next && next !== "/" ? `?next=${encodeURIComponent(next)}` : "";
   return (
     <div className="grid gap-5">
-      {error ? <Alert>{error}</Alert> : null}
-      <OAuthButtons providers={providers} next={next} from={mode} showUnconfigured={showUnconfigured} />
-      {hasButtons ? <OrDivider /> : null}
       {mode === "login" ? <LoginForm next={next} /> : <SignupForm next={next} />}
-      <p className="text-center text-[15px] text-muted-foreground">
+      <p className="text-center text-[14px] text-muted-foreground">
         {mode === "login" ? (
           <>
-            New to bayin?{" "}
+            New to muslimbuilt?{" "}
             <Link href={`/signup${q}`} className="font-semibold text-primary hover:underline">
               Sign up
             </Link>

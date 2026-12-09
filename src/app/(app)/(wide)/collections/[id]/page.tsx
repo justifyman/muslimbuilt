@@ -42,7 +42,7 @@ async function CollectionView({ params }: { params: PageProps<"/collections/[id]
     <div className="grid gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-[15px] font-bold">
+          <p className="flex items-center gap-1.5 text-[14px] font-bold">
             <FolderHeart className="size-3.5" /> Collection {c.isPrivate ? <><Lock className="ml-1 size-3" /> Private</> : null}
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight">{c.name}</h1>

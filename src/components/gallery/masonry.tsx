@@ -5,10 +5,14 @@ import type { GalleryCardData } from "@/lib/queries/gallery";
 import { cn } from "@/lib/utils";
 import { GalleryCard, galleryRatio } from "./gallery-card";
 
+// Pinterest's wall: a column for roughly every 250px of width.
 const BREAKPOINTS: [number, number][] = [
-  [1100, 5],
-  [820, 4],
-  [560, 3],
+  [1800, 8],
+  [1560, 7],
+  [1300, 6],
+  [1050, 5],
+  [800, 4],
+  [540, 3],
   [0, 2],
 ];
 
@@ -23,7 +27,7 @@ function columnsFor(width: number, max: number) {
  */
 export function Masonry({
   items,
-  maxColumns = 5,
+  maxColumns = 8,
   showAuthor = true,
   className,
 }: {
@@ -53,7 +57,7 @@ export function Masonry({
       let shortest = 0;
       for (let i = 1; i < cols; i++) if (heights[i] < heights[shortest] - 0.01) shortest = i;
       out[shortest]!.push(item);
-      heights[shortest] += ratio + (showAuthor ? 0.12 : 0.04);
+      heights[shortest] += ratio + (showAuthor ? 0.2 : 0.12);
     }
     return out;
   }, [items, cols, showAuthor]);
@@ -61,7 +65,7 @@ export function Masonry({
   return (
     <div ref={ref} className={cn("flex gap-4", className)}>
       {columns.map((col, i) => (
-        <div key={i} className="flex min-w-0 flex-1 flex-col gap-5">
+        <div key={i} className="flex min-w-0 flex-1 flex-col gap-4">
           {col.map((item) => (
             <GalleryCard key={item.id} item={item} showAuthor={showAuthor} />
           ))}
@@ -74,11 +78,11 @@ export function Masonry({
 export function MasonrySkeleton({ count = 15 }: { count?: number }) {
   const heights = [280, 360, 220, 320, 260, 400, 240, 300];
   return (
-    <div className="columns-2 gap-4 sm:columns-3 md:columns-4 lg:columns-5">
+    <div className="columns-2 gap-4 sm:columns-3 md:columns-4 lg:columns-5 xl:columns-6 2xl:columns-7">
       {Array.from({ length: count }).map((_, i) => (
-        <div key={i} className="mb-5 break-inside-avoid">
-          <div className="animate-pulse rounded-md bg-muted" style={{ height: heights[i % heights.length] }} />
-          <div className="mt-2 h-3 w-24 animate-pulse rounded-md bg-muted" />
+        <div key={i} className="mb-4 break-inside-avoid">
+          <div className="animate-pulse rounded-2xl bg-muted" style={{ height: heights[i % heights.length] }} />
+          <div className="mt-2 h-3 w-24 animate-pulse rounded-full bg-muted" />
         </div>
       ))}
     </div>

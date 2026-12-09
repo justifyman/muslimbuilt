@@ -30,7 +30,7 @@ export default function PopularPage({ searchParams }: PageProps<"/popular">) {
             <Flame className="size-3.5 text-upvote" /> Popular
           </span>
         }
-        title="The best of bayin"
+        title="The best of muslimbuilt"
         description="Top discussions, showcases and ideas from every community."
       />
       <Suspense fallback={<FeedSkeleton />}>

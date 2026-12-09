@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Edit profile" };
 export default function ProfileSettingsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader eyebrow="Settings" title="Edit profile" />
+      <PageHeader className="mb-6" eyebrow="Settings" title="Edit profile" />
       <Suspense fallback={<FormSkeleton />}>
         <Forms />
       </Suspense>

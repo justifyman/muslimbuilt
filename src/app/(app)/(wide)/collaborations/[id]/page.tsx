@@ -59,8 +59,8 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
     <div className="grid">
       <div className="grid">
         <div className="grid min-w-0 content-start">
-          <article className="panel min-w-0 px-6 py-5">
-            <div className="flex flex-wrap items-center gap-2 text-[13px]">
+          <article className="panel min-w-0 px-4 py-5">
+            <div className="flex flex-wrap items-center gap-2 text-[12px]">
               <span className="rounded-md bg-accent px-2.5 py-0.5 font-medium text-accent-foreground">{COLLAB_TYPE_LABELS[c.collabType]}</span>
               <CompensationBadge value={c.compensation} />
               {closed ? <span className="rounded-md bg-muted px-2.5 py-0.5 font-medium text-muted-foreground">Closed</span> : null}
@@ -125,8 +125,8 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
           </article>
 
           {isOwner ? (
-            <section id="interested" className="panel scroll-mt-20 px-6 py-5">
-              <h2 className="text-[17px] font-semibold">
+            <section id="interested" className="panel scroll-mt-20 px-4 py-5">
+              <h2 className="text-[16px] font-semibold">
                 Interested <span className="text-muted-foreground">({interests.length})</span>
               </h2>
               <p className="text-sm text-muted-foreground">Only you can see this list. Reach out via their profile links.</p>
@@ -139,10 +139,10 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
                           <UserAvatar user={i} className="size-10" />
                           <span className="min-w-0">
                             <span className="block truncate font-medium">{i.displayName}</span>
-                            <span className="block truncate text-[13px] text-muted-foreground">{i.headline || `@${i.username}`}</span>
+                            <span className="block truncate text-[12px] text-muted-foreground">{i.headline || `@${i.username}`}</span>
                           </span>
                         </Link>
-                        <span className="text-[13px] text-muted-foreground">
+                        <span className="text-[12px] text-muted-foreground">
                           <TimeAgo date={i.createdAt} />
                         </span>
                       </div>
@@ -170,7 +170,7 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
 
         <aside className="grid h-fit min-w-0">
           {!isOwner ? (
-            <div className="panel grid gap-3 px-6 py-5">
+            <div className="panel grid gap-3 px-4 py-5">
               <p className="eyebrow text-muted-foreground">Get in touch</p>
               {c.contactMethod === "in_app" ? (
                 <InterestButton collabId={c.id} title={c.title} interested={c.interested} signedIn={!!viewerId} closed={closed} />
@@ -205,17 +205,17 @@ async function CollabView({ params }: { params: PageProps<"/collaborations/[id]"
               )}
             </div>
           ) : null}
-          <div className="panel px-6 py-5">
+          <div className="panel px-4 py-5">
             <p className="eyebrow mb-3 text-muted-foreground">Posted by</p>
             <Link href={`/u/${c.author.username}`} className="flex items-center gap-3">
               <UserAvatar user={c.author} className="size-11" />
               <span className="min-w-0">
                 <span className="block truncate font-medium">{c.author.displayName}</span>
-                <span className="block truncate text-[13px] text-muted-foreground">{author?.headline || `@${c.author.username}`}</span>
+                <span className="block truncate text-[12px] text-muted-foreground">{author?.headline || `@${c.author.username}`}</span>
               </span>
             </Link>
             {author?.location ? (
-              <p className="mt-3 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+              <p className="mt-3 flex items-center gap-1.5 text-[12px] text-muted-foreground">
                 <MapPin className="size-3.5" /> {author.location}
               </p>
             ) : null}

@@ -10,7 +10,7 @@ export function TagList({ tags, className, max }: { tags: string[]; className?: 
         <Link
           key={t}
           href={`/search?q=${encodeURIComponent(`#${t}`)}`}
-          className="relative z-10 text-[15px] text-primary hover:underline"
+          className="relative z-10 text-[14px] text-link hover:underline"
         >
           #{t}
         </Link>

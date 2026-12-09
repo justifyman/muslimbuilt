@@ -29,7 +29,8 @@ export type PostCardData = {
   commentCount: number;
   createdAt: Date;
   editedAt: Date | null;
-  author: UserRef;
+  /** With their headline, for the hover card. */
+  author: UserRef & { headline: string };
   community: { id: string; slug: string; name: string; iconUrl: string | null; color: string };
   project: { slug: string; title: string } | null;
   myVote: number;
@@ -53,7 +54,7 @@ function postColumns(viewerId: string | null) {
     commentCount: posts.commentCount,
     createdAt: posts.createdAt,
     editedAt: posts.editedAt,
-    author: userRefColumns,
+    author: { ...userRefColumns, headline: users.headline },
     community: {
       id: communities.id,
       slug: communities.slug,
@@ -99,6 +100,8 @@ export type FeedOptions = {
   feed?: FeedKind;
   viewerId: string | null;
   communityId?: string;
+  /** Same as communityId, by slug: lets the feed load at the same time as the community. */
+  communitySlug?: string;
   authorId?: string;
   projectId?: string;
   type?: PostType;
@@ -119,6 +122,7 @@ export async function getFeed(opts: FeedOptions): Promise<{ posts: PostCardData[
   let hot: SQL = HOT;
 
   if (opts.communityId) where.push(eq(posts.communityId, opts.communityId));
+  if (opts.communitySlug) where.push(eq(communities.slug, opts.communitySlug));
   if (opts.authorId) where.push(eq(posts.authorId, opts.authorId));
   if (opts.projectId) where.push(eq(posts.projectId, opts.projectId));
   if (opts.type) where.push(eq(posts.type, opts.type));
@@ -131,7 +135,7 @@ export async function getFeed(opts: FeedOptions): Promise<{ posts: PostCardData[
       sql`${posts.authorId} in (select ${follows.followingId} from ${follows} where ${follows.followerId} = ${viewerId})`,
     );
     sort = opts.sort ?? "new";
-  } else if (feed === "home" && viewerId && !opts.communityId) {
+  } else if (feed === "home" && viewerId && !opts.communityId && !opts.communitySlug) {
     // "For you": every post stays eligible, so the timeline is never empty, but your
     // network ranks higher. One unit of HOT is ~12.5 hours of recency, so a post by
     // someone you follow (+2) beats a stranger's post from about a day later.

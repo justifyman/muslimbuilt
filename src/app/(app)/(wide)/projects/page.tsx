@@ -64,7 +64,7 @@ export default function ProjectsPage({ searchParams }: PageProps<"/projects">) {
       />
       <Suspense
         fallback={
-          <div className="-mx-6 grid divide-y">
+          <div className="-mx-4 grid divide-y">
             {Array.from({ length: 6 }).map((_, i) => (
               <ProjectCardSkeleton key={i} />
             ))}
@@ -131,7 +131,7 @@ async function ProjectsBody({ searchParams }: { searchParams: SP }) {
       ) : null}
       {projects.length ? (
         <>
-          <div className="-mx-6 grid divide-y">
+          <div className="-mx-4 grid divide-y">
             {projects.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}

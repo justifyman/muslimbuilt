@@ -1,11 +1,11 @@
 /**
- * Seeds bayin with demo content so a fresh install has something to explore.
+ * Seeds muslimbuilt with demo content so a fresh install has something to explore.
  * All people, organisations and products are fictional; artwork is generated.
  *
  *   npm run db:seed            # seeds only if the database is empty
  *   npm run db:seed -- --reset # wipes all content first
  *
- * Every seeded account uses the password "bayin-demo".
+ * Every seeded account uses the password "muslimbuilt-demo".
  */
 import { randomBytes } from "node:crypto";
 import { rm } from "node:fs/promises";
@@ -23,7 +23,7 @@ import { runMigrations } from "./migrate.mjs";
 import * as art from "./seed-art";
 
 const P = art.PALETTES;
-const DEMO_PASSWORD = "bayin-demo";
+const DEMO_PASSWORD = "muslimbuilt-demo";
 const reset = process.argv.includes("--reset");
 
 // Demo accounts share a published password and one of them is an admin, so a
@@ -79,7 +79,7 @@ try {
   const hash = await hashPassword(remote ? randomBytes(32).toString("base64url") : DEMO_PASSWORD);
   const people = [
     { username: "amina", displayName: "Amina Yusuf", headline: "Brand designer & calligrapher", location: "London, UK", palette: P.lapis, role: "admin" as const,
-      bio: "I design identities for mission-driven brands and teach modern Arabic calligraphy on weekends. Curator at bayin.",
+      bio: "I design identities for mission-driven brands and teach modern Arabic calligraphy on weekends. Curator at muslimbuilt.",
       skills: ["Branding", "Arabic calligraphy", "Logo design", "Typography"], interests: ["Graphic Design", "Calligraphy", "Typography", "Islamic Art"] },
     { username: "yusuf_r", displayName: "Yusuf Rahman", headline: "Architect · heritage & adaptive reuse", location: "Istanbul, Türkiye", palette: P.terracotta,
       bio: "Architect working on the restoration of Ottoman-era structures. Interested in how sacred spaces can be sustainable.",
@@ -127,7 +127,7 @@ try {
     const [u] = await db
       .insert(schema.users)
       .values({
-        email: `${p.username}@demo.bayin.local`,
+        email: `${p.username}@demo.muslimbuilt.local`,
         passwordHash: hash,
         username: p.username,
         displayName: p.displayName,
@@ -529,7 +529,7 @@ try {
     listingIds.push(row!.id);
     for (const name of names) if (r() < 0.6 - i * 0.03) await db.insert(schema.listingUpvotes).values({ listingId: row!.id, userId: U(name) }).onConflictDoNothing();
   }
-  await client`update listings set upvote_count = (select count(*) from listing_upvotes u where u.listing_id = listings.id)`;
+  await client`update listings set upvote_count = (select count(*) from listing_upvotes u where u.listing_id = listings.id) + seeded_upvotes`;
 
   // Project upvotes, spread over the last two weeks so "top of the week" has something to rank.
   for (const [i, id] of Object.values(projects).entries()) {
@@ -617,7 +617,7 @@ try {
       organization: o.org,
       type: o.type,
       summary: o.summary,
-      description: `${o.summary}\n\n### What you'll get\n- ${o.comp}\n- Visibility across the bayin community\n\n### How to apply\nSubmit through the application link with a short statement and examples of your work.`,
+      description: `${o.summary}\n\n### What you'll get\n- ${o.comp}\n- Visibility across the muslimbuilt community\n\n### How to apply\nSubmit through the application link with a short statement and examples of your work.`,
       eligibility: o.eligibility,
       deadline: o.deadline === null ? null : future(o.deadline),
       location: "location" in o ? o.location : null,

@@ -27,7 +27,7 @@ export function CreatorCard({ creator: c, signedIn }: { creator: CreatorCardData
         <Link href={`/u/${c.username}`} className="mt-1.5 font-medium hover:underline">
           {c.displayName}
         </Link>
-        <p className="line-clamp-1 text-[13px] text-muted-foreground">{c.headline || `@${c.username}`}</p>
+        <p className="line-clamp-1 text-[12px] text-muted-foreground">{c.headline || `@${c.username}`}</p>
         <p className="mt-1 text-xs text-muted-foreground">
           {formatCount(c.followers)} followers{c.location ? ` · ${c.location}` : ""}
         </p>

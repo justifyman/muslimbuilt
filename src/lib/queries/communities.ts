@@ -92,7 +92,9 @@ export async function getViewerCommunities(viewerId: string) {
 }
 
 export async function getCommunity(slug: string, viewerId: string | null) {
-  const [community] = await db
+  // The community and its moderators load in one round trip (both by slug).
+  const [[community], moderators] = await Promise.all([
+    db
     .select({
       ...communityColumns(viewerId),
       rules: communities.rules,
@@ -103,17 +105,32 @@ export async function getCommunity(slug: string, viewerId: string | null) {
     })
     .from(communities)
     .where(eq(communities.slug, slug))
-    .limit(1);
+    .limit(1),
+    db
+      .select(userRefColumns)
+      .from(communityMembers)
+      .innerJoin(users, eq(users.id, communityMembers.userId))
+      .innerJoin(communities, eq(communities.id, communityMembers.communityId))
+      .where(and(eq(communities.slug, slug), eq(communityMembers.role, "moderator")))
+      .orderBy(asc(communityMembers.createdAt)),
+  ]);
   if (!community) return null;
-
-  const moderators = await db
-    .select(userRefColumns)
-    .from(communityMembers)
-    .innerJoin(users, eq(users.id, communityMembers.userId))
-    .where(and(eq(communityMembers.communityId, community.id), eq(communityMembers.role, "moderator")))
-    .orderBy(asc(communityMembers.createdAt));
-
   return { ...community, moderators };
+}
+
+/** Whether the user moderates the community a post was made in (by post id, so it needs no lookup first). */
+export async function isPostCommunityModerator(postId: string, userId: string) {
+  const [row] = await db
+    .select({ role: communityMembers.role })
+    .from(communityMembers)
+    .where(
+      and(
+        sql`${communityMembers.communityId} = (select ${posts.communityId} from ${posts} where ${posts.id} = ${postId})`,
+        eq(communityMembers.userId, userId),
+      ),
+    )
+    .limit(1);
+  return row?.role === "moderator";
 }
 
 export async function isCommunityModerator(communityId: string, userId: string) {

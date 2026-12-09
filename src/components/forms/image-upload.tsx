@@ -107,7 +107,7 @@ export function ImageUpload({
             {shape === "wide" || shape === "free" ? (
               <>
                 <span className="text-sm font-medium text-foreground">{label}</span>
-                <span className="text-[13px]">{hint ?? "Drag & drop or click to browse"}</span>
+                <span className="text-[12px]">{hint ?? "Drag & drop or click to browse"}</span>
               </>
             ) : null}
           </div>
@@ -223,7 +223,7 @@ export function MultiImageUpload({
             drop.over && "border-primary bg-accent/60",
           )}
         >
-          <span className="flex flex-col items-center gap-1 text-[13px]">
+          <span className="flex flex-col items-center gap-1 text-[12px]">
             <Plus className="size-5" />
             Add images
           </span>

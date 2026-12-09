@@ -72,7 +72,7 @@ export const users = pgTable(
   (t) => [uniqueIndex("users_email_idx").on(t.email), uniqueIndex("users_username_idx").on(t.username)],
 );
 
-/** A Google or Discord account that signs in to a bayin user. */
+/** A Google or Discord account that signs in to a muslimbuilt user. */
 export const OAUTH_PROVIDERS = ["google", "discord"] as const;
 export type OAuthProvider = (typeof OAUTH_PROVIDERS)[number];
 
@@ -266,6 +266,8 @@ export const listings = pgTable(
     location: text("location"),
     tags: tags(),
     featured: boolean("featured").notNull().default(false),
+    /** Starting votes added by the directory-apps script; upvoteCount is the real votes plus these. */
+    seededUpvotes: integer("seeded_upvotes").notNull().default(0),
     upvoteCount: integer("upvote_count").notNull().default(0),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

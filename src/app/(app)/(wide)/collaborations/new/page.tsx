@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Post a collaboration request" };
 export default function NewCollabPage({ searchParams }: PageProps<"/collaborations/new">) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader
+      <PageHeader className="mb-6"
         eyebrow="Collaborations"
         title="Post a collaboration request"
         description="Be specific about the work, the people you need and the terms — clear requests get better replies."

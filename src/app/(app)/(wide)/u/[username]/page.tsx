@@ -54,14 +54,14 @@ async function ProfileView({ params, searchParams }: { params: PageProps<"/u/[us
   if (!p) notFound();
   const tab: Tab = TABS.includes(sp.tab as Tab) ? (sp.tab as Tab) : "overview";
   const base = `/u/${p.username}`;
-  const count = (n: number) => <span className="ml-1 text-[13px] opacity-60 tabular-nums">{n}</span>;
+  const count = (n: number) => <span className="ml-1 text-[12px] opacity-60 tabular-nums">{n}</span>;
 
   return (
-    <div className="grid gap-6">
+    <div className="grid">
       <ProfileHeader profile={p} viewerId={viewer?.id ?? null} />
       <TabsNav
         active={tab}
-        className="border-b pb-2"
+        className="mt-3 mb-4"
         tabs={[
           { value: "overview", label: "Overview", href: base },
           { value: "projects", label: <>Projects{count(p.projectCount)}</>, href: `${base}?tab=projects` },
@@ -140,7 +140,7 @@ async function Overview({ profile: p, viewerId }: { profile: Profile; viewerId: 
       {projects.projects.length ? (
         <section>
           <SectionHead title="Projects" href={`${base}?tab=projects`} more="All projects" />
-          <div className="-mx-6 grid divide-y">
+          <div className="-mx-4 grid divide-y">
             {projects.projects.map((pr) => (
               <ProjectCard key={pr.id} project={pr} />
             ))}
@@ -197,7 +197,7 @@ async function ProjectsTab({ profile: p, viewerId }: { profile: Profile; viewerI
     );
   }
   return (
-    <div className="-mx-6 grid divide-y">
+    <div className="-mx-4 grid divide-y">
       {projects.map((pr) => (
         <ProjectCard key={pr.id} project={pr} />
       ))}
@@ -262,7 +262,7 @@ async function ListingsTab({ profile: p, viewerId }: { profile: Profile; viewerI
     );
   }
   return (
-    <div className="-mx-6 grid divide-y">
+    <div className="-mx-4 grid divide-y">
       {listings.map((l) => (
         <ListingRow key={l.id} listing={l} />
       ))}

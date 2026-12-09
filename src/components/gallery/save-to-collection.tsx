@@ -121,7 +121,7 @@ export function SaveToCollection({
               </button>
             ))
           ) : (
-            <p className="px-2 py-1 text-[13px] text-muted-foreground">No collections yet — create your first one.</p>
+            <p className="px-2 py-1 text-[12px] text-muted-foreground">No collections yet — create your first one.</p>
           )}
         </div>
         <form

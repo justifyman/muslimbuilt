@@ -1,9 +1,11 @@
+import { ArrowLeft } from "@/components/icons";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * A page's opening line inside the centre column. The column header already names the
- * section, so on a section's own page the title is for screen readers only; inner pages
- * (a form, a sub-page) show theirs.
+ * A page's header bar, drawn like Peerlist's: 64px tall on the same line as the right-hand
+ * column's header, with the title (and a short line under it), the page's buttons on the right,
+ * and on inner pages a square back button first. It stays put while the page scrolls under it.
  */
 export function PageHeader({
   title,
@@ -17,22 +19,28 @@ export function PageHeader({
   description?: React.ReactNode;
   actions?: React.ReactNode;
   eyebrow?: React.ReactNode;
-  /** The section above this page. Its presence marks an inner page. */
+  /** The section above this page. */
   parent?: { label: string; href: string };
   className?: string;
 }) {
-  const inner = !!(eyebrow || parent);
   return (
-    <div className={cn("-mx-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b px-6 py-4", className)}>
-      <div className="min-w-0 flex-1">
-        <h1 className={inner ? "text-[22px] leading-7 font-bold tracking-[-0.01em]" : "sr-only"}>{title}</h1>
-        {description ? <p className={cn("max-w-md text-[15px] leading-5 text-muted-foreground", inner && "mt-1")}>{description}</p> : null}
-      </div>
-      {actions ? (
-        <div className="flex shrink-0 items-center gap-2 [&_[data-slot=button]]:h-9 [&_[data-slot=button]]:rounded-[10px] [&_[data-slot=button]]:px-4 [&_[data-slot=button]]:text-[15px]">
-          {actions}
-        </div>
+    <header className={cn("-mx-4 flex min-h-16 items-center gap-3 border-b bg-background/90 px-4 py-3 backdrop-blur-md lg:sticky lg:top-0 lg:z-30", className)}>
+      {parent ? (
+        <Link
+          href={parent.href}
+          aria-label={`Back to ${parent.label}`}
+          title={parent.label}
+          className="grid size-9 shrink-0 place-items-center rounded-lg border bg-background shadow-xs transition-[background-color,transform] hover:bg-hover active:scale-95"
+        >
+          <ArrowLeft className="size-[18px]" />
+        </Link>
       ) : null}
-    </div>
+      <div className="min-w-0 flex-1">
+        {eyebrow && !parent ? <div className="text-[12px] leading-4 font-medium text-muted-foreground">{eyebrow}</div> : null}
+        <h1 className="truncate text-[18px] leading-6 font-semibold tracking-[-0.01em] text-foreground">{title}</h1>
+        {description ? <p className="mt-0.5 line-clamp-2 max-w-2xl text-[13px] leading-[18px] text-muted-foreground max-sm:hidden">{description}</p> : null}
+      </div>
+      {actions ? <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">{actions}</div> : null}
+    </header>
   );
 }

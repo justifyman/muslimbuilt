@@ -37,7 +37,7 @@ export function SaveButton({
       size={size}
       aria-pressed={saved}
       disabled={pending}
-      className={cn("text-muted-foreground", className, saved && "text-primary")}
+      className={cn("text-muted-foreground", className, saved && "text-link")}
       onClick={(e) => {
         e.preventDefault();
         e.stopPropagation();

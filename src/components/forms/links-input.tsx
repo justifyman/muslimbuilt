@@ -22,7 +22,7 @@ export function LinksInput({ value, onChange, max = 8, error }: { value: LinkIte
           </Button>
         </div>
       ))}
-      {error ? <p className="text-[13px] text-destructive">{error}</p> : null}
+      {error ? <p className="text-[12px] text-destructive">{error}</p> : null}
       {value.length < max ? (
         <Button type="button" variant="outline" size="sm" className="w-fit" onClick={() => onChange([...value, { label: "", url: "" }])}>
           <Plus /> Add link

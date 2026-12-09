@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 export type Contributor = { username: string; displayName: string; avatarUrl: string | null; role: string };
 type Person = { id: string; username: string; displayName: string; avatarUrl: string | null; headline?: string };
 
-/** Pick bayin members (searching as you type) and give each a role. */
+/** Pick muslimbuilt members (searching as you type) and give each a role. */
 export function ContributorsInput({
   value,
   onChange,
@@ -75,7 +75,7 @@ export function ContributorsInput({
           <UserAvatar user={c} className="size-8" />
           <span className="min-w-0 flex-1">
             <span className="block truncate text-sm font-medium">{c.displayName}</span>
-            <span className="block truncate text-[13px] text-muted-foreground">@{c.username}</span>
+            <span className="block truncate text-[12px] text-muted-foreground">@{c.username}</span>
           </span>
           <Input
             value={c.role}
@@ -131,7 +131,7 @@ export function ContributorsInput({
                     <UserAvatar user={p} className="size-7" />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium">{p.displayName}</span>
-                      <span className="block truncate text-[13px] text-muted-foreground">@{p.username}</span>
+                      <span className="block truncate text-[12px] text-muted-foreground">@{p.username}</span>
                     </span>
                   </button>
                 ))

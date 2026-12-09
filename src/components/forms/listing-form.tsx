@@ -87,13 +87,13 @@ export function ListingForm({ initial, listingId }: { initial: ListingFormValues
                 </span>
                 <span>
                   <span className="block text-sm font-medium">{meta.label}</span>
-                  <span className="block text-[13px] text-muted-foreground">{meta.description}</span>
+                  <span className="block text-[12px] text-muted-foreground">{meta.description}</span>
                 </span>
               </button>
             );
           })}
         </div>
-        {errors.category ? <p className="text-[13px] font-medium text-destructive">{errors.category}</p> : null}
+        {errors.category ? <p className="text-[12px] font-medium text-destructive">{errors.category}</p> : null}
       </FormSection>
 
       <FormSection title="The basics">

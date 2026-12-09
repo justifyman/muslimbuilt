@@ -17,28 +17,25 @@ export function PostImages({ images, full = false }: { images: Media[]; full?: b
   };
 
   if (images.length === 1) {
+    // As Reddit shows a picture: a full-width box as tall as the picture (up to a limit), with the
+    // picture fitted inside on a blurred copy of itself.
     const m = images[0]!;
+    const src = full ? m.url : (m.thumbUrl ?? m.url);
     return (
       <div
-        className="relative overflow-hidden rounded-md border"
-        style={{ backgroundColor: m.color }}
+        className={cn("relative w-full overflow-hidden rounded-xl border", full ? "max-h-[80vh]" : "max-h-[540px]")}
+        style={{ backgroundColor: m.color, aspectRatio: `${m.width} / ${m.height}` }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={full ? m.url : (m.thumbUrl ?? m.url)}
-          alt=""
-          loading="lazy"
-          width={m.width}
-          height={m.height}
-          className={cn("mx-auto w-full object-contain", full ? "max-h-[80vh]" : "max-h-[32rem]")}
-          style={{ aspectRatio: `${m.width} / ${m.height}` }}
-        />
+        <img src={m.thumbUrl ?? m.url} alt="" aria-hidden loading="lazy" className="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-2xl" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt="" loading="lazy" width={m.width} height={m.height} className="absolute inset-0 size-full object-contain" />
       </div>
     );
   }
 
   return (
-    <div className="group/carousel relative overflow-hidden rounded-md border bg-muted">
+    <div className="group/carousel relative overflow-hidden rounded-xl border bg-muted">
       <div
         ref={track}
         onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
@@ -56,7 +53,7 @@ export function PostImages({ images, full = false }: { images: Media[]; full?: b
           </div>
         ))}
       </div>
-      <span className="absolute top-3 right-3 rounded-md bg-black/60 px-2 py-0.5 text-[13px] font-medium text-white tabular-nums">
+      <span className="absolute top-3 right-3 rounded-full bg-black/60 px-2 py-0.5 text-[12px] font-medium text-white tabular-nums">
         {index + 1}/{images.length}
       </span>
       {index > 0 ? (
@@ -67,7 +64,7 @@ export function PostImages({ images, full = false }: { images: Media[]; full?: b
             e.stopPropagation();
             scrollTo(index - 1);
           }}
-          className="absolute top-1/2 left-3 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-md bg-background/90 transition-opacity md:opacity-0 md:group-hover/carousel:opacity-100"
+          className="absolute top-1/2 left-3 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-background/90 transition-opacity md:opacity-0 md:group-hover/carousel:opacity-100"
           aria-label="Previous image"
         >
           <ChevronLeft className="size-4" />
@@ -81,7 +78,7 @@ export function PostImages({ images, full = false }: { images: Media[]; full?: b
             e.stopPropagation();
             scrollTo(index + 1);
           }}
-          className="absolute top-1/2 right-3 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-md bg-background/90 transition-opacity md:opacity-0 md:group-hover/carousel:opacity-100"
+          className="absolute top-1/2 right-3 z-10 grid size-10 -translate-y-1/2 place-items-center rounded-full bg-background/90 transition-opacity md:opacity-0 md:group-hover/carousel:opacity-100"
           aria-label="Next image"
         >
           <ChevronRight className="size-4" />
@@ -100,7 +97,7 @@ export function LinkPreview({ url, embed = false }: { url: string; embed?: boole
   const yt = youtubeId(url);
   if (yt && embed) {
     return (
-      <div className="aspect-video overflow-hidden rounded-md border bg-black">
+      <div className="aspect-video overflow-hidden rounded-xl border bg-black">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${yt}`}
           title="YouTube video"
@@ -117,22 +114,22 @@ export function LinkPreview({ url, embed = false }: { url: string; embed?: boole
       target="_blank"
       rel="noopener noreferrer nofollow ugc"
       onClick={(e) => e.stopPropagation()}
-      className="relative z-10 flex items-center gap-3 overflow-hidden rounded-md border bg-muted/40 p-2 pr-4 transition-colors hover:bg-muted"
+      className="relative z-10 flex items-center gap-3 overflow-hidden rounded-xl border bg-muted/40 p-2 pr-4 transition-colors hover:bg-muted"
     >
       {yt ? (
-        <span className="relative h-14 w-24 shrink-0 overflow-hidden rounded-md bg-black">
+        <span className="relative h-14 w-24 shrink-0 overflow-hidden rounded-xl bg-black">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`https://i.ytimg.com/vi/${yt}/mqdefault.jpg`} alt="" className="size-full object-cover" />
           <Play className="absolute inset-0 m-auto size-5 fill-white text-white" />
         </span>
       ) : (
-        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-background">
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-background">
           <ExternalLink className="size-4 text-muted-foreground" />
         </span>
       )}
       <span className="min-w-0">
         <span className="block truncate text-sm font-medium">{hostname(url)}</span>
-        <span className="block truncate text-[13px] text-muted-foreground">{url}</span>
+        <span className="block truncate text-[12px] text-muted-foreground">{url}</span>
       </span>
     </a>
   );

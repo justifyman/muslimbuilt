@@ -74,7 +74,7 @@ async function SavedBody({ searchParams }: { searchParams: PageProps<"/saved">["
           label: (
             <>
               {LABELS[t]}
-              <span className="ml-1 text-[13px] opacity-60 tabular-nums">{n[t]}</span>
+              <span className="ml-1 text-[12px] opacity-60 tabular-nums">{n[t]}</span>
             </>
           ),
           href: t === "gallery" ? "/saved" : `/saved?tab=${t}`,
@@ -142,19 +142,19 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "directory": {
       const listings = await getSavedListings(userId);
       return listings.length ? (
-        <div className="-mx-6 grid divide-y">
+        <div className="-mx-4 grid divide-y">
           {listings.map((l) => (
             <ListingRow key={l.id} listing={l} />
           ))}
         </div>
       ) : (
-        <Empty what="listings" href="/directory" cta="Explore the directory" />
+        <Empty what="listings" href="/" cta="Explore the directory" />
       );
     }
     case "projects": {
       const projects = await getSavedProjects(userId);
       return projects.length ? (
-        <div className="-mx-6 grid divide-y">
+        <div className="-mx-4 grid divide-y">
           {projects.map((p) => (
             <ProjectCard key={p.id} project={p} />
           ))}
@@ -166,7 +166,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "opportunities": {
       const opps = await getSavedOpportunities(userId);
       return opps.length ? (
-        <div className="-mx-6 grid divide-y">
+        <div className="-mx-4 grid divide-y">
           {opps.map((o) => (
             <OpportunityCard key={o.id} opp={o} />
           ))}
@@ -178,7 +178,7 @@ async function TabBody({ tab, userId, collections }: { tab: Tab; userId: string;
     case "collaborations": {
       const collabs = await getSavedCollabs(userId);
       return collabs.length ? (
-        <div className="-mx-6 grid divide-y">
+        <div className="-mx-4 grid divide-y">
           {collabs.map((c) => (
             <CollabCard key={c.id} collab={c} />
           ))}

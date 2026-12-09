@@ -8,7 +8,7 @@ import path from "node:path";
 const DATA_DIR = path.resolve(process.cwd(), ".data/postgres");
 
 function parseUrl() {
-  const url = new URL(process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:54329/bayin");
+  const url = new URL(process.env.DATABASE_URL ?? "postgres://postgres:postgres@localhost:54329/muslimbuilt");
   return {
     port: Number(url.port || 5432),
     user: decodeURIComponent(url.username || "postgres"),

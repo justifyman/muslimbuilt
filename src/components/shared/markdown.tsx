@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /** Renders user-written markdown safely (raw HTML is never rendered). */
 export function Markdown({ children, className }: { children: string; className?: string }) {
   return (
-    <div className={cn("prose-bayin", className)}>
+    <div className={cn("prose-muslimbuilt", className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

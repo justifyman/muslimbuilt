@@ -83,7 +83,7 @@ export function OpportunityForm({ initial, oppId }: { initial: OpportunityFormVa
             );
           })}
         </div>
-        {errors.type ? <p className="text-[13px] font-medium text-destructive">{errors.type}</p> : null}
+        {errors.type ? <p className="text-[12px] font-medium text-destructive">{errors.type}</p> : null}
       </FormSection>
 
       <FormSection title="Details">
@@ -117,7 +117,7 @@ export function OpportunityForm({ initial, oppId }: { initial: OpportunityFormVa
           <label className="flex items-center justify-between gap-4 self-end rounded-md border p-3">
             <span>
               <span className="block text-sm font-medium">Open to remote applicants</span>
-              <span className="block text-[13px] text-muted-foreground">Can people take part from anywhere?</span>
+              <span className="block text-[12px] text-muted-foreground">Can people take part from anywhere?</span>
             </span>
             <Switch checked={v.isRemote} onCheckedChange={(isRemote) => set("isRemote", isRemote)} />
           </label>

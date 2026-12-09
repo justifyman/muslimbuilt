@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Create a post" };
 export default function SubmitPage({ searchParams }: PageProps<"/submit">) {
   return (
     <>
-      <PageHeader title="Create a post" description="Start a discussion, show your work, float an idea or ask the community." />
+      <PageHeader className="mb-6" title="Create a post" description="Start a discussion, show your work, float an idea or ask the community." />
       <Suspense fallback={<FormSkeleton />}>
         <SubmitForm searchParams={searchParams} />
       </Suspense>

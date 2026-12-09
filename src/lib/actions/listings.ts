@@ -106,7 +106,7 @@ export async function deleteListing(id: string): Promise<ActionResult> {
 
 export async function toggleListingUpvote(id: string): Promise<ActionResult<{ upvoted: boolean; count: number }>> {
   const viewer = await getViewer();
-  if (!viewer) return fail("Log in to upvote.");
+  if (!viewer) return fail("Log in to like.");
   const [l] = await db.select({ id: listings.id }).from(listings).where(eq(listings.id, id));
   if (!l) return fail("That listing no longer exists.");
   const removed = await db
@@ -116,7 +116,8 @@ export async function toggleListingUpvote(id: string): Promise<ActionResult<{ up
   if (!removed.length) await db.insert(listingUpvotes).values({ listingId: id, userId: viewer.id }).onConflictDoNothing();
   const [row] = await db
     .update(listings)
-    .set({ upvoteCount: sql`(select count(*) from ${listingUpvotes} where ${listingUpvotes.listingId} = ${id})::int` })
+    // Real votes plus any seeded starting votes (see listings.seededUpvotes).
+    .set({ upvoteCount: sql`(select count(*) from ${listingUpvotes} where ${listingUpvotes.listingId} = ${id})::int + ${listings.seededUpvotes}` })
     .where(eq(listings.id, id))
     .returning({ count: listings.upvoteCount });
   return { ok: true, data: { upvoted: !removed.length, count: row!.count } };
@@ -125,7 +126,7 @@ export async function toggleListingUpvote(id: string): Promise<ActionResult<{ up
 /** Curation: only admins can feature listings. */
 export async function setListingFeatured(id: string, featured: boolean): Promise<ActionResult> {
   const viewer = await requireViewer();
-  if (viewer.role !== "admin") return fail("Only bayin curators can feature listings.");
+  if (viewer.role !== "admin") return fail("Only muslimbuilt curators can feature listings.");
   await db.update(listings).set({ featured }).where(eq(listings.id, id));
   refresh();
   return { ok: true };

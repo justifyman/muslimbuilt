@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Edit post" };
 export default function EditPostPage({ params }: PageProps<"/post/[id]/edit">) {
   return (
     <>
-      <PageHeader title="Edit post" />
+      <PageHeader className="mb-6" title="Edit post" />
       <Suspense fallback={<FormSkeleton />}>
         <EditForm params={params} />
       </Suspense>

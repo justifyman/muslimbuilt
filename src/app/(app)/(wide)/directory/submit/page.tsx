@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Submit a listing" };
 export default function SubmitListingPage() {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader
+      <PageHeader className="mb-6"
         eyebrow="Directory"
         title="Submit a listing"
         description="Add yourself, your studio, product, organisation or a resource you've built. Listings go live immediately; curators may feature standout entries."

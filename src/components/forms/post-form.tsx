@@ -104,7 +104,7 @@ export function PostForm({
                 </span>
                 <span>
                   <span className="block text-sm font-medium">{meta.label}</span>
-                  <span className="block text-[13px] text-muted-foreground">{meta.description}</span>
+                  <span className="block text-[12px] text-muted-foreground">{meta.description}</span>
                 </span>
               </button>
             );
@@ -122,7 +122,7 @@ export function PostForm({
           className="h-11 text-base"
           aria-invalid={!!errors.title}
         />
-        <span className="justify-self-end text-[13px] text-muted-foreground tabular-nums">{v.title.length}/300</span>
+        <span className="justify-self-end text-[12px] text-muted-foreground tabular-nums">{v.title.length}/300</span>
       </Field>
 
       <Field label="Body" htmlFor="body" optional error={errors.body}>

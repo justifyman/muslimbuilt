@@ -15,14 +15,15 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("rounded-md border border-dashed px-6 py-14 text-center", className)}>
-      {Icon ? (
-        <div className="mx-auto mb-4 grid size-12 place-items-center rounded-md bg-muted text-muted-foreground">
-          <Icon className="size-5" />
+    <div className={cn("px-4 py-14 text-center", className)}>
+      {/* Peerlist's empty states: a little tile resting on a grey disc, a plain bold line, a kind line under it. */}
+      <div className="mx-auto mb-5 grid size-20 place-items-center rounded-full bg-secondary">
+        <div className="grid size-11 -rotate-6 place-items-center rounded-xl border bg-background text-muted-foreground shadow-sm">
+          {Icon ? <Icon className="size-5" /> : <span className="block h-1.5 w-5 rounded-full bg-brand/70" />}
         </div>
-      ) : null}
-      <h3 className="text-lg font-bold">{title}</h3>
-      {description ? <p className="mx-auto mt-1.5 max-w-sm text-[15px] text-muted-foreground">{description}</p> : null}
+      </div>
+      <h3 className="text-[16px] leading-6 font-semibold text-foreground">{title}</h3>
+      {description ? <p className="mx-auto mt-1 max-w-sm text-[14px] leading-5 text-muted-foreground">{description}</p> : null}
       {action ? <div className="mt-5 flex justify-center gap-2">{action}</div> : null}
     </div>
   );

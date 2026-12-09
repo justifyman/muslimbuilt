@@ -20,7 +20,7 @@ export function ModeratorManager({ communityId, moderators }: { communityId: str
             <UserAvatar user={m} className="size-8" />
             <span className="flex-1 text-sm">
               <span className="font-medium">{m.displayName}</span>
-              <span className="block text-[13px] text-muted-foreground">@{m.username}</span>
+              <span className="block text-[12px] text-muted-foreground">@{m.username}</span>
             </span>
             <Button
               variant="ghost"

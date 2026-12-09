@@ -45,12 +45,16 @@ async function CommunityView({
   searchParams: PageProps<"/c/[slug]">["searchParams"];
 }) {
   const [{ slug }, sp, viewer] = await Promise.all([params, searchParams, getViewer()]);
-  const community = await getCommunity(slug, viewer?.id ?? null);
+  const viewerId = viewer?.id ?? null;
+  const tab = sp.tab === "about" ? "about" : "posts";
+  const sort = sp.sort === "new" ? "new" : sp.sort === "top" ? "top" : "hot";
+  // Start the feed now (by slug) instead of after the community has loaded.
+  const feed = tab === "posts" ? getFeed({ feed: "popular", communitySlug: slug, sort, range: "all", viewerId }) : null;
+  feed?.catch(() => {});
+  const community = await getCommunity(slug, viewerId);
   if (!community) notFound();
 
   const isModerator = community.viewerRole === "moderator" || viewer?.role === "admin";
-  const tab = sp.tab === "about" ? "about" : "posts";
-  const sort = sp.sort === "new" ? "new" : sp.sort === "top" ? "top" : "hot";
   const base = `/c/${community.slug}`;
 
   return (
@@ -73,7 +77,7 @@ async function CommunityView({
               <span className="flex items-center gap-1.5">
                 <CalendarDays className="size-4" /> Created {formatDate(community.createdAt)}
               </span>
-              {community.category ? <span className="rounded-md bg-muted px-2.5 py-0.5 text-[13px]">{community.category}</span> : null}
+              {community.category ? <span className="rounded-md bg-muted px-2.5 py-0.5 text-[12px]">{community.category}</span> : null}
             </div>
           </section>
           <section className="rounded-md border bg-card p-5">
@@ -84,7 +88,7 @@ async function CommunityView({
               <ol className="mt-3 grid gap-3">
                 {community.rules.map((r, i) => (
                   <li key={i} className="flex gap-3">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-[13px] font-semibold">{i + 1}</span>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-md bg-muted text-[12px] font-semibold">{i + 1}</span>
                     <div>
                       <p className="text-sm font-medium">{r.title}</p>
                       {r.description ? <p className="text-sm text-muted-foreground">{r.description}</p> : null}
@@ -107,7 +111,7 @@ async function CommunityView({
                     <UserAvatar user={m} className="size-8" />
                     <span className="text-sm">
                       <span className="font-medium">{m.displayName}</span>
-                      <span className="block text-[13px] text-muted-foreground">@{m.username}</span>
+                      <span className="block text-[12px] text-muted-foreground">@{m.username}</span>
                     </span>
                   </Link>
                 </li>
@@ -128,7 +132,14 @@ async function CommunityView({
             ]}
           />
           <Suspense fallback={<FeedSkeleton count={2} />}>
-            <CommunityFeed communityId={community.id} slug={community.slug} sort={sort} viewerId={viewer?.id ?? null} canModerate={isModerator} />
+            <CommunityFeed
+              feed={feed!}
+              communityId={community.id}
+              slug={community.slug}
+              sort={sort}
+              viewerId={viewerId}
+              canModerate={isModerator}
+            />
           </Suspense>
         </>
       )}
@@ -137,19 +148,21 @@ async function CommunityView({
 }
 
 async function CommunityFeed({
+  feed,
   communityId,
   slug,
   sort,
   viewerId,
   canModerate,
 }: {
+  feed: ReturnType<typeof getFeed>;
   communityId: string;
   slug: string;
   sort: "hot" | "new" | "top";
   viewerId: string | null;
   canModerate: boolean;
 }) {
-  const { posts, nextOffset } = await getFeed({ feed: "popular", communityId, sort, range: "all", viewerId });
+  const { posts, nextOffset } = await feed;
   return (
     <Feed
       key={sort}

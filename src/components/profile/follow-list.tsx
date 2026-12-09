@@ -19,7 +19,7 @@ export async function FollowList({ username, direction }: { username: string; di
         <UserAvatar user={p} className="size-10" />
         <span>
           <span className="block font-semibold">{p.displayName}</span>
-          <span className="block text-[13px] text-muted-foreground">@{p.username}</span>
+          <span className="block text-[12px] text-muted-foreground">@{p.username}</span>
         </span>
       </Link>
       <TabsNav
@@ -38,7 +38,7 @@ export async function FollowList({ username, direction }: { username: string; di
                 <UserAvatar user={u} className="size-11" />
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{u.displayName}</span>
-                  <span className="block truncate text-[13px] text-muted-foreground">{u.headline || `@${u.username}`}</span>
+                  <span className="block truncate text-[12px] text-muted-foreground">{u.headline || `@${u.username}`}</span>
                 </span>
               </Link>
               {viewer && viewer.id !== u.id ? <FollowButton userId={u.id} following={u.isFollowing} /> : null}

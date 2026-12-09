@@ -178,7 +178,7 @@ export function CollabForm({
               )}
             >
               <span className="block font-medium">{CONTACT_METHOD_LABELS[m]}</span>
-              <span className="mt-0.5 block text-[13px] text-muted-foreground">
+              <span className="mt-0.5 block text-[12px] text-muted-foreground">
                 {m === "in_app"
                   ? "People send a short note; you see who's interested and get notified."
                   : m === "email"

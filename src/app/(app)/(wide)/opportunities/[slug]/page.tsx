@@ -58,7 +58,7 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
             // eslint-disable-next-line @next/next/no-img-element
             <img src={o.cover.url} alt="" className="aspect-[3/1] w-full border-b object-cover" style={{ backgroundColor: o.cover.color }} />
           ) : null}
-          <div className="px-6 py-5">
+          <div className="px-4 py-5">
             <div className="flex flex-wrap items-center gap-2">
               <OpportunityTypeBadge type={o.type} />
               {o.featured ? <FeaturedBadge /> : null}
@@ -71,12 +71,12 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
             <TagList tags={o.tags} className="mt-4" />
             {o.description ? (
               <section className="mt-8 border-t pt-6">
-                <h2 className="mb-3 text-[17px] font-semibold">About</h2>
+                <h2 className="mb-3 text-[16px] font-semibold">About</h2>
                 <Markdown>{o.description}</Markdown>
               </section>
             ) : null}
             <section className="mt-8 border-t pt-6">
-              <h2 className="mb-3 text-[17px] font-semibold">Eligibility</h2>
+              <h2 className="mb-3 text-[16px] font-semibold">Eligibility</h2>
               {o.eligibility ? <Markdown>{o.eligibility}</Markdown> : <p className="text-sm text-muted-foreground">No specific requirements listed — check the application page for details.</p>}
             </section>
             <div className="mt-8 flex flex-wrap items-center gap-1 border-t pt-4">
@@ -108,7 +108,7 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
         </article>
 
         <aside className="grid h-fit min-w-0">
-          <div className="panel grid gap-4 px-6 py-5">
+          <div className="panel grid gap-4 px-4 py-5">
             <div>
               <p className="eyebrow text-muted-foreground">Deadline</p>
               {o.deadline ? (
@@ -152,20 +152,20 @@ async function OppView({ params }: { params: PageProps<"/opportunities/[slug]">[
               </Button>
             )}
             <p className="text-center text-xs break-all text-muted-foreground">
-              You&apos;ll apply on {hostname(o.applyUrl)}. bayin isn&apos;t involved in selection.
+              You&apos;ll apply on {hostname(o.applyUrl)}. muslimbuilt isn&apos;t involved in selection.
             </p>
           </div>
           {o.poster ? (
-            <Link href={`/u/${o.poster.username}`} className="flex items-center gap-3 panel px-6 py-4 text-sm transition-colors hover:bg-muted/50">
+            <Link href={`/u/${o.poster.username}`} className="flex items-center gap-3 panel px-4 py-4 text-sm transition-colors hover:bg-muted/50">
               <UserAvatar user={o.poster} className="size-9" />
               <span className="min-w-0">
-                <span className="block text-[13px] text-muted-foreground">Shared by</span>
+                <span className="block text-[12px] text-muted-foreground">Shared by</span>
                 <span className="block truncate font-medium">{o.poster.displayName}</span>
               </span>
             </Link>
           ) : null}
           {similar.length ? (
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               <p className="eyebrow text-muted-foreground">Similar opportunities</p>
               {similar.map((s) => (
                 <OpportunityCard key={s.id} opp={s} />

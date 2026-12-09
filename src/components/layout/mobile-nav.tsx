@@ -12,17 +12,17 @@ import { CreateMenu } from "./create-menu";
 import { Logo } from "./logo";
 import { NavLinks } from "./nav-links";
 import { SearchBox } from "./search-box";
-import { ThemeToggle } from "./theme-toggle";
+import { cn } from "@/lib/utils";
 
-/** The phone menu: every section, plus theme and account links. */
+/** The drawer behind the top bar's menu button (below 1024px): every section, plus account links. */
 export function MobileNav({ viewer, unread }: { viewer: Viewer | null; unread: number }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label="Open navigation">
-          <Menu className="size-[18px]" />
+        <Button variant="ghost" size="icon" aria-label="Open navigation" className="size-10">
+          <Menu className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="w-[300px] gap-0 overflow-y-auto p-0">
@@ -33,7 +33,7 @@ export function MobileNav({ viewer, unread }: { viewer: Viewer | null; unread: n
                 <UserAvatar user={viewer} className="size-10" />
                 <span className="min-w-0 leading-tight">
                   <span className="block truncate text-base font-semibold">{viewer.displayName}</span>
-                  <span className="block truncate text-[15px] font-normal text-muted-foreground">@{viewer.username}</span>
+                  <span className="block truncate text-[14px] font-normal text-muted-foreground">@{viewer.username}</span>
                 </span>
               </Link>
             ) : (
@@ -47,16 +47,13 @@ export function MobileNav({ viewer, unread }: { viewer: Viewer | null; unread: n
           <NavLinks viewer={viewer ? { username: viewer.username } : null} unread={unread} onNavigate={close} />
           <CreateMenu />
           <div className="grid gap-1 border-t pt-3">
-            <div className="flex items-center justify-between px-3 py-1.5 text-[15px] text-muted-foreground">
-              Theme <ThemeToggle />
-            </div>
             {viewer ? (
               <>
-                <Link href="/settings/profile" onClick={close} className="flex h-11 items-center gap-3 rounded-md px-3 text-[15px] hover:bg-muted">
+                <Link href="/settings/profile" onClick={close} className="flex h-11 items-center gap-3 rounded-md px-3 text-[14px] hover:bg-muted">
                   <Settings className="size-[18px]" /> Settings
                 </Link>
                 <form action={logout}>
-                  <button type="submit" className="flex h-11 w-full items-center gap-3 rounded-md px-3 text-[15px] hover:bg-muted">
+                  <button type="submit" className="flex h-11 w-full items-center gap-3 rounded-md px-3 text-[14px] hover:bg-muted">
                     <LogOut className="size-[18px]" /> Log out
                   </button>
                 </form>
@@ -83,8 +80,8 @@ export function MobileSearch({ className }: { className?: string }) {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon-sm" aria-label="Search" className={className}>
-          <Search className="size-4" />
+        <Button variant="ghost" size="icon" aria-label="Search" className={cn("size-10 text-muted-foreground hover:text-foreground", className)}>
+          <Search className="size-5" />
         </Button>
       </SheetTrigger>
       <SheetContent side="top" className="p-4 pt-12">

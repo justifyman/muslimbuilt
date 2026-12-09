@@ -177,7 +177,9 @@ export function mountains(p: Palette, w: number, h: number, seed: number) {
     const base = h * (0.35 + i * 0.13);
     let d = `M0,${h} L0,${base}`;
     let y = base;
-    for (let x = 0; x <= w; x += w / 18) {
+    // Step by index: adding w / 18 repeatedly can fall short of the right edge and slant the last peak.
+    for (let k = 0; k <= 18; k++) {
+      const x = (w * k) / 18;
       y = base - r() * h * 0.16 * (1 - i * 0.12);
       d += ` L${x.toFixed(0)},${y.toFixed(0)}`;
     }

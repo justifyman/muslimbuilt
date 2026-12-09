@@ -128,7 +128,7 @@ async function Body({ searchParams }: { searchParams: SP }) {
       </FilterBar>
       {opportunities.length ? (
         <>
-          <div className="-mx-6 grid divide-y">
+          <div className="-mx-4 grid divide-y">
             {opportunities.map((o) => (
               <OpportunityCard key={o.id} opp={o} />
             ))}

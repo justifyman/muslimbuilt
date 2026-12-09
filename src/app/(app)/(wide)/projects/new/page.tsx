@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Start a project" };
 export default function NewProjectPage() {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader
+      <PageHeader className="mb-6"
         eyebrow="Projects"
         title="Start a project"
         description="Document something you're making — from a rough idea to a finished piece. Add your team, share progress and find collaborators."

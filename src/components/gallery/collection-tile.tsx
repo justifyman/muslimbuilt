@@ -21,7 +21,7 @@ export function CollectionTile({ c }: { c: { id: string; name: string; isPrivate
       <p className="mt-2 flex items-center gap-1.5 font-medium">
         {c.name} {c.isPrivate ? <Lock className="size-3.5 text-muted-foreground" aria-label="Private" /> : null}
       </p>
-      <p className="text-[13px] text-muted-foreground">
+      <p className="text-[12px] text-muted-foreground">
         {c.count} {c.count === 1 ? "item" : "items"}
       </p>
     </Link>

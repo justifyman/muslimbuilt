@@ -14,7 +14,7 @@ export function FeaturedPill({ className, label = "Featured" }: { className?: st
 
 /** Green outline pill for anything posted in the last week. */
 export function NewPill({ className }: { className?: string }) {
-  return <span className={cn(PILL, "border-emerald-500/40 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400", className)}>New</span>;
+  return <span className={cn(PILL, "border-emerald-500/40 bg-emerald-500/8 text-emerald-700", className)}>New</span>;
 }
 
 export function isNew(date: Date | string, days = 7) {

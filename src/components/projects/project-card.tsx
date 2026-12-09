@@ -1,4 +1,4 @@
-import { CaretUp, MessageCircle, Users } from "@/components/icons";
+import { MessageCircle, Upvote, Users } from "@/components/icons";
 import Link from "next/link";
 import { RowHeader, RowMeta } from "@/components/shared/row";
 import { SaveButton } from "@/components/shared/save-button";
@@ -12,7 +12,7 @@ import { cn, formatCount } from "@/lib/utils";
 export function ProjectCard({ project: p, className }: { project: ProjectCardData; className?: string }) {
   const status = PROJECT_STATUS_META[p.status];
   return (
-    <article className={cn("group relative flex gap-3 px-6 py-4", className)}>
+    <article className={cn("group relative flex gap-3 px-4 py-4", className)}>
       <Link href={`/u/${p.owner.username}`} className="relative z-10 shrink-0 self-start" aria-label={p.owner.displayName}>
         <UserAvatar user={p.owner} className="size-9" />
       </Link>
@@ -27,12 +27,12 @@ export function ProjectCard({ project: p, className }: { project: ProjectCardDat
           when={<TimeAgo date={p.updatedAt} />}
           action={<SaveButton type="project" id={p.id} saved={p.saved} size="icon-sm" showLabel={false} className="rounded-full text-foreground/80" />}
         />
-        <h3 className="mt-0.5 text-[15px] leading-[21px] font-semibold">
+        <h3 className="mt-0.5 text-[14px] leading-[21px] font-semibold">
           <Link href={`/projects/${p.slug}`} className="after:absolute after:inset-0">
             {p.title}
           </Link>
         </h3>
-        <p className="line-clamp-3 text-[15px] leading-[21px]">{p.summary}</p>
+        <p className="line-clamp-3 text-[14px] leading-[21px]">{p.summary}</p>
         {p.cover ? (
           <div className="mt-2.5 aspect-[16/9] w-full max-w-[520px] overflow-hidden rounded-lg border" style={{ backgroundColor: p.cover.color ?? "var(--muted)" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -40,8 +40,8 @@ export function ProjectCard({ project: p, className }: { project: ProjectCardDat
           </div>
         ) : null}
         <RowMeta>
-          <span className="flex items-center gap-1 text-foreground/85 tabular-nums" title="Upvotes">
-            <CaretUp className="size-3" /> {formatCount(p.upvoteCount)}
+          <span className="flex items-center gap-1 text-foreground/85 tabular-nums" title="Likes">
+            <Upvote className="size-3" /> {formatCount(p.upvoteCount)}
           </span>
           {p.commentCount ? (
             <span className="flex items-center gap-1.5 tabular-nums" title="Comments">
@@ -64,7 +64,7 @@ export function ProjectCard({ project: p, className }: { project: ProjectCardDat
 
 export function ProjectCardSkeleton() {
   return (
-    <div className="flex gap-3 px-6 py-4">
+    <div className="flex gap-3 px-4 py-4">
       <div className="size-9 shrink-0 animate-pulse rounded-full bg-muted" />
       <div className="min-w-0 flex-1">
         <div className="h-3.5 w-40 animate-pulse rounded-full bg-muted" />

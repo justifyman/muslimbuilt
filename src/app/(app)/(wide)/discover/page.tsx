@@ -22,7 +22,7 @@ import { listProjects } from "@/lib/queries/projects";
 
 export const metadata: Metadata = {
   title: "Discover",
-  description: "The best of bayin: featured studios, trending work, projects, communities, creators and opportunities.",
+  description: "The best of muslimbuilt: featured studios, trending work, projects, communities, creators and opportunities.",
 };
 
 export default function DiscoverPage() {
@@ -57,11 +57,11 @@ function Head({ title, sub, href }: { title: string; sub?: string; href?: string
   return (
     <div className="mb-4 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-[17px] font-semibold tracking-tight">{title}</h2>
-        {sub ? <p className="mt-0.5 text-[15px] text-muted-foreground">{sub}</p> : null}
+        <h2 className="text-[16px] font-semibold tracking-tight">{title}</h2>
+        {sub ? <p className="mt-0.5 text-[14px] text-muted-foreground">{sub}</p> : null}
       </div>
       {href ? (
-        <Link href={href} className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-primary hover:underline">
+        <Link href={href} className="flex shrink-0 items-center gap-1.5 text-[14px] font-semibold text-primary hover:underline">
           See all <ArrowRight className="size-3.5" />
         </Link>
       ) : null}
@@ -87,8 +87,8 @@ async function DiscoverBody() {
     <div className="grid grid-cols-1 gap-14">
       {featured.listings.length ? (
         <section>
-          <Head title="Featured in the directory" sub="Studios, creators and products curated by the bayin team." href="/directory" />
-          <div className="-mx-6 grid divide-y">
+          <Head title="Featured in the directory" sub="Studios, creators and products curated by the muslimbuilt team." href="/" />
+          <div className="-mx-4 grid divide-y">
             {featured.listings.map((l) => (
               <ListingRow key={l.id} listing={l} />
             ))}
@@ -118,7 +118,7 @@ async function DiscoverBody() {
         {closing.length ? (
           <section className="min-w-0">
             <Head title="Closing soon" sub="Grants, competitions and roles with upcoming deadlines." href="/opportunities" />
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               {closing.map((o) => (
                 <OpportunityCard key={o.id} opp={o} />
               ))}
@@ -128,7 +128,7 @@ async function DiscoverBody() {
         {collabs.collabs.length ? (
           <section className="min-w-0">
             <Head title="Looking for collaborators" href="/collaborations" />
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               {collabs.collabs.map((c) => (
                 <CollabCard key={c.id} collab={c} compact />
               ))}
@@ -140,7 +140,7 @@ async function DiscoverBody() {
       {projects.projects.length ? (
         <section>
           <Head title="Popular projects" href="/projects?sort=popular" />
-          <div className="-mx-6 grid divide-y">
+          <div className="-mx-4 grid divide-y">
             {projects.projects.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}

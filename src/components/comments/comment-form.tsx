@@ -42,7 +42,7 @@ export function CommentForm({
 
   if (!signedIn) {
     return (
-      <div className={cn("flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-[15px]", className)}>
+      <div className={cn("flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-[14px]", className)}>
         <span className="text-muted-foreground">Log in to join the conversation.</span>
         <Button asChild size="sm">
           <Link href={`/login?next=${encodeURIComponent(pathname)}`}>Log in</Link>
@@ -78,7 +78,7 @@ export function CommentForm({
         placeholder={placeholder}
         rows={expanded ? 3 : 1}
         maxLength={10000}
-        className="min-h-0 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0 dark:bg-transparent"
+        className="min-h-0 resize-none border-0 bg-transparent shadow-none focus-visible:ring-0"
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) e.currentTarget.form?.requestSubmit();
         }}

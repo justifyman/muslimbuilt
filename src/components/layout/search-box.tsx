@@ -73,7 +73,9 @@ export function SearchBox({
       if (!wrapper.current?.contains(e.target as Node)) setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "/" && !["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName) && !(e.target as HTMLElement)?.isContentEditable) {
+      // ⌘K / Ctrl+K from anywhere, as on Peerlist; "/" too, when you aren't typing somewhere.
+      const typing = ["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName) || (e.target as HTMLElement)?.isContentEditable;
+      if ((e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) {
         e.preventDefault();
         input.current?.focus();
       }
@@ -106,7 +108,7 @@ export function SearchBox({
           else if (term) go(`/search?q=${encodeURIComponent(term)}`);
         }}
       >
-        <Search className={cn("pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground", compact ? "left-3 size-3.5" : "left-4 size-4")} />
+        <Search className={cn("pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted-foreground", compact ? "left-3 size-4" : "left-4 size-4")} />
         <input
           ref={input}
           value={q}
@@ -128,14 +130,14 @@ export function SearchBox({
               input.current?.blur();
             }
           }}
-          placeholder={compact ? "Search makers, work, studios…" : "Search creators, work, studios, #tags…"}
-          aria-label="Search bayin"
+          placeholder={compact ? "Search muslimbuilt" : "Search creators, work, studios, #tags…"}
+          aria-label="Search muslimbuilt"
           aria-expanded={open && term.length >= 2}
           aria-controls={listId}
           role="combobox"
           className={cn(
-            "w-full rounded-md border transition-colors outline-none placeholder:text-muted-foreground focus:border-foreground/40 focus:bg-background",
-            compact ? "h-9 border-border bg-card pr-9 pl-8 font-body text-sm shadow-xs" : "h-11 border-transparent bg-muted pr-10 pl-11 text-[15px]",
+            "w-full border transition-colors outline-none placeholder:text-muted-foreground focus:border-foreground/40 focus:bg-background",
+            compact ? "h-9 rounded-lg border-input bg-background pr-12 pl-9 text-[13px] shadow-xs placeholder:text-faint" : "h-11 rounded-lg border-input bg-background pr-10 pl-11 text-[14px] shadow-xs placeholder:text-faint",
           )}
         />
         {q ? (
@@ -151,8 +153,8 @@ export function SearchBox({
             <X className="size-3.5" />
           </button>
         ) : (
-          <kbd className={cn("pointer-events-none absolute top-1/2 hidden -translate-y-1/2 rounded-md border bg-background px-1.5 font-mono text-[11px] text-muted-foreground md:block", compact ? "right-2.5" : "right-3.5")}>
-            /
+          <kbd className={cn("pointer-events-none absolute top-1/2 hidden -translate-y-1/2 items-center gap-0.5 rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground md:flex", compact ? "right-2" : "right-3")}>
+            ⌘K
           </kbd>
         )}
       </form>
@@ -162,8 +164,8 @@ export function SearchBox({
           id={listId}
           role="listbox"
           className={cn(
-            "absolute z-50 max-h-[70vh] overflow-y-auto rounded-md border bg-popover p-1.5 text-popover-foreground shadow-lg",
-            compact ? "inset-x-0 top-11 min-w-[340px]" : "inset-x-0 top-[52px]",
+            "absolute z-50 max-h-[70vh] overflow-y-auto rounded-2xl border bg-popover p-1.5 text-popover-foreground shadow-lg",
+            compact ? "top-12 right-0 left-0 min-w-[340px]" : "inset-x-0 top-[52px]",
           )}
         >
           {term.startsWith("#") ? null : loading && !rows.length ? (
@@ -175,7 +177,7 @@ export function SearchBox({
             const header = r.group !== rows[i - 1]?.group ? r.group : null;
             return (
               <div key={r.key}>
-                {header ? <div className="px-3 pt-2 pb-1 text-[13px] font-semibold text-muted-foreground">{header}</div> : null}
+                {header ? <div className="px-3 pt-2 pb-1 text-[12px] font-semibold text-muted-foreground">{header}</div> : null}
                 <Link
                   href={r.href}
                   role="option"
@@ -188,7 +190,7 @@ export function SearchBox({
                   className={cn("flex items-center gap-3 rounded-md px-3 py-2", i === active && "bg-muted")}
                 >
                   <span
-                    className={cn("grid size-9 shrink-0 place-items-center overflow-hidden bg-muted text-[13px] font-semibold", r.round ? "rounded-full" : "rounded-md")}
+                    className={cn("grid size-9 shrink-0 place-items-center overflow-hidden bg-muted text-[12px] font-semibold", r.round ? "rounded-full" : "rounded-md")}
                     style={{ backgroundColor: r.image ? r.color : r.color ? `${r.color}22` : undefined, color: r.color }}
                   >
                     {r.image ? (
@@ -199,8 +201,8 @@ export function SearchBox({
                     )}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate text-[15px] font-semibold">{r.title}</span>
-                    {r.subtitle ? <span className="block truncate text-[13px] text-muted-foreground">{r.subtitle}</span> : null}
+                    <span className="block truncate text-[14px] font-semibold">{r.title}</span>
+                    {r.subtitle ? <span className="block truncate text-[12px] text-muted-foreground">{r.subtitle}</span> : null}
                   </span>
                 </Link>
               </div>
@@ -212,7 +214,7 @@ export function SearchBox({
               e.preventDefault();
               go(`/search?q=${encodeURIComponent(term)}`);
             }}
-            className="mt-1 flex items-center gap-2 rounded-md border-t px-3 py-3 text-[15px] font-medium hover:bg-muted"
+            className="mt-1 flex items-center gap-2 rounded-md border-t px-3 py-3 text-[14px] font-medium hover:bg-muted"
           >
             <Search className="size-4" /> Search everything for “{term}”
           </Link>

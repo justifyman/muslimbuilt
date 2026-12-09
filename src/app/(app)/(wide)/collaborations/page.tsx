@@ -113,7 +113,7 @@ async function Body({ searchParams }: { searchParams: SP }) {
           </Link>
         ))}
       </FilterBar>
-      <div className="-mx-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-6 py-2.5 text-[14px]">
+      <div className="-mx-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-4 py-2.5 text-[14px]">
         <FilterGroup label="Pay" options={COMPENSATIONS} labels={COMPENSATION_LABELS} active={s.comp} make={(v) => href(s, { comp: v, page: undefined })} />
         <FilterGroup label="Where" options={LOCATION_TYPES} labels={LOCATION_TYPE_LABELS} active={s.where} make={(v) => href(s, { where: v, page: undefined })} />
         <Link href={href(s, { closed: s.closed ? undefined : "1", page: undefined })} className={cn("transition-colors", s.closed ? "font-semibold text-foreground" : "text-muted-foreground hover:text-foreground")} role="checkbox" aria-checked={s.closed}>
@@ -124,7 +124,7 @@ async function Body({ searchParams }: { searchParams: SP }) {
       <section className="min-w-0">
           {collabs.length ? (
             <>
-              <div className="-mx-6 grid divide-y">
+              <div className="-mx-4 grid divide-y">
                 {collabs.map((c) => (
                   <CollabCard key={c.id} collab={c} />
                 ))}

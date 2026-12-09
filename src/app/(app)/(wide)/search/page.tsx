@@ -77,7 +77,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
         defaultValue={raw}
         autoFocus={!raw}
         placeholder="Search posts, work, people, studios, projects… or #tag"
-        aria-label="Search bayin"
+        aria-label="Search muslimbuilt"
         className="h-12 w-full rounded-md border bg-card pr-4 pl-12 text-base outline-none focus:border-ring focus:ring-3 focus:ring-ring/30"
       />
     </form>
@@ -87,7 +87,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
     return (
       <>
         {header}
-        <EmptyState icon={Search} title="Search all of bayin" description="Find posts, gallery work, directory listings, projects, people, communities, opportunities and collaborations. Start with # to search tags, e.g. #calligraphy." />
+        <EmptyState icon={Search} title="Search all of muslimbuilt" description="Find posts, gallery work, directory listings, projects, people, communities, opportunities and collaborations. Start with # to search tags, e.g. #calligraphy." />
       </>
     );
   }
@@ -136,7 +136,7 @@ async function Results({ searchParams }: { searchParams: SP }) {
                     <UserAvatar user={u} className="size-11" />
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{u.displayName}</span>
-                      <span className="block truncate text-[13px] text-muted-foreground">{u.headline || `@${u.username}`}</span>
+                      <span className="block truncate text-[12px] text-muted-foreground">{u.headline || `@${u.username}`}</span>
                     </span>
                   </Link>
                   {viewerId && viewerId !== u.id ? <FollowButton userId={u.id} following={u.isFollowing} /> : null}
@@ -155,14 +155,14 @@ async function Results({ searchParams }: { searchParams: SP }) {
             </div>
           </Section>
           <Section title="Directory" href={more("directory")} show={show("directory")}>
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               {r.directory.map((l) => (
                 <ListingRow key={l.id} listing={l} />
               ))}
             </div>
           </Section>
           <Section title="Projects" href={more("projects")} show={show("projects")}>
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               {r.projects.map((p) => (
                 <ProjectCard key={p.id} project={p} />
               ))}
@@ -176,14 +176,14 @@ async function Results({ searchParams }: { searchParams: SP }) {
             </div>
           </Section>
           <Section title="Opportunities" href={more("opportunities")} show={show("opportunities")}>
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               {r.opportunities.map((o) => (
                 <OpportunityCard key={o.id} opp={o} />
               ))}
             </div>
           </Section>
           <Section title="Collaborations" href={more("collaborations")} show={show("collaborations")}>
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               {r.collabs.map((c) => (
                 <CollabCard key={c.id} collab={c} />
               ))}

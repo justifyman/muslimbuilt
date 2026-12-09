@@ -1,6 +1,6 @@
 import "server-only";
 import { sql } from "drizzle-orm";
-import { cache } from "react";
+import { cacheLife } from "next/cache";
 import { db } from "@/db";
 
 export type TrendingItem = {
@@ -14,8 +14,11 @@ export type TrendingItem = {
   byline: string;
 };
 
-/** The most upvoted things on bayin, whatever they are: projects, gallery work, posts or directory listings. */
-export const getTrending = cache(async (limit = 4): Promise<TrendingItem[]> => {
+/** The most upvoted things on muslimbuilt, whatever they are: projects, gallery work, posts or directory listings. */
+export async function getTrending(limit = 4): Promise<TrendingItem[]> {
+  // The same for everyone, so it is kept for a minute instead of asked for on every page.
+  "use cache";
+  cacheLife("minutes");
   const rows = (await db.execute(sql`
     select * from (
       select 'project' as kind, p.id::text as id, p.slug as key, p.title, p.upvote_count as votes,
@@ -40,10 +43,12 @@ export const getTrending = cache(async (limit = 4): Promise<TrendingItem[]> => {
 
   const HREF = { project: "/projects/", gallery: "/gallery/", post: "/post/", listing: "/directory/" } as const;
   return rows.map((r) => ({ kind: r.kind, id: r.id, href: HREF[r.kind] + r.key, title: r.title, votes: Number(r.votes), image: r.image, color: r.color, byline: r.byline }));
-});
+}
 
 /** The tags used most across posts, projects, gallery work and listings. */
-export const getTrendingTags = cache(async (limit = 8): Promise<{ tag: string; count: number }[]> => {
+export async function getTrendingTags(limit = 8): Promise<{ tag: string; count: number }[]> {
+  "use cache";
+  cacheLife("minutes");
   const rows = (await db.execute(sql`
     select tag, count(*)::int as n from (
       select unnest(tags) as tag from posts
@@ -57,4 +62,4 @@ export const getTrendingTags = cache(async (limit = 8): Promise<{ tag: string; c
     limit ${limit}
   `)) as unknown as { tag: string; n: number }[];
   return rows.map((r) => ({ tag: r.tag, count: Number(r.n) }));
-});
+}

@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Edit opportunity" };
 export default function EditOpportunityPage({ params }: PageProps<"/opportunities/[slug]/edit">) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader eyebrow="Opportunities" title="Edit opportunity" />
+      <PageHeader className="mb-6" eyebrow="Opportunities" title="Edit opportunity" />
       <Suspense fallback={<FormSkeleton />}>
         <Form params={params} />
       </Suspense>

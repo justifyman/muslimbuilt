@@ -67,13 +67,13 @@ function Comment({ node, ctx, depth }: { node: CommentNode; ctx: Ctx; depth: num
               <span>[deleted]</span>
             )}
             {node.author?.id === ctx.ownerId ? (
-              <span className="rounded-md bg-primary/10 px-1.5 text-xs font-bold text-primary">OP</span>
+              <span className="rounded-full bg-secondary px-1.5 text-xs font-bold text-foreground">OP</span>
             ) : null}
             <span aria-hidden>·</span>
             <TimeAgo date={node.createdAt} />
             {node.editedAt ? <span>· edited</span> : null}
             {collapsed ? (
-              <button type="button" onClick={() => setCollapsed(false)} className="ml-1 flex items-center gap-1 rounded-md bg-muted px-2 py-0.5 hover:text-foreground">
+              <button type="button" onClick={() => setCollapsed(false)} className="ml-1 flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 hover:text-foreground">
                 <Plus className="size-3" /> {countReplies(node) + 1} hidden
               </button>
             ) : null}
@@ -93,9 +93,9 @@ function Comment({ node, ctx, depth }: { node: CommentNode; ctx: Ctx; depth: num
                   onCancel={() => setEditing(false)}
                 />
               ) : node.deleted ? (
-                <p className="mt-1 text-[15px] text-muted-foreground italic">This comment was deleted.</p>
+                <p className="mt-1 text-[14px] text-muted-foreground italic">This comment was deleted.</p>
               ) : (
-                <Markdown className="mt-0.5 text-[15px]">{node.body}</Markdown>
+                <Markdown className="mt-0.5 text-[14px]">{node.body}</Markdown>
               )}
 
               {!node.deleted && !editing ? (
@@ -172,7 +172,7 @@ function Comment({ node, ctx, depth }: { node: CommentNode; ctx: Ctx; depth: num
 
 export function CommentThread({ tree, ...ctx }: Ctx & { tree: CommentNode[] }) {
   if (!tree.length) {
-    return <p className="py-8 text-center text-[15px] text-muted-foreground">No comments yet. Start the conversation.</p>;
+    return <p className="py-8 text-center text-[14px] text-muted-foreground">No comments yet. Start the conversation.</p>;
   }
   return (
     <div className="grid gap-5">

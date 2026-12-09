@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Edit project" };
 export default function EditProjectPage({ params }: PageProps<"/projects/[slug]/edit">) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader eyebrow="Projects" title="Edit project" />
+      <PageHeader className="mb-6" eyebrow="Projects" title="Edit project" />
       <Suspense fallback={<FormSkeleton />}>
         <Form params={params} />
       </Suspense>

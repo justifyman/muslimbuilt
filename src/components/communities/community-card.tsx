@@ -22,11 +22,11 @@ export function CommunityCard({ community: c }: { community: CommunityCardData }
             <JoinButton communityId={c.id} joined={c.joined} />
           </div>
         </div>
-        <h3 className="mt-2 text-[17px] font-bold">{c.name}</h3>
+        <h3 className="mt-2 text-[16px] font-bold">{c.name}</h3>
         <p className="text-sm text-muted-foreground">
           c/{c.slug} · {formatCount(c.memberCount)} {c.memberCount === 1 ? "member" : "members"} · {formatCount(c.postCount)} posts
         </p>
-        <p className="mt-2 line-clamp-2 text-[15px] text-muted-foreground">{c.description}</p>
+        <p className="mt-2 line-clamp-2 text-[14px] text-muted-foreground">{c.description}</p>
       </div>
     </article>
   );

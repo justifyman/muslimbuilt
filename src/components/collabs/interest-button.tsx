@@ -46,7 +46,7 @@ export function InterestButton({
   if (interested) {
     return (
       <div className="grid gap-2">
-        <p className="flex items-center justify-center gap-1.5 rounded-md bg-muted py-2.5 text-[15px] font-semibold">
+        <p className="flex items-center justify-center gap-1.5 rounded-md bg-muted py-2.5 text-[14px] font-semibold">
           <Check className="size-4" /> You&apos;ve expressed interest
         </p>
         <Button
@@ -106,7 +106,7 @@ export function InterestButton({
             aria-invalid={!!error}
             autoFocus
           />
-          {error ? <p className="-mt-2 text-[13px] text-destructive">{error}</p> : <p className="-mt-2 text-[13px] text-muted-foreground">They&apos;ll see your message and your profile.</p>}
+          {error ? <p className="-mt-2 text-[12px] text-destructive">{error}</p> : <p className="-mt-2 text-[12px] text-muted-foreground">They&apos;ll see your message and your profile.</p>}
           <DialogFooter>
             <Button type="submit" disabled={pending || message.trim().length < 10}>
               {pending ? <Loader2 className="animate-spin" /> : null} Send

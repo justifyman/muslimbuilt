@@ -44,7 +44,7 @@ export function GalleryGrid({
           </Button>
         </div>
       ) : !hasMore && items.length > 12 ? (
-        <p className="py-8 text-center text-[13px] text-muted-foreground">You&apos;ve seen it all — for now.</p>
+        <p className="py-8 text-center text-[12px] text-muted-foreground">You&apos;ve seen it all — for now.</p>
       ) : null}
     </div>
   );

@@ -20,8 +20,8 @@ export function SearchField({
   return (
     <form action={action} role="search" className={cn("relative min-w-0 flex-1 basis-64", className)}>
       {Object.entries(hidden).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
-      <Search className="pointer-events-none absolute top-1/2 left-4 size-3.5 -translate-y-1/2 text-muted-foreground" />
-      <Input key={defaultValue} name="q" defaultValue={defaultValue} placeholder={placeholder} aria-label={placeholder} className="h-11 rounded-2xl border-input bg-background pl-10 text-[15px] shadow-none placeholder:text-muted-foreground focus-visible:bg-card" />
+      <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <Input key={defaultValue} name="q" defaultValue={defaultValue} placeholder={placeholder} aria-label={placeholder} className="h-9 rounded-lg border-input bg-background pl-9 text-[14px] shadow-xs placeholder:text-faint focus-visible:border-foreground/30 focus-visible:ring-0" />
     </form>
   );
 }

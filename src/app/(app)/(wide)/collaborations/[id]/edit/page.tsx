@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Edit collaboration" };
 export default function EditCollabPage({ params }: PageProps<"/collaborations/[id]/edit">) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader eyebrow="Collaborations" title="Edit request" />
+      <PageHeader className="mb-6" eyebrow="Collaborations" title="Edit request" />
       <Suspense fallback={<FormSkeleton />}>
         <Form params={params} />
       </Suspense>

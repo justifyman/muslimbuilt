@@ -5,8 +5,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
-import { communities, communityMembers, follows, oauthAccounts, users } from "@/db/schema";
-import { createSession, destroySession, hashPassword, requireViewer, verifyPassword } from "@/lib/auth";
+import { communities, communityMembers, follows, users } from "@/db/schema";
+import { createSession, destroySession, forgetCachedViewer, hashPassword, requireViewer, verifyPassword } from "@/lib/auth";
 import { notify } from "@/lib/notify";
 import { clientIp, rateLimitAll } from "@/lib/rate-limit";
 import { fail, isReservedUsername, ownMediaUrl, safeRedirectPath, USERNAME_RE, validate, type ActionResult } from "@/lib/validation";
@@ -75,15 +75,10 @@ export async function login(input: z.input<typeof loginSchema>): Promise<ActionR
     .from(users)
     .where(or(eq(users.email, identifier), eq(users.username, identifier.replace(/^@/, ""))))
     .limit(1);
-  dummyHash ??= hashPassword("bayin-timing-equaliser");
+  dummyHash ??= hashPassword("muslimbuilt-timing-equaliser");
   const valid = await verifyPassword(password, user?.passwordHash ?? (await dummyHash));
-  if (user && !user.passwordHash) {
-    // Made with "Continue with Google / Discord" and no password set yet.
-    const linked = await db.select({ provider: oauthAccounts.provider }).from(oauthAccounts).where(eq(oauthAccounts.userId, user.id));
-    const names = [...new Set(linked.map((l) => (l.provider === "google" ? "Google" : "Discord")))];
-    return fail(`This account signs in with ${names.length ? names.join(" or ") : "Google or Discord"}. Use the button above.`);
-  }
-  if (!user || !valid) {
+  // Accounts without a password (the directory curator, placeholder accounts) can't log in.
+  if (!user || !user.passwordHash || !valid) {
     return fail("That email/username and password don't match.");
   }
   await createSession(user.id);
@@ -152,6 +147,7 @@ export async function completeOnboarding(input: z.input<typeof onboardingSchema>
       .onConflictDoNothing()
       .returning({ id: follows.followingId });
   });
+  forgetCachedViewer({ userId: viewer.id });
 
   for (const { id } of newFollows) {
     await notify({ userId: id, actorId: viewer.id, type: "follow", link: `/u/${viewer.username}` });

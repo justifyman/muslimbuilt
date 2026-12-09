@@ -75,9 +75,9 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
             <img src={p.cover.url} alt="" className="size-full object-cover" />
           ) : null}
         </div>
-        <div className="grid px-6 py-5 lg:items-end">
+        <div className="grid px-4 py-5 lg:items-end">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-2 text-[12px] text-muted-foreground">
               <ProjectStatusBadge status={p.status} />
               <Link href={`/projects?category=${encodeURIComponent(p.category)}`} className="font-medium hover:text-foreground hover:underline">
                 {p.category}
@@ -130,8 +130,8 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
           </div>
         </div>
         {isTeam ? (
-          <div className="flex flex-wrap gap-2 border-t bg-muted/30 px-6 py-3 sm:px-8">
-            <span className="mr-1 self-center text-[13px] font-medium text-muted-foreground">Team tools:</span>
+          <div className="flex flex-wrap gap-2 border-t bg-muted/30 px-4 py-3 sm:px-8">
+            <span className="mr-1 self-center text-[12px] font-medium text-muted-foreground">Team tools:</span>
             <Button asChild size="sm" variant="secondary">
               <Link href={`/submit?type=project&project=${p.slug}`}>
                 <Megaphone /> Post an update
@@ -153,15 +153,15 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
 
       <div className="grid">
         <div className="grid min-w-0 content-start">
-          <section className="panel px-6 py-5">
-            <h2 className="mb-3 text-[17px] font-semibold">About</h2>
+          <section className="panel px-4 py-5">
+            <h2 className="mb-3 text-[16px] font-semibold">About</h2>
             {p.description ? <Markdown>{p.description}</Markdown> : <p className="text-sm text-muted-foreground">No description yet.</p>}
             <TagList tags={p.tags} className="mt-4" />
           </section>
 
           {p.images.length ? (
-            <section className="panel px-6 py-5">
-              <h2 className="mb-3 text-[17px] font-semibold">Gallery</h2>
+            <section className="panel px-4 py-5">
+              <h2 className="mb-3 text-[16px] font-semibold">Gallery</h2>
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {p.images.map((img, i) => (
                   <a
@@ -186,15 +186,15 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
           ) : null}
 
           {work.items.length ? (
-            <section className="panel px-6 py-5">
-              <h2 className="mb-3 text-[17px] font-semibold">Work in the gallery</h2>
+            <section className="panel px-4 py-5">
+              <h2 className="mb-3 text-[16px] font-semibold">Work in the gallery</h2>
               <GalleryStrip items={work.items} />
             </section>
           ) : null}
 
-          <section className="panel px-6 py-5">
+          <section className="panel px-4 py-5">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-[17px] font-semibold">Updates & discussion</h2>
+              <h2 className="text-[16px] font-semibold">Updates & discussion</h2>
               {isTeam ? (
                 <Link href={`/submit?type=project&project=${p.slug}`} className="text-sm text-primary hover:underline">
                   Post an update
@@ -214,7 +214,7 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
             )}
           </section>
 
-          <section className="panel px-6 py-5">
+          <section className="panel px-4 py-5">
             <CommentsSection
               targetType="project"
               targetId={p.id}
@@ -228,7 +228,7 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
         </div>
 
         <aside className="grid h-fit min-w-0">
-          <div className="panel px-6 py-5">
+          <div className="panel px-4 py-5">
             <p className="eyebrow mb-3 text-muted-foreground">Team</p>
             <ul className="grid gap-3">
               {team.map((m) => (
@@ -237,7 +237,7 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
                     <UserAvatar user={m} className="size-9" />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-medium">{m.displayName}</span>
-                      <span className="block truncate text-[13px] text-muted-foreground">{m.role}</span>
+                      <span className="block truncate text-[12px] text-muted-foreground">{m.role}</span>
                     </span>
                   </Link>
                 </li>
@@ -245,7 +245,7 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
             </ul>
           </div>
           {p.links.length ? (
-            <div className="panel px-6 py-5">
+            <div className="panel px-4 py-5">
               <p className="eyebrow mb-2 text-muted-foreground">Links</p>
               {p.links.map((l) => (
                 <a
@@ -257,13 +257,13 @@ async function ProjectView({ params, searchParams }: { params: PageProps<"/proje
                 >
                   <ExternalLink className="size-3.5 shrink-0 text-muted-foreground" />
                   <span className="truncate font-medium">{l.label}</span>
-                  <span className="ml-auto truncate text-[13px] text-muted-foreground">{hostname(l.url)}</span>
+                  <span className="ml-auto truncate text-[12px] text-muted-foreground">{hostname(l.url)}</span>
                 </a>
               ))}
             </div>
           ) : null}
           {collabs.collabs.length ? (
-            <div className="-mx-6 grid divide-y">
+            <div className="-mx-4 grid divide-y">
               <p className="eyebrow text-muted-foreground">Looking for collaborators</p>
               {collabs.collabs.map((c) => (
                 <CollabCard key={c.id} collab={c} compact />

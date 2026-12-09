@@ -1,4 +1,4 @@
-import { Bookmark, FolderKanban, Heart, Pencil, Trash2 } from "@/components/icons";
+import { Bookmark, FolderKanban, Pencil, Upvote, Trash2 } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -41,8 +41,7 @@ export default function GalleryItemPage({ params, searchParams }: PageProps<"/ga
     <Suspense
       fallback={
         <div className="grid">
-          <Skeleton className="h-[70vh] rounded-md" />
-          <Skeleton className="h-96 rounded-md" />
+          <Skeleton className="mx-auto h-[70vh] w-full max-w-[1100px] rounded-[32px]" />
         </div>
       }
     >
@@ -53,7 +52,7 @@ export default function GalleryItemPage({ params, searchParams }: PageProps<"/ga
 
 function MediaView({ media, title, priority }: { media: Media; title: string; priority?: boolean }) {
   if (media.type === "video") {
-    return <video src={media.url} controls playsInline preload="metadata" className="w-full rounded-md bg-black" style={{ aspectRatio: `${media.width} / ${media.height}` }} />;
+    return <video src={media.url} controls playsInline preload="metadata" className="w-full rounded-2xl bg-black" style={{ aspectRatio: `${media.width} / ${media.height}` }} />;
   }
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -63,7 +62,7 @@ function MediaView({ media, title, priority }: { media: Media; title: string; pr
       width={media.width}
       height={media.height}
       loading={priority ? "eager" : "lazy"}
-      className="h-auto w-full rounded-md"
+      className="h-auto w-full rounded-2xl"
       style={{ backgroundColor: media.color }}
     />
   );
@@ -86,10 +85,11 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
   const media = [item.media, ...item.extraMedia];
 
   return (
-    <div className="grid gap-12">
+    <div className="grid gap-12 pt-6">
+      {/* Pinterest's pin: one rounded card, the work on the left and its story on the right. */}
       <div>
-        <article className="grid overflow-hidden rounded-md border bg-card">
-          <div className="bg-muted/40 p-2 sm:p-3">
+        <article className="mx-auto grid w-full max-w-[1100px] overflow-hidden rounded-[32px] border bg-card shadow-[0_1px_20px_rgba(0,0,0,0.08)] lg:grid-cols-2">
+          <div className="p-3">
             <div className={cn("grid gap-3", media.length === 1 && "lg:sticky lg:top-20")}>
               {media.map((m, i) => (
                 <MediaView key={m.url} media={m} title={i === 0 ? item.title : `${item.title} — image ${i + 1}`} priority={i === 0} />
@@ -116,7 +116,7 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
                     action={deleteGalleryItem.bind(null, item.id)}
                     successMessage="Deleted"
                     trigger={
-                      <Button variant="ghost" size="icon-sm" className="rounded-md text-destructive" aria-label="Delete">
+                      <Button variant="ghost" size="icon-sm" className="text-destructive" aria-label="Delete">
                         <Trash2 />
                       </Button>
                     }
@@ -145,9 +145,9 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
               {item.project ? (
                 <Link
                   href={`/projects/${item.project.slug}`}
-                  className="mt-4 flex w-fit items-center gap-2 rounded-md border px-3 py-2 text-sm hover:bg-muted"
+                  className="mt-4 flex w-fit items-center gap-2 rounded-full border px-3 py-2 text-sm hover:bg-hover"
                 >
-                  <FolderKanban className="size-4 text-primary" />
+                  <FolderKanban className="size-4" />
                   <span>
                     Part of <span className="font-medium">{item.project.title}</span>
                   </span>
@@ -155,12 +155,12 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
               ) : null}
             </div>
 
-            <div className="flex items-center gap-3 rounded-md bg-muted/50 p-3">
+            <div className="flex items-center gap-3 rounded-2xl bg-secondary/60 p-3">
               <Link href={`/u/${item.author.username}`} className="flex min-w-0 flex-1 items-center gap-3">
                 <UserAvatar user={item.author} className="size-11" />
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{item.author.displayName}</span>
-                  <span className="block truncate text-[13px] text-muted-foreground">
+                  <span className="block truncate text-[12px] text-muted-foreground">
                     {author ? `${formatCount(author.followers)} followers` : `@${item.author.username}`}
                     {item.authorBio ? ` · ${item.authorBio}` : ""}
                   </span>
@@ -169,9 +169,9 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
               {viewerId && !isOwner && author ? <FollowButton userId={item.authorId} following={author.isFollowing} /> : null}
             </div>
 
-            <p className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted-foreground">
               <span className="flex items-center gap-1">
-                <Heart className="size-3.5" /> {formatCount(item.likeCount)} likes
+                <Upvote className="size-3.5" /> {formatCount(item.likeCount)} likes
               </span>
               <span className="flex items-center gap-1">
                 <Bookmark className="size-3.5" /> {formatCount(item.saveCount)} saves
@@ -199,7 +199,7 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
       {moreFromAuthor.items.length ? (
         <section>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold tracking-tight">More from {item.author.displayName}</h2>
+            <h2 className="text-[20px] font-semibold tracking-[-0.01em]">More from {item.author.displayName}</h2>
             <Link href={`/u/${item.author.username}?tab=gallery`} className="text-sm text-muted-foreground hover:text-foreground">
               View profile →
             </Link>
@@ -209,7 +209,7 @@ async function ItemView({ params, searchParams }: { params: PageProps<"/gallery/
       ) : null}
 
       <section>
-        <h2 className="mb-4 text-lg font-semibold tracking-tight">More like this</h2>
+        <h2 className="mb-4 text-center text-[20px] font-semibold tracking-[-0.01em]">More to explore</h2>
         <Suspense fallback={<MasonrySkeleton count={10} />}>
           <MoreLikeThis id={item.id} category={item.category} authorId={item.authorId} viewerId={viewerId} />
         </Suspense>

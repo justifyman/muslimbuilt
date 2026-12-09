@@ -1,4 +1,4 @@
-import { ArrowUp, Eye, Pencil, Plus, Store, Trash2 } from "@/components/icons";
+import { Eye, Upvote, Pencil, Plus, Store, Trash2 } from "@/components/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -20,10 +20,10 @@ export const metadata: Metadata = { title: "Your listings" };
 export default function MyListingsPage() {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <PageHeader
+      <PageHeader className="mb-6"
         eyebrow="Directory"
         title="Your listings"
-        description="Everything you've added to the directory. Edit details, check upvotes or remove a listing."
+        description="Everything you've added to the directory. Edit details, check likes or remove a listing."
         actions={
           <Button asChild>
             <Link href="/directory/submit">
@@ -79,12 +79,12 @@ async function Mine() {
                 {l.featured ? <FeaturedBadge /> : null}
               </div>
               <p className="line-clamp-1 text-sm text-muted-foreground">{l.tagline}</p>
-              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted-foreground">
                 <span className={cn("inline-flex items-center gap-1 rounded-md px-2 py-0.5", meta.className)}>
                   <meta.icon className="size-3" /> {meta.label}
                 </span>
                 <span className="inline-flex items-center gap-1 tabular-nums">
-                  <ArrowUp className="size-3" /> {l.upvoteCount} upvotes
+                  <Upvote className="size-3" /> {l.upvoteCount} {l.upvoteCount === 1 ? "like" : "likes"}
                 </span>
                 <span>Added {formatDate(l.createdAt)}</span>
               </p>
@@ -102,7 +102,7 @@ async function Mine() {
               </Button>
               <ConfirmAction
                 title={`Delete ${l.name}?`}
-                description="This removes the listing and its upvotes permanently."
+                description="This removes the listing and its likes permanently."
                 action={deleteListing.bind(null, l.id)}
                 successMessage="Listing deleted"
                 trigger={

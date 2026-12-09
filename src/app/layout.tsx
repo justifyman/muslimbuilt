@@ -1,28 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
 import "./globals.css";
 
+// Geist for everything you read and click, headlines included; Geist Mono for counters and key
+// hints. Plus Jakarta Sans is only for the wordmark.
+const sans = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-mono", subsets: ["latin"] });
+const wordmark = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
-  title: { default: "bayin", template: "%s · bayin" },
+  title: { default: "muslimbuilt", template: "%s · muslimbuilt" },
   description:
-    "bayin is a creative community for Muslims: share your work, discover creators and studios, find collaborators and opportunities.",
-  openGraph: { siteName: "bayin", type: "website" },
+    "muslimbuilt is a creative community for Muslims: share your work, discover creators and studios, find collaborators and opportunities.",
+  openGraph: { siteName: "muslimbuilt", type: "website" },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#101010" },
-  ],
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${mono.variable} antialiased`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${wordmark.variable} antialiased`}>
       <body className="min-h-dvh bg-background font-sans text-foreground">
         <Providers>{children}</Providers>
       </body>

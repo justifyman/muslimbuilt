@@ -1,4 +1,6 @@
-/** Visual pages share the app shell's centre column. */
+import { RailShell } from "@/components/layout/shells";
+
+/** Home and the sections: the main column and the right-hand column. */
 export default function WideLayout({ children }: LayoutProps<"/">) {
-  return <>{children}</>;
+  return <RailShell>{children}</RailShell>;
 }
